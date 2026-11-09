@@ -49,6 +49,14 @@ export const resourceStages: ResourceStage[] = [
         note: "HISPA sends Latino professionals into schools to talk through their own education and career paths — closing the gap where a lot of students just don't have a role model who's done the STEM/college thing before. This one's personal: during my NJ Governor's Fellowship, my team's 8-week strategic plan was adopted by HISPA directly.",
       },
       {
+        id: 'hs-seo-scholars',
+        title: 'SEO Scholars',
+        type: 'program',
+        url: 'https://www.seo-usa.org/scholars/',
+        tags: ['college prep', 'mentorship', 'free'],
+        note: 'A free, eight-year academic program that supports public high school students in New York City, San Francisco, North Carolina, and Miami to and through college, with tutoring, mentoring, and admissions help. Applications for each cohort close in the fall, so check the deadlines early.',
+      },
+      {
         id: 'hs-fafsa',
         title: 'FAFSA — Federal Student Aid',
         type: 'tool',
@@ -113,6 +121,14 @@ export const resourceStages: ResourceStage[] = [
         url: 'https://mlt.org/career-prep/',
         tags: ['fellowship', 'career prep'],
         note: "A competitive 20-month fellowship for Black, Hispanic/Latinx, and Native American/Indigenous student leaders — technical interview prep, coaching, and a network of thousands of MLT Rising Leaders. I'm in it now; the case prep alone has been worth the time.",
+      },
+      {
+        id: 'if-seo-tech-developer',
+        title: 'SEO Tech Developer',
+        type: 'program',
+        url: 'https://tech.seo-usa.org/',
+        tags: ['internship prep', 'stipend'],
+        note: 'A free virtual program for first-year and sophomore CS students: a six-week summer residency with a $6,000 stipend, a 1:1 tech coach, data structures and algorithms training, and a paid LeetCode subscription for interview prep. The sophomore track applies January–March; first-years have a separate academy that opens in the fall. If you want a structured path into tech internships early, apply.',
       },
       {
         id: 'if-any-firstgenu',
