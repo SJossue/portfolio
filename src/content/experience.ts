@@ -52,7 +52,7 @@ export const experienceData: ExperienceEntry[] = [
     section: 'experience',
     description:
       'Designed the 912 × 728 × 145 mm chassis base in Autodesk Fusion for Tyler, a 50 lb autonomous floor-tiling robot, sizing it for standard doorways, center of mass, and wheel clearance. Engineered interchangeable end-effectors (a three-pad vacuum gripper on Hitec HLS12 linear servos for LVT and VCT, and a hook-and-loop pad for 305 × 305 mm carpet tile) with a quick-release tool-change interface balanced by moments to hold a ±1mm placement spec, replacing 8 screws with 2 latches. Split the PETG side panel to fit the build volume and speed service. Tyler is deployed at Plaza Las Américas, Puerto Rico, installing flooring at 100 sq ft/hr, and the panel design allowed an on-site wire repair during deployment.',
-    techStack: ['Autodesk Fusion', 'SolidWorks', 'GD&T', 'Tolerance Analysis', 'Servo Mechanisms'],
+    techStack: ['Autodesk Fusion', 'Creo', 'GD&T', 'Tolerance Analysis', 'Servo Mechanisms'],
     logo: '/experience/hfr.png',
   },
   {
@@ -63,7 +63,7 @@ export const experienceData: ExperienceEntry[] = [
     section: 'experience',
     description:
       'Performed finite element analysis (FEA) across 12+ design iterations evaluating roll-cage performance under 15g front, 10g side, and 8g rear impacts — achieving a 12% weight reduction at a 1.5× factor of safety. Separately ran static FEA on the 4130 steel frame and suspension tabs, cutting 3.6 lb (4.35%) and converging tab designs toward a 1.2 factor of safety, correlated with load-rig testing. Laser-cut tubing on a fiber laser and TIG-welded suspension and mounting tabs onto the 2026 car, which completed a 4-hour mock endurance race with no critical failures for the first time in 5 years.',
-    techStack: ['SolidWorks', 'FEA Simulation', 'TIG Welding', 'Laser Cutting'],
+    techStack: ['Creo', 'FEA Simulation', 'TIG Welding', 'Laser Cutting'],
     logo: '/experience/baja.png',
   },
   {

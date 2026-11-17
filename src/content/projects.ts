@@ -58,7 +58,7 @@ export const projects: Project[] = [
       "Mechanical design for Tyler, Human Friendly Robotics' 50 lb autonomous floor-tiling robot: a custom suction end-effector and servo-actuated tilt mechanism that place tile, LVT, and VCT flooring to ±1mm precision. Deployed live at Plaza Las Américas, Puerto Rico.",
     techStack: [
       'Autodesk Fusion',
-      'SolidWorks',
+      'Creo',
       'GD&T',
       'Tolerance Analysis',
       'Servo Mechanisms',
@@ -91,7 +91,7 @@ export const projects: Project[] = [
     title: 'Baja Chassis FEA',
     description:
       'Conducted rigorous finite element analysis through iterative cycles on a Baja SAE roll cage for maximal structural efficiency.',
-    techStack: ['SolidWorks', 'FEA Simulation', 'TIG Welding', 'Laser Cutting'],
+    techStack: ['Creo', 'FEA Simulation', 'TIG Welding', 'Laser Cutting'],
     banner: {
       name: 'Baja SAE at NJIT (Highlander Racing)',
       location: 'New Jersey Institute of Technology',
@@ -122,7 +122,7 @@ export const projects: Project[] = [
     title: 'Linear Actuator Hand',
     description:
       'A low-cost (~$100), 3D-printed hand prosthetic driven by a single linear actuator — fishing-line tendons pull the fingers into a fist so the wearer can grip and carry everyday objects.',
-    techStack: ['SolidWorks', '3D Printing', 'PLA', 'Linear Actuator'],
+    techStack: ['Creo', '3D Printing', 'PLA', 'Linear Actuator'],
     banner: {
       name: 'Department of Mechanical & Industrial Engineering',
       location: 'New Jersey Institute of Technology',
@@ -158,7 +158,7 @@ export const projects: Project[] = [
     navLabel: 'Companion Robot - Animatronics',
     description:
       'A 7-DOF animatronic head and neck for a shoulder-worn companion robot: a 2-axis neck and a 2-axis camera-eye gimbal with synchronized eyelids, sized with hand calculations for body-worn loading. Currently a prototype.',
-    techStack: ['SolidWorks', 'MG996R Servos', 'Four-Bar Linkage', 'Hand Calculations'],
+    techStack: ['Creo', 'MG996R Servos', 'Four-Bar Linkage', 'Hand Calculations'],
     scope:
       'Design the animatronic head and neck for a robot worn on the shoulder — expressive enough to read as alive, yet light and gentle enough to be carried against the body, where mass, torque, and bearing loads all have to stay small.',
     approach:

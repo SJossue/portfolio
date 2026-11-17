@@ -36,7 +36,7 @@ export const aboutData: AboutData = {
   skills: [
     {
       category: 'CAD & Analysis',
-      items: ['SolidWorks', 'Fusion 360', 'GD&T', 'Tolerance Stack-Up', 'FEA Simulation', 'DFMA'],
+      items: ['Creo', 'Fusion 360', 'GD&T', 'Tolerance Stack-Up', 'FEA Simulation', 'DFMA'],
     },
     {
       category: 'Manufacturing',

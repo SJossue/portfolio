@@ -12,7 +12,7 @@ export const siteConfig = {
     'mechanical engineer',
     'NJIT',
     'CAD',
-    'SolidWorks',
+    'Creo',
     'GD&T',
     'FEA',
     'tolerance stack-up',

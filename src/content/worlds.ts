@@ -36,8 +36,8 @@ export const worlds: WorldData[] = [
     ],
     highlights: [
       { title: 'Tyler: Tile-Setting Robot', tech: 'Suction End-Effector · Tolerance Analysis' },
-      { title: 'Baja Chassis FEA', tech: 'SolidWorks · FEA · Vehicle Dynamics' },
-      { title: 'Linear Actuator Hand', tech: 'SolidWorks · 3D Printing · Prosthetic Design' },
+      { title: 'Baja Chassis FEA', tech: 'Creo · FEA · Vehicle Dynamics' },
+      { title: 'Linear Actuator Hand', tech: 'Creo · 3D Printing · Prosthetic Design' },
     ],
     moreCount: 7,
   },

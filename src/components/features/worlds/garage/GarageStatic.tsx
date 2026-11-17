@@ -49,19 +49,9 @@ export const WORLD = world;
 
 export const eyebrow = 'mb-3 font-mono text-[0.6rem] uppercase tracking-[0.3em] text-white/45';
 
-/** SolidWorks isn't in Simple Icons (pulled over trademark) — a small local mark. */
-function SolidWorksMark(props: React.SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden {...props}>
-      <path d="M16.7 6.6c-1.2-1-2.9-1.6-4.8-1.6-3 0-5.2 1.5-5.2 3.9 0 2 1.5 3.1 4.3 3.7l1.6.35c1.4.3 2 .7 2 1.4 0 .9-1 1.5-2.6 1.5-1.9 0-3.4-.6-4.6-1.7L5.9 17c1.4 1.1 3.4 1.7 5.6 1.7 3.3 0 5.6-1.6 5.6-4 0-2-1.3-3.2-4.2-3.8l-1.6-.34c-1.4-.3-2.1-.6-2.1-1.35 0-.85.9-1.4 2.4-1.4 1.6 0 3 .55 4.1 1.45z" />
-    </svg>
-  );
-}
-
 /** Brand marks keyed by the tool name as it appears in `projects.ts` /
  *  `about.ts`. Anything not here renders with a small accent dot instead. */
 const LOGOS: Record<string, { Icon: IconType; color: string }> = {
-  SolidWorks: { Icon: SolidWorksMark, color: '#E31E24' },
   'ROS 2': { Icon: SiRos, color: '#E6ECF3' },
   'NVIDIA Jetson': { Icon: SiNvidia, color: '#76B900' },
   ESP32: { Icon: SiEspressif, color: '#E7352C' },
@@ -92,7 +82,7 @@ const LOGOS: Record<string, { Icon: IconType; color: string }> = {
  *  `[lookup key, display label]`. */
 export const OVERVIEW_TOOLS: [string, string][] = [
   // Mechanical · embedded
-  ['SolidWorks', 'SolidWorks'],
+  ['Creo', 'Creo'],
   ['ROS 2', 'ROS 2'],
   ['NVIDIA Jetson', 'Jetson'],
   ['Raspberry Pi', 'Raspberry Pi'],
