@@ -152,13 +152,13 @@ export default function Home() {
                 </a>{' '}
                 as a product development engineering co-op.
               </p>
-              <p>
-                i&apos;m from{' '}
-                <Link href="/me" className={LINK_CLASS}>
-                  Salvadoran and Ecuadorian roots
-                </Link>
-                .
-              </p>
+              <p>i&apos;m from Salvadoran and Ecuadorian roots.</p>
+            </div>
+
+            <div className="mt-10 max-w-[62rem] space-y-5 text-base leading-relaxed text-ink">
+              {aboutData.story.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
             </div>
 
             <div className="mt-16 grid gap-12 md:grid-cols-2 md:gap-[5vw]">

@@ -29,3 +29,12 @@ describe('aboutData', () => {
     }
   });
 });
+
+describe('aboutData story', () => {
+  it('opens with the two overview paragraphs, which also begin the full bio', () => {
+    expect(aboutData.story).toHaveLength(2);
+    expect(aboutData.story[0]).toMatch(/^From harvesting limes in Ecuador/);
+    expect(aboutData.story[1]).toMatch(/^As the first in my family/);
+    expect(aboutData.bio.startsWith(aboutData.story.join(' '))).toBe(true);
+  });
+});

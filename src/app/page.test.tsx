@@ -69,6 +69,18 @@ describe('Home page', () => {
     );
   });
 
+  it('shows the opening story paragraphs from aboutData', () => {
+    render(<Home />);
+    for (const paragraph of aboutData.story) {
+      expect(screen.getByText(paragraph)).toBeInTheDocument();
+    }
+  });
+
+  it('no longer links to a me page', () => {
+    const { container } = render(<Home />);
+    expect(container.querySelector('a[href="/me"]')).toBeNull();
+  });
+
   it('links the organisations in the up-to list to their sites', () => {
     render(<Home />);
     const section = screen.getByRole('heading', { name: /what i'm up to:/i }).closest('section')!;

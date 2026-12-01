@@ -15,7 +15,7 @@ describe('FooterGallery', () => {
   });
 
   it('renders nothing on other routes', () => {
-    pathname.value = '/me';
+    pathname.value = '/projects';
     const { container } = render(<FooterGallery />);
     expect(container).toBeEmptyDOMElement();
   });

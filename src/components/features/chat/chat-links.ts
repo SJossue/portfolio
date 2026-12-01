@@ -20,7 +20,7 @@ export const chatLinks: readonly ChatLink[] = [
   { patterns: ['Projects page', 'Projects tab'], href: '/projects' },
   { patterns: ['Experience page', 'Experience tab'], href: '/experience' },
   { patterns: ['Education page', 'Education tab'], href: '/education' },
-  { patterns: ['About page', 'About tab', 'Me page', 'Me tab'], href: '/me' },
+  { patterns: ['Home page', 'Overview page'], href: '/' },
   { patterns: ['Blog'], href: '/blog' },
   { patterns: ['Resources page', 'Resources tab'], href: '/resources' },
   { patterns: ['book a call', 'book a meeting'], href: '/book' },

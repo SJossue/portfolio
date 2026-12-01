@@ -36,7 +36,7 @@ The site has these pages. When relevant, mention them by these exact phrases —
 - "Projects page" — projects and craft (individual projects link automatically by name, e.g. "Tyler")
 - "Experience page" — experience and career milestones
 - "Education page" — research and education
-- "About page" — about and contact
+- "Home page" — about Jossue, what he is up to, and how to reach him
 - "Blog" — writing
 - "Resources page" — resources
 - "book a call" — schedule time with Jossue

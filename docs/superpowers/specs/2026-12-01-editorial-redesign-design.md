@@ -38,7 +38,7 @@ benlehrburger.com (project cards: image on top, bold title, one sentence, `🕑 
 | projects   | `/projects`, `/projects/[id]` | `/garage`   |
 | experience | `/experience`                 | `/timeline` |
 | education  | `/education`                  | `/student`  |
-| me         | `/me`                         | `/real-me`  |
+| (bio)      | folded into `/`               | `/real-me`  |
 
 Secondary (footer links, restyled light): `/blog`, `/blog/[slug]`, `/resources`, `/book`
 (+ cancel/reschedule), `/ivp-committee`. Old world URLs 301 to the new ones
@@ -69,8 +69,7 @@ Secondary (footer links, restyled light): `/blog`, `/blog/[slug]`, `/resources`,
   leadership), logo/monogram, role, org, period, short description, tags.
 - **education**: school/degree/minor/gpa/grad term, coursework, honors & certifications,
   research entries, all from `educationData` / `researchData`.
-- **me**: photo-forward. Bio, a photo mosaic from `aboutData.images` + social photos
-  (opens existing Lightbox), skills, languages, contact links/socials, "book a chat".
+- **bio (on overview)**: the two opening story paragraphs follow the intro lines; there is no `me` tab.
 
 ## Approaches considered
 

@@ -11,7 +11,6 @@ export const NAV_ITEMS = [
   { href: '/projects', label: 'projects' },
   { href: '/experience', label: 'experience' },
   { href: '/education', label: 'education' },
-  { href: '/me', label: 'me' },
 ] as const;
 
 function isActive(pathname: string, href: string) {

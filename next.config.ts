@@ -13,7 +13,8 @@ const nextConfig: NextConfig = {
       { source: '/garage', destination: '/projects', permanent: true },
       { source: '/timeline', destination: '/experience', permanent: true },
       { source: '/student', destination: '/education', permanent: true },
-      { source: '/real-me', destination: '/me', permanent: true },
+      { source: '/real-me', destination: '/', permanent: true },
+      { source: '/me', destination: '/', permanent: true },
     ];
   },
   images: {
