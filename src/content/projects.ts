@@ -188,7 +188,7 @@ export const projects: Project[] = [
     approach:
       'Built a cross-platform Expo / React Native app (TypeScript, Expo Router) on a Supabase backend — PostgreSQL with row-level security and Deno edge functions for admin actions, QR check-in tokens, and account deletion. Layered in a moderated social feed (blocking + reporting), a seasonal points leaderboard, committee pages, role-based admin dashboards, push notifications, Sign in with Apple, and multi-step onboarding for students, alumni, and guests. A Cloudflare Worker serves branded event-share links off events.shpenjit.org.',
     outcome:
-      "Live as SHPE NJIT on the App Store (5.0★, Education) and Google Play — SHPE's highest-rated app nationally, built by a 3-person team in 27 days and used by 250 members in its first month. The chapter's daily hub for events, check-in, and recognition, and the first student-built app in NJIT history.",
+      "Live as SHPE NJIT on the App Store (5.0★, Education) and Google Play — SHPE's highest-rated app nationally, built by a 3-person team in 27 days and used by 300 users in its first month. The chapter's daily hub for events, check-in, and recognition, and the first student-built app in NJIT history.",
     images: [
       '/projects/shpe-app/app-store-home-feed.jpg',
       '/projects/shpe-app/app-store-events-calendar.jpg',

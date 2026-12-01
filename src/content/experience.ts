@@ -19,6 +19,16 @@ export interface ExperienceEntry {
 export const experienceData: ExperienceEntry[] = [
   // ── Experience ──────────────────────────────────────────────────────────
   {
+    id: 'eaton',
+    role: 'Product Development Engineer Co-op',
+    company: 'Eaton',
+    period: 'Jan 2027 — Apr 2027',
+    section: 'experience',
+    description:
+      'Incoming product development engineering co-op at Eaton, a power management company, for the spring 2027 term.',
+    techStack: ['Product Development', 'Mechanical Design', 'Power Management'],
+  },
+  {
     id: 'njit-career-services',
     role: 'Program Lead',
     company: 'NJIT Career Services',
@@ -108,7 +118,7 @@ export const experienceData: ExperienceEntry[] = [
     period: 'Sep 2025 — May 2026',
     section: 'leadership',
     description:
-      "Managed the chapter's digital infrastructure and led a 5-member engineering team — establishing version control, pull requests, and CI/CD workflows while mentoring members in modern software development. Shipped the chapter's mobile app in 27 days — SHPE's highest-rated app nationally, reaching 250 members in its first month and now live on the Apple App Store and Google Play.",
+      "Managed the chapter's digital infrastructure and led a 5-member engineering team — establishing version control, pull requests, and CI/CD workflows while mentoring members in modern software development. Shipped the chapter's mobile app in 27 days — SHPE's highest-rated app nationally, reaching 300 users in its first month and now live on the Apple App Store and Google Play.",
     techStack: ['React Native', 'Supabase', 'Next.js', 'Tailwind CSS'],
     logo: '/experience/shpe.png',
   },

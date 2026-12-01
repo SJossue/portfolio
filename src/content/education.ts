@@ -39,5 +39,9 @@ export const educationData: EducationData = {
     'MLT CareerPrep Fellow — Software Engineering Track',
     'FirstGenU Fellow — America Needs You × Morgan Stanley IFI',
     'New Jersey Governor’s Fellow',
+    'Certified SOLIDWORKS Associate (CSWA) — Nov 2026',
+    'SHPE NILA 2026 Certified Chapter Leader — Aug 2026',
+    'NJIT Risk Assessment and Hazard Evaluation Techniques — Sep 2025',
+    'New Jersey Seal of Biliteracy — Jun 2024',
   ],
 };
