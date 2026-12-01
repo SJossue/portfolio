@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 import ProjectsIndex from '@/components/features/projects/ProjectsIndex';
-import PageBanner from '@/components/features/site/PageBanner';
+import PageHeader from '@/components/features/site/PageHeader';
 import { projects } from '@/content/projects';
 
 const description =
@@ -17,9 +17,7 @@ export const metadata: Metadata = {
 export default function ProjectsPage() {
   return (
     <main id="main-content">
-      <PageBanner
-        image="/projects/tyler/tyler-hero.webp"
-        alt="Tyler project hero photo"
+      <PageHeader
         title="things i’ve built"
         subtitle={`${projects.length} builds across mechanical design, robotics, and software`}
       />
