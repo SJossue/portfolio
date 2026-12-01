@@ -1,6 +1,7 @@
 'use client';
 
 import type { Slot } from '@/lib/scheduling/types';
+
 import { timeLabel } from './format';
 
 interface SlotListProps {

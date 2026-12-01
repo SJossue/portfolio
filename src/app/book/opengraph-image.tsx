@@ -1,4 +1,5 @@
 import { ImageResponse } from 'next/og';
+
 import { siteConfig } from '@/lib/site';
 
 export const alt = `Book a call with ${siteConfig.author}`;

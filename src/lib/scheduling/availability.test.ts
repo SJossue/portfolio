@@ -1,4 +1,5 @@
 import { expect, it } from 'vitest';
+
 import { getAvailableSlots } from './availability';
 import type { AvailabilityRules } from './types';
 

@@ -1,5 +1,6 @@
 import { addDays } from 'date-fns';
 import { NextRequest, NextResponse } from 'next/server';
+
 import { availabilityRules, meetingTypeById } from '@/content/scheduling';
 import { getAvailableSlots } from '@/lib/scheduling/availability';
 import { findConfirmedBetween } from '@/lib/scheduling/bookings';

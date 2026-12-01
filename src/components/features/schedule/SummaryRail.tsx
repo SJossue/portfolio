@@ -1,7 +1,8 @@
 'use client';
 
-import { siteConfig } from '@/lib/site';
 import type { MeetingType } from '@/lib/scheduling/types';
+import { siteConfig } from '@/lib/site';
+
 import { CalendarIcon, ClockIcon } from './icons';
 
 interface EventDetailsProps {

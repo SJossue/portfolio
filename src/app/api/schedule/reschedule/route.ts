@@ -1,11 +1,12 @@
 import { addMinutes } from 'date-fns';
 import { NextRequest, NextResponse } from 'next/server';
+
 import { meetingTypeById } from '@/content/scheduling';
+import { checkRateLimit } from '@/lib/rate-limit';
 import { findByToken, isOverlapError, rescheduleByToken } from '@/lib/scheduling/bookings';
 import { sendRescheduleEmails } from '@/lib/scheduling/email';
 import { isGoogleConfigured, updateEventTime } from '@/lib/scheduling/google';
 import { isZoomConfigured, updateZoomMeeting } from '@/lib/scheduling/zoom';
-import { checkRateLimit } from '@/lib/rate-limit';
 
 export const runtime = 'nodejs';
 

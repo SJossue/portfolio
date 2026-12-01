@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+
 import { CancelPanel } from '@/components/features/schedule/CancelPanel';
 
 export const metadata: Metadata = {

@@ -2,10 +2,10 @@ import Image from 'next/image';
 import { MDXRemote } from 'next-mdx-remote/rsc';
 import remarkGfm from 'remark-gfm';
 
-import { lightMdxComponents } from '@/components/features/education/light-mdx';
-import Reveal from '@/components/features/education/Reveal';
 import EducationSummary from '@/components/features/education/EducationSummary';
+import { lightMdxComponents } from '@/components/features/education/light-mdx';
 import ResearchEntryCard from '@/components/features/education/ResearchEntryCard';
+import Reveal from '@/components/features/education/Reveal';
 import type { EducationData } from '@/content/education';
 import type { Hackathon } from '@/content/hackathons';
 import type { ResearchEntry } from '@/content/research';

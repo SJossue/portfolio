@@ -3,14 +3,14 @@ import { NextRequest, NextResponse } from 'next/server';
 import {
   DEPT_CHOICES,
   EARLY_CHOICES,
+  GRID_SIZE,
   isValidChoiceId,
   labelFor,
   PATTERN_LENGTH,
-  GRID_SIZE,
 } from '@/content/field-test';
-import { checkRateLimit } from '@/lib/rate-limit';
 import { sendSubmissionNotification } from '@/lib/field-test/email';
 import { insertSubmission } from '@/lib/field-test/submissions';
+import { checkRateLimit } from '@/lib/rate-limit';
 
 export const runtime = 'nodejs';
 

@@ -1,6 +1,8 @@
 import { addDays, addMinutes } from 'date-fns';
 import { NextRequest, NextResponse } from 'next/server';
+
 import { availabilityRules, meetingTypeById } from '@/content/scheduling';
+import { checkRateLimit } from '@/lib/rate-limit';
 import { getAvailableSlots } from '@/lib/scheduling/availability';
 import {
   findConfirmedBetween,
@@ -11,10 +13,9 @@ import {
 } from '@/lib/scheduling/bookings';
 import { sendConfirmationEmails } from '@/lib/scheduling/email';
 import { createEvent, getBusy, isGoogleConfigured } from '@/lib/scheduling/google';
-import { createZoomMeeting, deleteZoomMeeting, isZoomConfigured } from '@/lib/scheduling/zoom';
-import { checkRateLimit } from '@/lib/rate-limit';
-import { siteConfig } from '@/lib/site';
 import type { BookingInput, Interval } from '@/lib/scheduling/types';
+import { createZoomMeeting, deleteZoomMeeting, isZoomConfigured } from '@/lib/scheduling/zoom';
+import { siteConfig } from '@/lib/site';
 
 export const runtime = 'nodejs';
 

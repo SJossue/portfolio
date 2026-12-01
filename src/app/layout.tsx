@@ -1,8 +1,11 @@
-import type { Metadata, Viewport } from 'next';
-import { JetBrains_Mono, Space_Grotesk } from 'next/font/google';
+import '@/styles/globals.css';
+
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
-import '@/styles/globals.css';
+import type { Metadata, Viewport } from 'next';
+import { JetBrains_Mono, Space_Grotesk } from 'next/font/google';
+
+import ChatLauncher from '@/components/features/chat/ChatLauncher';
 import { JsonLd } from '@/components/features/JsonLd';
 import LogRocketInit from '@/components/features/LogRocketInit';
 import Lightbox from '@/components/features/shared/Lightbox';
@@ -26,6 +29,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
+  themeColor: '#faf8f4',
 };
 
 export const metadata: Metadata = {
@@ -82,6 +86,7 @@ export default function RootLayout({
         {children}
         <SiteFooter />
         <Lightbox />
+        <ChatLauncher />
         <Analytics />
         <SpeedInsights />
       </body>

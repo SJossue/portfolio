@@ -1,5 +1,6 @@
 import { addDays, addMinutes } from 'date-fns';
 import { fromZonedTime, toZonedTime } from 'date-fns-tz';
+
 import type { AvailabilityRules, Interval, Slot } from './types';
 
 interface Params {

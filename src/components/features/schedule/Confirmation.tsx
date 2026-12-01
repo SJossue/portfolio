@@ -1,12 +1,14 @@
 'use client';
 
-import Link from 'next/link';
-import { motion, useReducedMotion } from 'motion/react';
 import { addMinutes } from 'date-fns';
-import { buildIcs } from '@/lib/scheduling/ics';
-import { siteConfig } from '@/lib/site';
-import type { MeetingType } from '@/lib/scheduling/types';
+import { motion, useReducedMotion } from 'motion/react';
+import Link from 'next/link';
+
 import { Button } from '@/components/ui/FormControls';
+import { buildIcs } from '@/lib/scheduling/ics';
+import type { MeetingType } from '@/lib/scheduling/types';
+import { siteConfig } from '@/lib/site';
+
 import { longDayLabel, timeLabel } from './format';
 import { CalendarIcon, CheckIcon, ClockIcon, VideoIcon } from './icons';
 

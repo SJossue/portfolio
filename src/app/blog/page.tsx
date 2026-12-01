@@ -1,6 +1,6 @@
+import { format, parseISO } from 'date-fns';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { format, parseISO } from 'date-fns';
 
 import { getAllPosts } from '@/lib/blog';
 

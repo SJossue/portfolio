@@ -2,7 +2,7 @@
 
 import type { ReactNode } from 'react';
 
-import { useLightboxStore, type LightboxImage } from '@/lib/lightbox-store';
+import { type LightboxImage, useLightboxStore } from '@/lib/lightbox-store';
 
 interface LightboxTriggerProps {
   /** The full sibling set this image belongs to, in display order. */

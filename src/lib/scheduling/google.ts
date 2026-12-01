@@ -1,4 +1,5 @@
 import { JWT } from 'google-auth-library';
+
 import type { Interval } from './types';
 
 const CAL_BASE = 'https://www.googleapis.com/calendar/v3';

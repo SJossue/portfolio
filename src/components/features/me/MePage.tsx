@@ -4,7 +4,7 @@ import { aboutData } from '@/content/about';
 import { contactLinks } from '@/content/contact';
 
 import { splitBio } from './bio';
-import { PhotoMosaic, type MosaicPhoto } from './PhotoMosaic';
+import { type MosaicPhoto, PhotoMosaic } from './PhotoMosaic';
 import { Reveal } from './Reveal';
 
 const ASPECTS = ['aspect-[4/5]', 'aspect-square', 'aspect-[3/4]', 'aspect-[4/3]', 'aspect-[2/3]'];

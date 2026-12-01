@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+
 import { meetingTypeById } from '@/content/scheduling';
 import { findDueForReminder, markReminded } from '@/lib/scheduling/bookings';
 import { sendReminderEmail } from '@/lib/scheduling/email';

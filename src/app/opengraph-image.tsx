@@ -1,4 +1,5 @@
 import { ImageResponse } from 'next/og';
+
 import { siteConfig } from '@/lib/site';
 
 export const alt = `${siteConfig.author} — Mechanical Design Engineer`;

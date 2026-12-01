@@ -1,7 +1,7 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { meetingTypeById } from '@/content/scheduling';
 import type { Slot } from '@/lib/scheduling/types';
@@ -13,8 +13,8 @@ import { GlobeIcon } from './icons';
 import { MeetingTypePicker } from './MeetingTypePicker';
 import { MonthCalendar } from './MonthCalendar';
 import { SlotList } from './SlotList';
-import { SummaryRail } from './SummaryRail';
 import { useBooking } from './store';
+import { SummaryRail } from './SummaryRail';
 import { detectTimezone, offsetLabel, timezoneOptions } from './timezone';
 
 function prettyTz(tz: string) {

@@ -1,4 +1,5 @@
 import { expect, it } from 'vitest';
+
 import { parseFreeBusy } from './google';
 
 const CAL = 'owner@jossue.dev';

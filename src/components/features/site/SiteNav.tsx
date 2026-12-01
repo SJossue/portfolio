@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useEffect, useState } from 'react';
 
 import { siteConfig } from '@/lib/site';
 
@@ -18,18 +19,38 @@ function isActive(pathname: string, href: string) {
 }
 
 /**
- * Site-wide navigation: wordmark on the left, tabs centered. On the overview
- * the bar floats over the photo columns (light text); everywhere else it sits
- * on paper (ink text).
+ * Site-wide navigation, fixed to the top so every tab stays one click away on
+ * long pages: wordmark left, tabs centered. On the overview the bar floats over
+ * the photo columns (light text) until the visitor scrolls past them; everywhere
+ * else it sits on frosted paper (ink text).
  */
 export default function SiteNav() {
   const pathname = usePathname();
-  const overlay = pathname === '/';
+  const [scrolled, setScrolled] = useState(false);
+  const onOverview = pathname === '/';
+
+  useEffect(() => {
+    const threshold = () => (onOverview ? window.innerHeight - 80 : 8);
+    const update = () => setScrolled(window.scrollY > threshold());
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, [onOverview]);
+
+  const overlay = onOverview && !scrolled;
   const tone = overlay ? 'text-white [text-shadow:0_1px_8px_rgba(0,0,0,0.45)]' : 'text-ink';
+  const surface = scrolled || !onOverview ? 'bg-paper/95 backdrop-blur-lg' : '';
+  const edge = scrolled ? 'border-b border-line' : 'border-b border-transparent';
 
   return (
-    <header className={`absolute inset-x-0 top-0 z-40 ${tone}`}>
-      <div className="relative mx-auto flex max-w-7xl flex-col items-center gap-2 px-5 py-4 sm:grid sm:grid-cols-[1fr_auto_1fr] sm:gap-0 sm:px-8">
+    <header
+      className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${tone} ${surface} ${edge}`}
+    >
+      <div className="relative mx-auto flex max-w-7xl flex-col items-center gap-2 px-5 py-3 sm:grid sm:grid-cols-[1fr_auto_1fr] sm:gap-0 sm:px-8 sm:py-4">
         <Link
           href="/"
           className="justify-self-start rounded text-sm font-medium tracking-tight focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
@@ -46,7 +67,7 @@ export default function SiteNav() {
                     href={href}
                     aria-current={active ? 'page' : undefined}
                     className={`relative rounded py-1 transition-opacity focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current ${
-                      active ? 'opacity-100' : 'opacity-60 hover:opacity-100'
+                      active ? 'opacity-100' : 'opacity-80 hover:opacity-100'
                     }`}
                   >
                     {active ? (

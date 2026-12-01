@@ -1,4 +1,5 @@
 import { getSql } from '@/lib/db';
+
 import type { Interval } from './types';
 
 export interface BookingRow {

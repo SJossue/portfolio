@@ -1,4 +1,5 @@
 import { expect, it } from 'vitest';
+
 import { buildIcs } from './ics';
 
 it('builds a valid single-event VCALENDAR', () => {

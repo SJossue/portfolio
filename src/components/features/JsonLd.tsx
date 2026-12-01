@@ -1,5 +1,5 @@
-import { contactLinks } from '@/content/contact';
 import { aboutData } from '@/content/about';
+import { contactLinks } from '@/content/contact';
 import { siteConfig } from '@/lib/site';
 
 export function JsonLd() {

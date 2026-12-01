@@ -1,6 +1,7 @@
 'use client';
 
 import { meetingTypes } from '@/content/scheduling';
+
 import { ChevronRight, ClockIcon } from './icons';
 
 interface MeetingTypePickerProps {

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+
 import { meetingTypeById } from '@/content/scheduling';
 import { cancelByToken, findByToken } from '@/lib/scheduling/bookings';
 import { sendCancellationEmails } from '@/lib/scheduling/email';

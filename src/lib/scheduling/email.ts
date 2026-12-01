@@ -1,5 +1,7 @@
 import { Resend } from 'resend';
+
 import { siteConfig } from '@/lib/site';
+
 import { buildIcs } from './ics';
 import type { MeetingType } from './types';
 

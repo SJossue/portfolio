@@ -219,6 +219,7 @@ export function FieldTest() {
         <div
           className="mb-10 flex gap-1.5"
           role="progressbar"
+          aria-label="Progress"
           aria-valuenow={progress}
           aria-valuemin={0}
           aria-valuemax={6}
@@ -258,11 +259,11 @@ export function FieldTest() {
               value={name}
               onChange={(e) => setName(e.target.value)}
             />
-            <div className="flex items-start gap-2.5 rounded-xl border border-amber-400/25 bg-amber-400/[0.06] p-3.5">
-              <span aria-hidden="true" className="text-amber-400">
+            <div className="border-accent/30 bg-accent/5 flex items-start gap-2.5 rounded-xl border p-3.5">
+              <span aria-hidden="true" className="text-accent">
                 ⚠
               </span>
-              <p className="text-xs leading-relaxed text-amber-200/90">
+              <p className="text-xs leading-relaxed text-ink">
                 Once you hit Start, there&apos;s no going back to an earlier step. Make sure
                 you&apos;re ready before you begin.
               </p>

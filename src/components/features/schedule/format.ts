@@ -1,4 +1,5 @@
 import { formatInTimeZone } from 'date-fns-tz';
+
 import type { Slot } from '@/lib/scheduling/types';
 
 /** YYYY-MM-DD key for a slot in the visitor's timezone. */

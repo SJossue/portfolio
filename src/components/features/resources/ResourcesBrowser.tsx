@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { useEffect, useRef, useState } from 'react';
 
 import type {
   ResourceItem,
@@ -72,7 +72,7 @@ function ItemCardBody({ item }: { item: ResourceItem }) {
   return (
     <>
       <TypeBadge type={item.type} />
-      <h3 className="mt-2 text-base font-bold text-ink">{item.title}</h3>
+      <h2 className="mt-2 text-base font-bold text-ink">{item.title}</h2>
       <p className="mt-2 text-sm leading-relaxed text-muted">{item.note}</p>
       {item.tags?.length ? (
         <div className="mt-3">
@@ -92,7 +92,7 @@ function StageCardBody({ stage }: { stage: ResourceStage }) {
       <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-accent">
         {stage.subtitle}
       </p>
-      <h3 className="mt-2 text-lg font-bold text-ink">{stage.name}</h3>
+      <h2 className="mt-2 text-lg font-bold text-ink">{stage.name}</h2>
       <p className="mt-2 text-sm leading-relaxed text-muted">{stage.intro}</p>
       <span className="mt-4 inline-flex items-center gap-1 font-mono text-xs font-semibold text-accent">
         {stage.items.length} {stage.items.length === 1 ? 'resource' : 'resources'}{' '}

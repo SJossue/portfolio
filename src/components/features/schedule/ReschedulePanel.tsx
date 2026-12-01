@@ -1,9 +1,11 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import type { Slot } from '@/lib/scheduling/types';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+
 import { Button, Card } from '@/components/ui/FormControls';
+import type { Slot } from '@/lib/scheduling/types';
+
 import { groupByDay, longDayLabel, timeLabel } from './format';
 import { CalendarIcon, CheckIcon, GlobeIcon } from './icons';
 import { MonthCalendar } from './MonthCalendar';
