@@ -1,5 +1,6 @@
 import Image from 'next/image';
 
+import { LightboxTrigger } from '@/components/features/shared/LightboxTrigger';
 import { experienceData, type ExperienceEntry } from '@/content/experience';
 
 import Reveal from './Reveal';
@@ -51,57 +52,60 @@ function OrgLogo({ entry }: { entry: ExperienceEntry }) {
   );
 }
 
+function Photos({ entry }: { entry: ExperienceEntry }) {
+  if (!entry.images?.length) return null;
+  const lightbox = entry.images.map(({ src, alt }) => ({ src, alt }));
+  return (
+    <ul className="mt-4 grid grid-cols-3 gap-2 sm:gap-3">
+      {entry.images.map((image, i) => (
+        <li key={image.src}>
+          <LightboxTrigger
+            images={lightbox}
+            index={i}
+            className="group relative block aspect-[4/3] w-full cursor-zoom-in overflow-hidden bg-line"
+          >
+            <Image
+              src={image.src}
+              alt={image.alt}
+              fill
+              sizes="(min-width: 1024px) 18vw, 30vw"
+              className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+            />
+          </LightboxTrigger>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function Entry({ entry }: { entry: ExperienceEntry }) {
   const upcoming = UPCOMING_IDS.has(entry.id);
   return (
-    <Reveal className="grid gap-4 border-t border-line py-8 md:grid-cols-[11rem_1fr] md:gap-10">
-      <p className="font-mono text-xs text-muted md:pt-1.5">
-        {entry.period}
-        {upcoming ? <span className="mt-1 block text-accent">upcoming</span> : null}
-      </p>
+    <Reveal className="border-t border-line py-8">
       <div className="flex gap-4">
         <OrgLogo entry={entry} />
         <div className="min-w-0 flex-1">
           <h3 className="text-lg font-bold text-ink">{entry.role}</h3>
           <p className="text-sm text-muted">{entry.company}</p>
-          <p className="text-ink/80 mt-3 text-sm leading-relaxed">{entry.description}</p>
-
-          {entry.achievements && entry.achievements.length > 0 ? (
-            <ul className="text-ink/80 mt-3 list-disc space-y-1 pl-4 text-sm">
-              {entry.achievements.map((a) => (
-                <li key={a}>{a}</li>
-              ))}
-            </ul>
-          ) : null}
-
-          {entry.images && entry.images.length > 0 ? (
-            <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
-              {entry.images.map((src) => (
-                <li key={src} className="relative aspect-[4/3] overflow-hidden rounded-lg bg-line">
-                  <Image
-                    src={src}
-                    alt={`${entry.role} at ${entry.company}`}
-                    fill
-                    sizes="(min-width: 640px) 200px, 45vw"
-                    className="object-cover"
-                  />
-                </li>
-              ))}
-            </ul>
-          ) : null}
-
-          <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Skills and tools">
-            {entry.techStack.map((tech) => (
-              <li
-                key={tech}
-                className="bg-ink/5 rounded-md px-2 py-0.5 font-mono text-[11px] text-muted"
-              >
-                {tech}
-              </li>
-            ))}
-          </ul>
+          <p className="mt-1 font-mono text-xs text-muted">
+            {entry.period}
+            {upcoming ? <span className="ml-2 text-accent">upcoming</span> : null}
+          </p>
         </div>
       </div>
+
+      <Photos entry={entry} />
+
+      <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Skills and tools">
+        {entry.techStack.map((tech) => (
+          <li
+            key={tech}
+            className="bg-ink/5 rounded-md px-2 py-0.5 font-mono text-[11px] text-muted"
+          >
+            {tech}
+          </li>
+        ))}
+      </ul>
     </Reveal>
   );
 }

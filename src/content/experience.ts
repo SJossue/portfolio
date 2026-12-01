@@ -7,8 +7,8 @@ export interface ExperienceEntry {
   section: 'experience' | 'leadership';
   description: string;
   techStack: string[];
-  achievements?: string[];
-  images?: string[];
+  /** Up to three photos shown side by side under the role. */
+  images?: { src: string; alt: string }[];
   /** Path to a real org logo under /public; falls back to a monogram tile when absent. */
   logo?: string;
 }
@@ -46,6 +46,11 @@ export const experienceData: ExperienceEntry[] = [
     section: 'experience',
     description:
       'Authored the civil and layout design review (IFR pageturn) for a 138kV ring-bus substation expansion, validating structural steel alignment, H-frame foundation elevations, and disconnect-switch coordination against geotechnical and survey data. Audited legacy foundation drawings and ran field walkdowns across a $60M+, 5-project substation portfolio, matching CAD drawings to as-built conditions and introducing verification test pits after identifying legacy foundations 5 ft below grade.',
+    images: [
+      { src: '/work/PSEG-transformer.jpg', alt: 'A substation transformer at the PSEG site' },
+      { src: '/work/PSEG-intern2.jpg', alt: 'The PSEG intern group in front of a cooling tower' },
+      { src: '/work/PSEG-intern.jpg', alt: 'In front of the PSEG sign at the company office' },
+    ],
     techStack: [
       'Electrical T&D',
       'Substation Design Review',
@@ -62,6 +67,17 @@ export const experienceData: ExperienceEntry[] = [
     section: 'experience',
     description:
       'Designed the 912 × 728 × 145 mm chassis base in Autodesk Fusion for Tyler, a 50 lb autonomous floor-tiling robot, sizing it for standard doorways, center of mass, and wheel clearance. Engineered interchangeable end-effectors (a three-pad vacuum gripper on Hitec HLS12 linear servos for LVT and VCT, and a hook-and-loop pad for 305 × 305 mm carpet tile) with a quick-release tool-change interface balanced by moments to hold a ±1mm placement spec, replacing 8 screws with 2 latches. Split the PETG side panel to fit the build volume and speed service. Tyler is deployed at Plaza Las Américas, Puerto Rico, installing flooring at 100 sq ft/hr, and the panel design allowed an on-site wire repair during deployment.',
+    images: [
+      {
+        src: '/projects/tyler/tyler-hero.webp',
+        alt: 'Tyler on an interior floor, ready to place tile',
+      },
+      { src: '/projects/tyler/tyler-crew.webp', alt: 'Tyler on the jobsite with the install crew' },
+      {
+        src: '/projects/tyler/tyler-suction-carriage.webp',
+        alt: 'The suction carriage end-effector',
+      },
+    ],
     techStack: ['Autodesk Fusion', 'Creo', 'GD&T', 'Tolerance Analysis', 'Servo Mechanisms'],
     logo: '/experience/hfr.png',
   },
@@ -73,6 +89,17 @@ export const experienceData: ExperienceEntry[] = [
     section: 'experience',
     description:
       'Performed finite element analysis (FEA) across 12+ design iterations evaluating roll-cage performance under 15g front, 10g side, and 8g rear impacts — achieving a 12% weight reduction at a 1.5× factor of safety. Separately ran static FEA on the 4130 steel frame and suspension tabs, cutting 3.6 lb (4.35%) and converging tab designs toward a 1.2 factor of safety, correlated with load-rig testing. Laser-cut tubing on a fiber laser and TIG-welded suspension and mounting tabs onto the 2026 car, which completed a 4-hour mock endurance race with no critical failures for the first time in 5 years.',
+    images: [
+      { src: '/projects/stress-analysis/baja-action-run.png', alt: 'The Baja car on course' },
+      {
+        src: '/projects/stress-analysis/stressed-chassis.jpeg',
+        alt: 'Stress results on the chassis frame',
+      },
+      {
+        src: '/projects/stress-analysis/chassis-weld-shock-mount.png',
+        alt: 'Weld and shock-mount detail',
+      },
+    ],
     techStack: ['Creo', 'FEA Simulation', 'TIG Welding', 'Laser Cutting'],
     logo: '/experience/baja.png',
   },
@@ -84,6 +111,12 @@ export const experienceData: ExperienceEntry[] = [
     section: 'experience',
     description:
       'On the Regional Public Affairs team, built and deployed a stakeholder-tracking dashboard consolidating municipal outreach across 185 municipalities — adopted by Public Affairs to coordinate infrastructure permitting for a utility serving 2.4M electric and 1.9M gas customers. Created communications materials and conducted research on key policy issues.',
+    images: [
+      {
+        src: '/work/PSEG-community-service.jpg',
+        alt: 'With PSEG colleagues at a community service event',
+      },
+    ],
     techStack: ['Community Outreach', 'Research', 'Communication'],
     logo: '/experience/pseg.png',
   },
@@ -108,6 +141,10 @@ export const experienceData: ExperienceEntry[] = [
     section: 'leadership',
     description:
       "Lead internal chapter operations for NJIT's largest engineering organization — coordinating the executive board, internal communications, and member engagement while mentoring members across the chapter's engineering team. Secured $40,000+ in operating funding through a targeted outreach campaign, building partnerships with Deans, Department Chairs, and Executive Cabinets to support 410+ active students and alumni.",
+    images: [
+      { src: '/social/shpe-eboard-meeting.jpg', alt: 'SHPE NJIT e-board meeting around a table' },
+      { src: '/social/shpe-convention.png', alt: 'At the SHPE national convention' },
+    ],
     techStack: ['Leadership', 'Fundraising', 'Chapter Operations', 'Mentorship'],
     logo: '/experience/shpe.png',
   },
@@ -119,6 +156,11 @@ export const experienceData: ExperienceEntry[] = [
     section: 'leadership',
     description:
       "Managed the chapter's digital infrastructure and led a 5-member engineering team — establishing version control, pull requests, and CI/CD workflows while mentoring members in modern software development. Shipped the chapter's mobile app in 27 days — SHPE's highest-rated app nationally, reaching 300 users in its first month and now live on the Apple App Store and Google Play.",
+    images: [
+      { src: '/projects/shpe-web/gala-home.jpg', alt: 'The Gala microsite home page' },
+      { src: '/projects/shpe-web/convention.png', alt: 'The convention microsite' },
+      { src: '/projects/shpe-app/app-store-home-feed.jpg', alt: 'The SHPE NJIT app home feed' },
+    ],
     techStack: ['React Native', 'Supabase', 'Next.js', 'Tailwind CSS'],
     logo: '/experience/shpe.png',
   },
@@ -162,6 +204,7 @@ export const experienceData: ExperienceEntry[] = [
     section: 'leadership',
     description:
       'Collaborated with local community organizations to foster partnerships. Coordinated service opportunities and managed disciplinary issues within the Senate, overseeing impeachment hearings and upholding student governance.',
+    images: [{ src: '/social/jossue-njit-president.jpg', alt: 'With the NJIT president' }],
     techStack: ['Public Relations', 'Policy Interpretation', 'Leadership'],
     logo: '/experience/senate.png',
   },
@@ -173,6 +216,10 @@ export const experienceData: ExperienceEntry[] = [
     section: 'leadership',
     description:
       'Led a 6-member team in an 8-week CHPRD NJ Fellows Project to develop a strategic plan adopted by HISPA. Gained hands-on experience in public service collaborating with industry leaders and public officials.',
+    images: [
+      { src: '/work/CHPRD-fellowship.jpg', alt: 'At the CHPRD fellowship banner' },
+      { src: '/social/jossue-governor-selfie.jpg', alt: 'Selfie with the governor' },
+    ],
     techStack: ['Public Service', 'Strategic Planning', 'Leadership'],
     logo: '/experience/new-jersey.png',
   },
