@@ -30,9 +30,7 @@ function ProjectCard({ project, priority }: { project: Project; priority: boolea
       </h2>
       <p className="mt-1.5 leading-relaxed text-muted">{firstSentence(project.description)}</p>
       <p className="mt-3 font-mono text-xs leading-relaxed text-muted">
-        <span aria-hidden>🔨 </span>
-        <span className="sr-only">Built with: </span>
-        {project.techStack.slice(0, 4).join(', ')}
+        <span className="text-accent">tools</span> · {project.techStack.slice(0, 4).join(', ')}
       </p>
     </Link>
   );

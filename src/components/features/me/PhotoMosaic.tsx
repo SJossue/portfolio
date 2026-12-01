@@ -10,7 +10,7 @@ export interface MosaicPhoto extends LightboxImage {
   aspect: string;
 }
 
-/** Photo mosaic: varied aspect ratios, grayscale until hover/focus, opens the global lightbox. */
+/** Photo mosaic: varied aspect ratios, opens the global lightbox. */
 export function PhotoMosaic({ photos }: { photos: MosaicPhoto[] }) {
   const images: LightboxImage[] = photos.map(({ src, alt }) => ({ src, alt }));
   return (
@@ -28,7 +28,7 @@ export function PhotoMosaic({ photos }: { photos: MosaicPhoto[] }) {
                 alt={photo.alt}
                 fill
                 sizes="(min-width: 640px) 33vw, 50vw"
-                className="object-cover grayscale transition duration-500 group-hover:scale-[1.03] group-hover:grayscale-0 group-focus-visible:grayscale-0"
+                className="object-cover transition duration-500 group-hover:scale-[1.03]"
               />
             </LightboxTrigger>
           </Reveal>

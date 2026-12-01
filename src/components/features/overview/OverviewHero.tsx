@@ -14,11 +14,11 @@ interface Column {
 
 const COLUMNS: Column[] = [
   {
-    src: '/social/accord-mechanic-work.jpg',
-    alt: 'Jossue working on a car wheel hub, jack stand and tools beside him on a tree-lined street',
-    position: '70% 75%',
+    src: '/social/jossue-accord-photo-together.jpg',
+    alt: 'Jossue standing on a lowered white Honda Accord at dusk, overlooking a river and hills',
+    position: '50% 60%',
     grayscale: true,
-    className: 'hidden md:block md:w-1/4',
+    className: 'hidden md:block md:w-1/3',
     delay: 0.15,
   },
   {
@@ -26,20 +26,20 @@ const COLUMNS: Column[] = [
     alt: 'Portrait of Jossue Sarango smiling in a dark suit and striped tie',
     position: '50% 25%',
     grayscale: false,
-    className: 'w-full md:w-1/2',
+    className: 'w-full md:w-1/3',
     delay: 0,
   },
   {
-    src: '/social/shpe-eboard-meeting.jpg',
-    alt: 'Jossue leading an SHPE meeting around a table with fellow students',
-    position: '68% 50%',
+    src: '/jossue/taiwan-panelist.jpg',
+    alt: 'Jossue speaking into a microphone at a podium during a panel in Taiwan',
+    position: '50% 50%',
     grayscale: true,
-    className: 'hidden md:block md:w-1/4',
+    className: 'hidden md:block md:w-1/3',
     delay: 0.3,
   },
 ];
 
-const SIZES = ['25vw', '50vw', '25vw'];
+const SIZES = ['34vw', '34vw', '34vw'];
 
 /** Full-viewport photo columns: center in color, sides grayscale, staggered reveal. */
 export default function OverviewHero({ name, role }: { name: string; role: string }) {

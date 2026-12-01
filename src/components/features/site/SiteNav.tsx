@@ -37,7 +37,7 @@ export default function SiteNav() {
           {siteConfig.name.toLowerCase()}
         </Link>
         <nav aria-label="Primary">
-          <ul className="flex items-center gap-5 text-sm sm:gap-7">
+          <ul className="flex items-center gap-4 text-[13px] sm:gap-7 sm:text-sm">
             {NAV_ITEMS.map(({ href, label }) => {
               const active = isActive(pathname, href);
               return (
@@ -50,10 +50,16 @@ export default function SiteNav() {
                     }`}
                   >
                     {active ? (
-                      <span
-                        aria-hidden="true"
-                        className="absolute -left-3 top-1/2 h-1 w-1 -translate-y-1/2 rounded-full bg-current"
-                      />
+                      <>
+                        <span
+                          aria-hidden="true"
+                          className="absolute -left-3 top-1/2 hidden h-1 w-1 -translate-y-1/2 rounded-full bg-current sm:block"
+                        />
+                        <span
+                          aria-hidden="true"
+                          className="absolute -bottom-0.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-current sm:hidden"
+                        />
+                      </>
                     ) : null}
                     {label}
                   </Link>
