@@ -55,3 +55,12 @@ describe('Project case study', () => {
     );
   });
 });
+
+describe('case study related links', () => {
+  it('renders the external-link arrow as a character, not a literal entity', async () => {
+    const ui = await ProjectPage({ params: Promise.resolve({ id: 'shpe-app' }) });
+    const { container } = render(ui);
+    expect(container.textContent).not.toMatch(/&nearr;|&NEARR;/i);
+    expect(screen.getByRole('link', { name: /App Store/i })).toHaveTextContent('↗');
+  });
+});

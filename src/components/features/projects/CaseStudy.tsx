@@ -2,118 +2,171 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 import { LightboxTrigger } from '@/components/features/shared/LightboxTrigger';
-import { imageDimensions } from '@/content/project-media';
 import type { Project } from '@/content/projects';
 
 import { BeforeAfterSlider } from './BeforeAfterSlider';
-import { buildExternalLinks, resolveHeroHackathon } from './helpers';
+import { type Figure, type FigureGroup, planFigures, type Slot } from './figures';
+import { buildExternalLinks, firstSentence, resolveHeroHackathon } from './helpers';
+import { ImageCarousel } from './ImageCarousel';
 
-const label = 'font-mono text-xs uppercase tracking-[0.25em] text-accent';
+const heading = 'text-xl font-semibold tracking-tight text-ink';
+const body = 'space-y-4 text-[0.95rem] leading-relaxed text-ink/80';
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+/** Width cap per orientation so tall or square images are never stretched across the column. */
+const SOLO_WIDTH = { landscape: 'w-full', square: 'w-[70%]', portrait: 'w-[45%]' } as const;
+
+function FigureImage({
+  figure,
+  title,
+  sizes,
+  lightbox,
+  index,
+}: {
+  figure: Figure;
+  title: string;
+  sizes: string;
+  lightbox: { src: string; alt: string }[];
+  index: number;
+}) {
   return (
-    <section className="grid gap-3 border-t border-line pt-8 md:grid-cols-[10rem_1fr] md:gap-10">
-      <h2 className={label}>{title}</h2>
-      <div className="max-w-prose leading-relaxed text-ink">{children}</div>
+    <LightboxTrigger
+      images={lightbox}
+      index={index}
+      className="block w-full cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+    >
+      <Image
+        src={figure.src}
+        alt={`${title}: ${figure.caption}`}
+        width={figure.width}
+        height={figure.height}
+        sizes={sizes}
+        className="h-auto w-full"
+      />
+    </LightboxTrigger>
+  );
+}
+
+function FigureGroupView({
+  group,
+  title,
+  all,
+  lightbox,
+}: {
+  group: FigureGroup;
+  title: string;
+  all: Figure[];
+  lightbox: { src: string; alt: string }[];
+}) {
+  const indexOf = (f: Figure) => all.findIndex((x) => x.src === f.src);
+
+  if (group.kind === 'solo') {
+    const [figure] = group.figures;
+    return (
+      <figure className="my-8">
+        <div className={`mx-auto ${SOLO_WIDTH[figure.orientation]}`}>
+          <FigureImage
+            figure={figure}
+            title={title}
+            sizes="(min-width: 1024px) 800px, 92vw"
+            lightbox={lightbox}
+            index={indexOf(figure)}
+          />
+        </div>
+        <figcaption className="mt-2 text-center font-mono text-xs text-muted">
+          {figure.caption}
+        </figcaption>
+      </figure>
+    );
+  }
+
+  const cols = group.kind === 'pair' ? 2 : group.figures.length;
+  return (
+    <figure className="my-8">
+      <div
+        className={`grid items-start gap-2 ${
+          group.kind === 'strip'
+            ? 'mx-auto max-w-[85%]'
+            : group.figures.every((f) => f.orientation === 'portrait')
+              ? 'mx-auto max-w-[65%]'
+              : ''
+        }`}
+        style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}
+      >
+        {group.figures.map((figure) => (
+          <div key={figure.src}>
+            <FigureImage
+              figure={figure}
+              title={title}
+              sizes={`(min-width: 1024px) ${Math.round(800 / cols)}px, ${Math.round(92 / cols)}vw`}
+              lightbox={lightbox}
+              index={indexOf(figure)}
+            />
+            {group.kind === 'pair' ? (
+              <p className="mt-2 text-center font-mono text-xs text-muted">{figure.caption}</p>
+            ) : null}
+          </div>
+        ))}
+      </div>
+      {group.kind === 'strip' ? (
+        <figcaption className="mt-2 text-center font-mono text-xs text-muted">
+          {group.figures.map((f) => f.caption).join(' · ')}
+        </figcaption>
+      ) : null}
+    </figure>
+  );
+}
+
+const linkButton =
+  'flex items-center justify-center gap-2 border border-ink/70 px-4 py-3 text-center font-mono text-xs uppercase tracking-wider text-ink transition-colors hover:bg-ink hover:text-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
+
+function RelatedLinks({ project }: { project: Project }) {
+  const links = buildExternalLinks(project);
+  if (links.length === 0 && !project.report) return null;
+  return (
+    <section aria-labelledby="related-links" className="mt-16">
+      <h2 id="related-links" className={heading}>
+        Related Links
+      </h2>
+      <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+        {links.map(({ label, url, locked }) => (
+          <li key={url}>
+            {locked ? (
+              <span
+                title="Private repository — not publicly accessible"
+                aria-disabled="true"
+                className="flex cursor-not-allowed items-center justify-center gap-2 border border-line px-4 py-3 font-mono text-xs uppercase tracking-wider text-muted"
+              >
+                {label} · private
+              </span>
+            ) : (
+              <a href={url} target="_blank" rel="noopener noreferrer" className={linkButton}>
+                {label} <span aria-hidden>↗</span>
+              </a>
+            )}
+          </li>
+        ))}
+        {project.report ? (
+          <li>
+            <a
+              href={project.report.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={linkButton}
+            >
+              {project.report.label ?? 'Read the report'}
+              <span className="text-muted">
+                PDF{project.report.pages ? ` · ${project.report.pages}p` : ''}
+              </span>
+            </a>
+          </li>
+        ) : null}
+      </ul>
     </section>
   );
 }
 
-function Gallery({ images, title }: { images: string[]; title: string }) {
-  const allPortrait = images.every((src) => {
-    const [w, h] = imageDimensions[src] ?? [16, 9];
-    return h / w >= 1.2;
-  });
-  const cols = images.length === 4 ? 2 : Math.min(images.length, 3);
-  const lightboxImages = images.map((src, i) => ({ src, alt: `${title} — image ${i + 1}` }));
-  return (
-    <div
-      className={allPortrait ? 'grid gap-3' : 'columns-1 gap-4 sm:columns-2'}
-      style={allPortrait ? { gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` } : undefined}
-    >
-      {images.map((src, i) => {
-        const [w, h] = imageDimensions[src] ?? [1600, 900];
-        return (
-          <figure
-            key={src}
-            className={`bg-ink/5 overflow-hidden rounded-xl border border-line ${
-              allPortrait ? '' : 'mb-4 [break-inside:avoid]'
-            }`}
-          >
-            <LightboxTrigger
-              images={lightboxImages}
-              index={i}
-              className="block w-full cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
-            >
-              <Image
-                src={src}
-                alt={`${title} — image ${i + 1}`}
-                width={w}
-                height={h}
-                sizes={
-                  allPortrait
-                    ? `(min-width: 1024px) ${Math.round(60 / cols)}vw, ${Math.round(92 / cols)}vw`
-                    : '(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw'
-                }
-                className="h-auto w-full"
-              />
-            </LightboxTrigger>
-          </figure>
-        );
-      })}
-    </div>
-  );
-}
-
-function LinkList({ project }: { project: Project }) {
-  const links = buildExternalLinks(project);
-  if (links.length === 0 && !project.report) return null;
-  return (
-    <ul className="flex flex-wrap gap-3">
-      {links.map(({ label: text, url, locked }) => (
-        <li key={url}>
-          {locked ? (
-            <span
-              title="Private repository — not publicly accessible"
-              aria-disabled="true"
-              className="inline-flex cursor-not-allowed items-center gap-2 rounded-full border border-line px-4 py-2 text-sm text-muted"
-            >
-              {text}
-              <span className="font-mono text-[10px] uppercase tracking-wider">Private</span>
-            </span>
-          ) : (
-            <a
-              href={url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-sm text-ink transition-colors hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-            >
-              {text} <span aria-hidden>&nearr;</span>
-            </a>
-          )}
-        </li>
-      ))}
-      {project.report ? (
-        <li>
-          <a
-            href={project.report.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-sm text-ink transition-colors hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-          >
-            {project.report.label ?? 'Report'}
-            <span className="font-mono text-[10px] uppercase tracking-wider text-muted">
-              PDF{project.report.pages ? ` · ${project.report.pages}p` : ''}
-            </span>
-          </a>
-        </li>
-      ) : null}
-    </ul>
-  );
-}
-
 const pagerLink =
-  'group block rounded-xl border border-line p-5 transition-colors hover:border-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
+  'group block border border-line p-5 transition-colors hover:border-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
 
 export default function CaseStudy({
   project,
@@ -135,100 +188,141 @@ export default function CaseStudy({
       ? { text: project.banner.name, place: project.banner.location, award: undefined }
       : null;
 
+  const plan = planFigures(project);
+  const lightbox = plan.all.map((f) => ({ src: f.src, alt: `${project.title}: ${f.caption}` }));
+  const inline = (slot: Slot) =>
+    (plan.bySlot[slot] ?? []).map((group, i) => (
+      <FigureGroupView
+        key={`${slot}-${i}`}
+        group={group}
+        title={project.title}
+        all={plan.all}
+        lightbox={lightbox}
+      />
+    ));
+  const carouselStart = plan.all.length - plan.carousel.length;
+
   return (
-    <article className="mx-auto max-w-5xl px-5 pb-8 pt-24 sm:px-8">
+    <article className="mx-auto max-w-[50rem] px-5 pb-8 pt-24 sm:px-8">
       <Link
         href="/projects"
-        className="inline-flex items-center gap-2 rounded font-mono text-sm text-muted transition-colors hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+        className="inline-flex items-center gap-2 rounded font-mono text-sm text-muted transition-colors hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
       >
         <span aria-hidden>&larr;</span> all projects
       </Link>
 
-      <h1 className="mt-8 max-w-3xl text-4xl font-bold tracking-tight text-ink sm:text-5xl">
-        {project.title}
-      </h1>
-      {banner ? (
-        <p className="mt-3 font-mono text-sm text-muted">
-          {banner.award ? <span className="text-accent">{banner.award} · </span> : null}
-          {banner.text} · {banner.place}
+      <header className="mt-10 text-center">
+        <h1 className="font-serif text-4xl font-normal tracking-tight text-ink sm:text-6xl">
+          {project.title}
+        </h1>
+        <p className="mx-auto mt-8 max-w-[34rem] font-mono text-sm leading-relaxed text-ink">
+          {firstSentence(project.description)}
         </p>
-      ) : null}
-      <p className="mt-5 max-w-prose text-lg leading-relaxed text-muted">{project.description}</p>
+        {banner ? (
+          <p className="mt-4 font-mono text-xs text-muted">
+            {banner.award ? <span className="text-accent">{banner.award} · </span> : null}
+            {banner.text} · {banner.place}
+          </p>
+        ) : null}
+        <ul
+          aria-label="Tech stack"
+          className="mx-auto mt-4 flex max-w-[34rem] flex-wrap justify-center gap-x-3 gap-y-1 font-mono text-xs text-muted"
+        >
+          {project.techStack.map((tech) => (
+            <li key={tech}>{tech}</li>
+          ))}
+        </ul>
+      </header>
 
-      {project.heroImage ? (
-        <div className="bg-ink/5 relative mt-10 aspect-[16/9] w-full overflow-hidden rounded-2xl border border-line">
-          <Image
-            src={project.heroImage}
-            alt={project.title}
-            fill
-            sizes="(min-width: 1024px) 64rem, 100vw"
-            priority
-            className="object-cover"
-            style={project.heroPosition ? { objectPosition: project.heroPosition } : undefined}
-          />
-        </div>
-      ) : null}
+      <div className="mt-14">
+        {project.scope ? (
+          <section>
+            <h2 className={heading}>The Challenge</h2>
+            <div className={`mt-3 ${body}`}>
+              <p>{project.scope}</p>
+            </div>
+            {inline('scope')}
+          </section>
+        ) : null}
 
-      <ul aria-label="Tech stack" className="mt-6 flex flex-wrap gap-2">
-        {project.techStack.map((tech) => (
-          <li
-            key={tech}
-            className="rounded-full border border-line px-3 py-1 font-mono text-xs text-muted"
-          >
-            {tech}
-          </li>
-        ))}
-      </ul>
+        {project.approach ? (
+          <section className="mt-12">
+            <h2 className={heading}>The Approach</h2>
+            <div className={`mt-3 ${body}`}>
+              <p>{project.approach}</p>
+            </div>
+            {inline('approach')}
+          </section>
+        ) : null}
 
-      <div className="mt-12 space-y-8">
-        {project.scope ? <Section title="Scope">{project.scope}</Section> : null}
-        {project.approach ? <Section title="Approach">{project.approach}</Section> : null}
-        {project.outcome ? <Section title="Outcome">{project.outcome}</Section> : null}
+        {project.outcome ? (
+          <section className="mt-12">
+            <h2 className={heading}>The Results</h2>
+            <div className={`mt-3 ${body}`}>
+              <p>{project.outcome}</p>
+            </div>
+            {project.beforeAfter ? (
+              <figure className="my-8">
+                <BeforeAfterSlider
+                  before={project.beforeAfter.before}
+                  after={project.beforeAfter.after}
+                  beforeLabel={project.beforeAfter.beforeLabel}
+                  afterLabel={project.beforeAfter.afterLabel}
+                  aspectRatio={project.beforeAfter.aspectRatio}
+                  alt={project.title}
+                />
+                <figcaption className="mt-2 text-center font-mono text-xs text-muted">
+                  Drag to compare before and after
+                </figcaption>
+              </figure>
+            ) : null}
+            {inline('outcome')}
+          </section>
+        ) : null}
+
         {project.lessons?.length ? (
-          <Section title="Lessons">
-            <ul className="list-disc space-y-2 pl-5">
+          <section className="mt-12">
+            <h2 className={heading}>What I Learned</h2>
+            <ul className={`mt-3 list-disc pl-5 ${body}`}>
               {project.lessons.map((l) => (
                 <li key={l}>{l}</li>
               ))}
             </ul>
-          </Section>
+          </section>
         ) : null}
-        {project.beforeAfter ? (
-          <section className="border-t border-line pt-8">
-            <h2 className={`${label} mb-4`}>Before / After</h2>
-            <BeforeAfterSlider
-              before={project.beforeAfter.before}
-              after={project.beforeAfter.after}
-              beforeLabel={project.beforeAfter.beforeLabel}
-              afterLabel={project.beforeAfter.afterLabel}
-              aspectRatio={project.beforeAfter.aspectRatio}
-              alt={project.title}
+
+        {plan.carousel.length > 0 ? (
+          <section aria-labelledby="gallery-heading" className="mt-16">
+            <h2 id="gallery-heading" className={`${heading} mb-4`}>
+              Gallery
+            </h2>
+            <ImageCarousel
+              slides={plan.carousel.map((f) => ({
+                src: f.src,
+                alt: `${project.title}: ${f.caption}`,
+                caption: f.caption,
+              }))}
+              lightbox={lightbox}
+              startIndex={carouselStart}
             />
           </section>
         ) : null}
-        {project.images?.length ? (
-          <section className="border-t border-line pt-8">
-            <h2 className={`${label} mb-4`}>Gallery</h2>
-            <Gallery images={project.images} title={project.title} />
-          </section>
-        ) : null}
-        <section className="border-t border-line pt-8" aria-label="Links">
-          <LinkList project={project} />
-        </section>
+
+        <RelatedLinks project={project} />
       </div>
 
-      <nav aria-label="More projects" className="mt-16 grid gap-4 sm:grid-cols-2">
+      <p className="mt-20 text-center font-mono text-sm text-ink">
+        let&apos;s make something amazing.
+      </p>
+
+      <nav aria-label="More projects" className="mt-10 grid gap-4 sm:grid-cols-2">
         <Link href={`/projects/${prev.id}`} className={pagerLink}>
           <span className="font-mono text-xs text-muted">&larr; previous</span>
-          <span className="mt-1 block font-bold text-ink group-hover:text-accent">
-            {prev.title}
-          </span>
+          <span className="mt-1 block font-semibold text-ink">{prev.title}</span>
         </Link>
         <Link href={`/projects/${next.id}`} className={`${pagerLink} sm:text-right`}>
           <span className="font-mono text-xs text-muted">next &rarr;</span>
-          <span className="mt-1 block font-bold text-ink group-hover:text-accent">
-            {next.title}
-          </span>
+          <span className="mt-1 block font-semibold text-ink">{next.title}</span>
         </Link>
       </nav>
     </article>
