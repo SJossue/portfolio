@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { useEffect, useState } from 'react';
 
 import { INTRO_DONE_EVENT } from './IntroOverlay';
+import { useHeroShrink } from './useHeroShrink';
 
 interface Column {
   src: string;
@@ -49,6 +50,7 @@ const SIZES = ['34vw', '34vw', '34vw'];
 /** Full-viewport photo columns: center in color, sides grayscale, staggered reveal. */
 export default function OverviewHero({ name, role }: { name: string; role: string }) {
   const reduce = useReducedMotion();
+  const { enabled, stage, body, fade } = useHeroShrink();
   const [ready, setReady] = useState(false);
   const [afterIntro, setAfterIntro] = useState(false);
 
@@ -72,61 +74,79 @@ export default function OverviewHero({ name, role }: { name: string; role: strin
   const shown = { clipPath: 'inset(0 0 0% 0)' };
 
   return (
-    <section className="relative flex h-dvh min-h-[28rem] w-full overflow-hidden bg-ink">
-      {COLUMNS.map((col, i) => (
-        <motion.div
-          key={col.src}
-          className={`relative h-full overflow-hidden ${col.className}`}
-          initial={reduce ? false : hidden}
-          animate={ready || reduce ? shown : hidden}
-          transition={{ duration, delay: col.index * stagger, ease: EASE }}
-        >
+    <section className="relative h-dvh min-h-[28rem] w-full">
+      <motion.div
+        className="absolute inset-x-0 top-0 flex h-full overflow-hidden bg-ink"
+        style={enabled ? { height: stage } : undefined}
+      >
+        {COLUMNS.map((col, i) => (
           <motion.div
-            className="relative h-full w-full"
-            initial={reduce ? false : { scale: 1.06 }}
-            animate={{ scale: ready || reduce ? 1 : 1.06 }}
+            key={col.src}
+            className={`relative h-full overflow-hidden ${col.className}`}
+            initial={reduce ? false : hidden}
+            animate={ready || reduce ? shown : hidden}
             transition={{ duration, delay: col.index * stagger, ease: EASE }}
           >
-            <Image
-              src={col.src}
-              alt={col.alt}
-              fill
-              priority={i === 1}
-              sizes={`(min-width: 768px) ${SIZES[i]}, 100vw`}
-              className={`object-cover ${col.grayscale ? 'grayscale' : ''}`}
-              style={{ objectPosition: col.position }}
-            />
+            <motion.div
+              className="relative h-full w-full"
+              initial={reduce ? false : { scale: 1.06 }}
+              animate={{ scale: ready || reduce ? 1 : 1.06 }}
+              transition={{ duration, delay: col.index * stagger, ease: EASE }}
+            >
+              <Image
+                src={col.src}
+                alt={col.alt}
+                fill
+                priority={i === 1}
+                sizes={`(min-width: 768px) ${SIZES[i]}, 100vw`}
+                className={`object-cover ${col.grayscale ? 'grayscale' : ''}`}
+                style={{ objectPosition: col.position }}
+              />
+            </motion.div>
           </motion.div>
-        </motion.div>
-      ))}
+        ))}
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/55 to-transparent"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-black/60 to-transparent"
-      />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/55 to-transparent"
+        />
+      </motion.div>
+      {/* Riding a transform (not the stage height) keeps the copy from registering as layout shift. */}
+      <motion.div
+        className="pointer-events-none absolute inset-0"
+        style={enabled ? { y: body, opacity: fade } : undefined}
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-black/60 to-transparent"
+        />
 
-      <div className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-6 px-5 pb-8 text-center text-white [text-shadow:0_1px_10px_rgba(0,0,0,0.4)]">
-        <div>
-          <h1 className="text-3xl font-medium tracking-tight sm:text-4xl">{name}</h1>
-          <p className="mt-1 text-sm opacity-80">{role}</p>
+        <div className="pointer-events-auto absolute inset-x-0 bottom-0 flex flex-col items-center gap-6 px-5 pb-8 text-center text-white [text-shadow:0_1px_10px_rgba(0,0,0,0.4)]">
+          <div>
+            <h1 className="text-3xl font-medium tracking-tight sm:text-4xl">{name}</h1>
+            <p className="mt-1 text-sm opacity-80">{role}</p>
+          </div>
+          <a
+            href="#intro"
+            onClick={(e) => {
+              e.preventDefault();
+              window.scrollTo({
+                top: window.innerHeight * 0.6,
+                behavior: reduce ? 'auto' : 'smooth',
+              });
+            }}
+            className="flex flex-col items-center gap-2 rounded text-xs opacity-80 transition-opacity hover:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+          >
+            <span>scroll</span>
+            <motion.span
+              aria-hidden="true"
+              className="block h-6 w-px bg-white"
+              animate={reduce ? undefined : { scaleY: [0.3, 1, 0.3], originY: 0 }}
+              transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+            />
+          </a>
         </div>
-        <a
-          href="#intro"
-          className="flex flex-col items-center gap-2 rounded text-xs opacity-80 transition-opacity hover:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-        >
-          <span>scroll</span>
-          <motion.span
-            aria-hidden="true"
-            className="block h-6 w-px bg-white"
-            animate={reduce ? undefined : { scaleY: [0.3, 1, 0.3], originY: 0 }}
-            transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-          />
-        </a>
-      </div>
+      </motion.div>
     </section>
   );
 }
