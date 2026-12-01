@@ -51,33 +51,46 @@ function Interstitial({ phrase }: { phrase: string }) {
   );
 }
 
-/** Wraps every route: tab-to-tab navigations get the typed interstitial, then a soft rise. */
-export default function PageTransition({ children }: { children: ReactNode }) {
-  const reduce = useReducedMotion();
-  const pathname = usePathname();
+function Transition({ pathname, children }: { pathname: string; children: ReactNode }) {
   const phrase = PHRASES[pathname];
-  const [playInterstitial] = useState(() => hasNavigated && !!phrase);
+  const [playInterstitial] = useState(() => hasNavigated && phrase !== undefined);
 
   useEffect(() => {
     hasNavigated = true;
   }, []);
 
-  if (reduce) return <>{children}</>;
-
   return (
     <>
-      {playInterstitial ? <Interstitial phrase={phrase} /> : null}
+      {playInterstitial && phrase ? <Interstitial phrase={phrase} /> : null}
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{
           duration: 0.6,
           ease: [0.4, 0, 0.2, 1],
-          delay: playInterstitial ? phrase.length * (TYPE_MS / 1000) + 0.1 : 0,
+          delay: playInterstitial && phrase ? phrase.length * (TYPE_MS / 1000) + 0.1 : 0,
         }}
       >
         {children}
       </motion.div>
     </>
+  );
+}
+
+/**
+ * Wraps every route: tab-to-tab navigations get the typed interstitial, then a soft rise.
+ * Keyed by pathname so each navigation starts fresh even when the template instance is
+ * reused (for example between a tab and one of its child routes).
+ */
+export default function PageTransition({ children }: { children: ReactNode }) {
+  const reduce = useReducedMotion();
+  const pathname = usePathname();
+
+  if (reduce) return <>{children}</>;
+
+  return (
+    <Transition key={pathname} pathname={pathname}>
+      {children}
+    </Transition>
   );
 }

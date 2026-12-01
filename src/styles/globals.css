@@ -27,9 +27,9 @@ header {
 
 :root {
   /* Editorial light palette — the single source for site colors (see Tailwind: paper, ink, muted, line, accent). */
-  --background: #faf8f4;
+  --background: #ffffff;
   --foreground: #1c1a17;
-  --paper: #faf8f4;
+  --paper: #ffffff;
   --ink: #1c1a17;
   --muted: #6b665d;
   --line: rgba(28, 26, 23, 0.12);
