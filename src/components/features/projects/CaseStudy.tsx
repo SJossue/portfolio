@@ -2,20 +2,22 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 import { LightboxTrigger } from '@/components/features/shared/LightboxTrigger';
+import { getNarrative } from '@/content/narratives';
+import type { NarrativeSection } from '@/content/project-narratives';
 import type { Project } from '@/content/projects';
 
 import { BeforeAfterSlider } from './BeforeAfterSlider';
-import { type Figure, type FigureGroup, planFigures, type Slot } from './figures';
+import { type Figure, type FigureGroup, planFigures } from './figures';
 import { buildExternalLinks, firstSentence, resolveHeroHackathon } from './helpers';
 import { ImageCarousel } from './ImageCarousel';
 
-const heading = 'font-heading text-[1.4rem] font-semibold tracking-tight text-ink';
-const body = 'space-y-4 text-base leading-[1.85] text-ink';
+const heading = 'font-heading text-[1.35rem] font-semibold tracking-tight text-black';
+const body = 'space-y-4 text-[0.9rem] leading-[1.8] text-black';
 
 /** A lone portrait stays narrow so a tall image is never stretched across the column. */
 const SOLO_WIDTH = { landscape: 'w-full', square: 'w-[70%]', portrait: 'w-[45%]' } as const;
 
-const caption = 'mt-3 text-center font-code text-xs leading-snug text-ink';
+const caption = 'mt-3 text-center font-code text-xs leading-snug text-black';
 
 type LightboxSet = { src: string; alt: string }[];
 
@@ -200,9 +202,19 @@ export default function CaseStudy({
       ? { text: project.banner.name, place: project.banner.location, award: undefined }
       : null;
 
-  const plan = planFigures(project);
+  const narrative = getNarrative(project.id);
+  const summary = narrative?.summary ?? firstSentence(project.description);
+  const sections: NarrativeSection[] = narrative
+    ? narrative.sections
+    : [
+        project.scope ? { title: 'The Challenge', paragraphs: [project.scope] } : null,
+        project.approach ? { title: 'The Approach', paragraphs: [project.approach] } : null,
+        project.outcome ? { title: 'The Results', paragraphs: [project.outcome] } : null,
+      ].filter((section): section is NarrativeSection => section !== null);
+
+  const plan = planFigures(project, sections.length);
   const lightbox = plan.all.map((f) => ({ src: f.src, alt: `${project.title}: ${f.caption}` }));
-  const inline = (slot: Slot) =>
+  const inline = (slot: number) =>
     (plan.bySlot[slot] ?? []).map((group, i) => (
       <FigureGroupView
         key={`${slot}-${i}`}
@@ -224,11 +236,11 @@ export default function CaseStudy({
       </Link>
 
       <header className="mt-10 text-center">
-        <h1 className="font-heading text-4xl font-medium tracking-tight text-ink sm:text-5xl">
+        <h1 className="font-heading text-3xl font-medium tracking-tight text-black sm:text-4xl">
           {project.title}
         </h1>
-        <p className="mx-auto mt-8 max-w-[34rem] font-code text-sm leading-relaxed text-ink">
-          {firstSentence(project.description)}
+        <p className="mx-auto mt-8 max-w-[34rem] font-code text-sm leading-relaxed text-black">
+          {summary}
         </p>
         {banner ? (
           <p className="mt-4 font-code text-xs text-muted">
@@ -247,33 +259,15 @@ export default function CaseStudy({
       </header>
 
       <div className="mt-14">
-        {project.scope ? (
-          <section>
-            <h2 className={heading}>The Challenge</h2>
+        {sections.map((section, i) => (
+          <section key={section.title} className={i === 0 ? undefined : 'mt-12'}>
+            <h2 className={heading}>{section.title}</h2>
             <div className={`mt-3 ${body}`}>
-              <p>{project.scope}</p>
+              {section.paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
             </div>
-            {inline('scope')}
-          </section>
-        ) : null}
-
-        {project.approach ? (
-          <section className="mt-12">
-            <h2 className={heading}>The Approach</h2>
-            <div className={`mt-3 ${body}`}>
-              <p>{project.approach}</p>
-            </div>
-            {inline('approach')}
-          </section>
-        ) : null}
-
-        {project.outcome ? (
-          <section className="mt-12">
-            <h2 className={heading}>The Results</h2>
-            <div className={`mt-3 ${body}`}>
-              <p>{project.outcome}</p>
-            </div>
-            {project.beforeAfter ? (
+            {i === sections.length - 1 && project.beforeAfter ? (
               <figure className="my-8">
                 <BeforeAfterSlider
                   before={project.beforeAfter.before}
@@ -283,14 +277,12 @@ export default function CaseStudy({
                   aspectRatio={project.beforeAfter.aspectRatio}
                   alt={project.title}
                 />
-                <figcaption className="mt-2 text-center font-code text-xs text-muted">
-                  Drag to compare before and after
-                </figcaption>
+                <figcaption className={caption}>Drag to compare before and after</figcaption>
               </figure>
             ) : null}
-            {inline('outcome')}
+            {inline(i)}
           </section>
-        ) : null}
+        ))}
 
         {project.lessons?.length ? (
           <section className="mt-12">

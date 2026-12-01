@@ -18,11 +18,9 @@ export interface FigureGroup {
   figures: Figure[];
 }
 
-export type Slot = 'scope' | 'approach' | 'outcome';
-
 export interface FigurePlan {
-  /** Groups to render after each section's text. */
-  bySlot: Partial<Record<Slot, FigureGroup[]>>;
+  /** Groups to render after the text of the section at each index. */
+  bySlot: Record<number, FigureGroup[]>;
   /** Everything that did not fit inline, shown as a carousel. */
   carousel: Figure[];
   /** Every figure in display order, for the lightbox. */
@@ -94,43 +92,51 @@ export function groupFigures(figures: Figure[]): FigureGroup[] {
   return groups;
 }
 
+/** Evenly spaced section indexes for `count` groups: 3 groups over 5 sections land on 0, 1 and 3. */
+function spreadSlots(count: number, sections: number): number[] {
+  return Array.from({ length: count }, (_, i) => Math.floor((i * sections) / count));
+}
+
 /**
  * Lay a project's images out like a magazine case study: the hero opens the story
- * after the first section, later groups follow the approach and the results, and
+ * after the first section, later groups are spread evenly through the rest, and
  * whatever is left becomes a carousel so the prose stays uncluttered.
  */
-export function planFigures(project: Project): FigurePlan {
+export function planFigures(project: Project, sectionCount: number): FigurePlan {
   const sources = [project.heroImage, ...(project.images ?? [])].filter(
     (src, i, all): src is string => !!src && all.indexOf(src) === i,
   );
   const figures = sources.map((src) => toFigure(src, project.title));
 
-  const slots: Slot[] = (['scope', 'approach', 'outcome'] as const).filter((s) => !!project[s]);
   const hero = project.heroImage ? figures[0] : undefined;
   const rest = hero ? figures.slice(1) : figures;
-  const groups = [
+  const groups: FigureGroup[] = [
     ...(hero ? [{ kind: 'solo', figures: [hero] } as FigureGroup] : []),
     ...groupFigures(rest),
   ];
 
   const bySlot: FigurePlan['bySlot'] = {};
-  const inlineCount = Math.min(slots.length, groups.length);
-  slots.slice(0, inlineCount).forEach((slot, i) => {
-    bySlot[slot] = [groups[i]];
+  const inlineCount = Math.min(sectionCount, groups.length);
+  spreadSlots(inlineCount, sectionCount).forEach((slot, i) => {
+    bySlot[slot] = [...(bySlot[slot] ?? []), groups[i]];
   });
+
   const leftover = groups.slice(inlineCount);
   const leftoverCount = leftover.reduce((n, g) => n + g.figures.length, 0);
   let carousel: Figure[] = [];
-  if (leftoverCount > 0 && leftoverCount < 3 && slots.length > 0) {
+  if (leftoverCount > 0 && leftoverCount < 3 && inlineCount > 0) {
     // A carousel of one or two images is clumsier than just showing them inline.
-    const last = slots[Math.min(inlineCount, slots.length) - 1];
-    bySlot[last] = [...(bySlot[last] ?? []), ...leftover];
+    const last = Math.max(...Object.keys(bySlot).map(Number));
+    bySlot[last] = [...bySlot[last], ...leftover];
   } else {
     carousel = leftover.flatMap((g) => g.figures);
   }
 
   const all = [
-    ...slots.flatMap((slot) => (bySlot[slot] ?? []).flatMap((g) => g.figures)),
+    ...Object.keys(bySlot)
+      .map(Number)
+      .sort((a, b) => a - b)
+      .flatMap((slot) => bySlot[slot].flatMap((g) => g.figures)),
     ...carousel,
   ];
   return { bySlot, carousel, all };

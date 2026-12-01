@@ -54,25 +54,34 @@ describe('planFigures', () => {
       const expected = [project.heroImage, ...(project.images ?? [])].filter(
         (s, i, all): s is string => !!s && all.indexOf(s) === i,
       );
-      const plan = planFigures(project);
-      expect(plan.all.map((f) => f.src).sort()).toEqual([...expected].sort());
+      for (const sections of [1, 3, 5]) {
+        const plan = planFigures(project, sections);
+        expect(plan.all.map((f) => f.src).sort()).toEqual([...expected].sort());
+      }
     }
   });
 
   it('opens with the hero after the first section', () => {
     const tyler = projects.find((p) => p.id === 'tyler')!;
-    const plan = planFigures(tyler);
-    expect(plan.bySlot.scope?.[0].figures[0].src).toBe(tyler.heroImage);
+    const plan = planFigures(tyler, 4);
+    expect(plan.bySlot[0][0].figures[0].src).toBe(tyler.heroImage);
+  });
+
+  it('spreads groups evenly through longer stories', () => {
+    const tyler = projects.find((p) => p.id === 'tyler')!;
+    const plan = planFigures(tyler, 6);
+    const slots = Object.keys(plan.bySlot).map(Number);
+    expect(slots.length).toBeGreaterThan(1);
+    expect(Math.max(...slots)).toBeGreaterThan(1);
   });
 
   it('sends overflow to the carousel', () => {
     const app = projects.find((p) => p.id === 'shpe-app')!;
-    const plan = planFigures(app);
-    expect(
-      plan.carousel.length +
-        Object.values(plan.bySlot)
-          .flat()
-          .flatMap((g) => g!.figures).length,
-    ).toBe(plan.all.length);
+    const plan = planFigures(app, 2);
+    const inline = Object.values(plan.bySlot)
+      .flat()
+      .flatMap((g) => g.figures).length;
+    expect(inline + plan.carousel.length).toBe(plan.all.length);
+    expect(plan.carousel.length).toBeGreaterThan(0);
   });
 });
