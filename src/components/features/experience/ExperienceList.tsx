@@ -110,7 +110,7 @@ export default function ExperienceList() {
   return (
     <>
       {BANDS.map(({ section, label }) => (
-        <section key={section} aria-labelledby={`band-${section}`} className="mt-16">
+        <section key={section} aria-labelledby={`band-${section}`} className="mt-12 first:mt-0">
           <h2 id={`band-${section}`} className="mb-4 text-sm lowercase tracking-wide text-accent">
             {label}
           </h2>

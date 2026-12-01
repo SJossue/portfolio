@@ -92,6 +92,9 @@ export default function RootLayout({
               "try{document.documentElement.dataset.intro=sessionStorage.getItem('intro-seen')?'seen':'play'}catch(e){}",
           }}
         />
+        <noscript>
+          <style>{'.intro-overlay{display:none}'}</style>
+        </noscript>
       </head>
       <body className="bg-paper font-sans text-ink antialiased">
         <a

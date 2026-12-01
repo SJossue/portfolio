@@ -40,7 +40,7 @@ function ProjectCard({ project, priority }: { project: Project; priority: boolea
  *  statement on the other (stacked on mobile). */
 export default function ProjectsIndex({ projects }: { projects: Project[] }) {
   return (
-    <ul className="mt-16 space-y-20 sm:space-y-28">
+    <ul className="space-y-20 sm:space-y-28">
       {projects.map((project, i) => {
         const flip = i % 2 === 1;
         const statement = project.outcome ?? project.description;

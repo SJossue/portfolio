@@ -70,6 +70,12 @@ html[data-intro='seen'] .intro-overlay {
   display: none;
 }
 
+/* Keep chrome out of sight while the intro plays so it never bleeds through the paper screen. */
+html[data-intro='play'] body:has(.intro-overlay) [data-site-nav],
+html[data-intro='play'] body:has(.intro-overlay) [aria-label^='Ask Jossue'] {
+  visibility: hidden;
+}
+
 /* hljs theme (blog) supplies token colors; our styled <pre> supplies the surface. */
 .hljs {
   background: transparent !important;

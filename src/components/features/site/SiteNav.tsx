@@ -49,6 +49,7 @@ export default function SiteNav() {
 
   return (
     <header
+      data-site-nav
       className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${tone} ${surface} ${edge} ${slide}`}
     >
       <div className="relative mx-auto flex max-w-7xl flex-col items-center gap-2 px-5 py-3 sm:grid sm:grid-cols-[1fr_auto_1fr] sm:gap-0 sm:px-8 sm:py-4">

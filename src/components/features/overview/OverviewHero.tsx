@@ -2,6 +2,9 @@
 
 import { motion, useReducedMotion } from 'motion/react';
 import Image from 'next/image';
+import { useEffect, useState } from 'react';
+
+import { INTRO_DONE_EVENT } from './IntroOverlay';
 
 interface Column {
   src: string;
@@ -9,7 +12,7 @@ interface Column {
   position: string;
   grayscale: boolean;
   className: string;
-  delay: number;
+  index: number;
 }
 
 const COLUMNS: Column[] = [
@@ -19,7 +22,7 @@ const COLUMNS: Column[] = [
     position: '50% 60%',
     grayscale: true,
     className: 'hidden md:block md:w-1/3',
-    delay: 0.15,
+    index: 0,
   },
   {
     src: '/jossue/headshot.jpg',
@@ -27,7 +30,7 @@ const COLUMNS: Column[] = [
     position: '50% 25%',
     grayscale: false,
     className: 'w-full md:w-1/3',
-    delay: 0,
+    index: 1,
   },
   {
     src: '/jossue/taiwan-panelist.jpg',
@@ -35,15 +38,38 @@ const COLUMNS: Column[] = [
     position: '50% 50%',
     grayscale: true,
     className: 'hidden md:block md:w-1/3',
-    delay: 0.3,
+    index: 2,
   },
 ];
+
+const EASE = [0.4, 0, 0.2, 1] as const;
 
 const SIZES = ['34vw', '34vw', '34vw'];
 
 /** Full-viewport photo columns: center in color, sides grayscale, staggered reveal. */
 export default function OverviewHero({ name, role }: { name: string; role: string }) {
   const reduce = useReducedMotion();
+  const [ready, setReady] = useState(false);
+  const [afterIntro, setAfterIntro] = useState(false);
+
+  // Hold the unroll until the typed intro ends (or is skipped); otherwise play right away.
+  useEffect(() => {
+    if (reduce || document.documentElement.dataset.intro !== 'play') {
+      setReady(true);
+      return;
+    }
+    const onDone = () => {
+      setAfterIntro(true);
+      setReady(true);
+    };
+    window.addEventListener(INTRO_DONE_EVENT, onDone, { once: true });
+    return () => window.removeEventListener(INTRO_DONE_EVENT, onDone);
+  }, [reduce]);
+
+  const duration = afterIntro ? 0.9 : 0.6;
+  const stagger = afterIntro ? 0.12 : 0.06;
+  const hidden = { clipPath: 'inset(0 0 100% 0)' };
+  const shown = { clipPath: 'inset(0 0 0% 0)' };
 
   return (
     <section className="relative flex h-dvh min-h-[28rem] w-full overflow-hidden bg-ink">
@@ -51,19 +77,26 @@ export default function OverviewHero({ name, role }: { name: string; role: strin
         <motion.div
           key={col.src}
           className={`relative h-full overflow-hidden ${col.className}`}
-          initial={reduce ? false : { opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: col.delay, ease: [0.22, 1, 0.36, 1] }}
+          initial={reduce ? false : hidden}
+          animate={ready || reduce ? shown : hidden}
+          transition={{ duration, delay: col.index * stagger, ease: EASE }}
         >
-          <Image
-            src={col.src}
-            alt={col.alt}
-            fill
-            priority={i === 1}
-            sizes={`(min-width: 768px) ${SIZES[i]}, 100vw`}
-            className={`object-cover ${col.grayscale ? 'grayscale' : ''}`}
-            style={{ objectPosition: col.position }}
-          />
+          <motion.div
+            className="relative h-full w-full"
+            initial={reduce ? false : { scale: 1.06 }}
+            animate={{ scale: ready || reduce ? 1 : 1.06 }}
+            transition={{ duration, delay: col.index * stagger, ease: EASE }}
+          >
+            <Image
+              src={col.src}
+              alt={col.alt}
+              fill
+              priority={i === 1}
+              sizes={`(min-width: 768px) ${SIZES[i]}, 100vw`}
+              className={`object-cover ${col.grayscale ? 'grayscale' : ''}`}
+              style={{ objectPosition: col.position }}
+            />
+          </motion.div>
         </motion.div>
       ))}
 

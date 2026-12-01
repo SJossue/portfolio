@@ -23,8 +23,9 @@ describe('EducationPage', () => {
   });
 
   it('renders school and degree', () => {
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
     expect(
-      screen.getByRole('heading', { level: 1, name: educationData.school }),
+      screen.getByRole('heading', { level: 2, name: educationData.school }),
     ).toBeInTheDocument();
     expect(screen.getByText(educationData.degree)).toBeInTheDocument();
   });

@@ -19,7 +19,8 @@ describe('MePage', () => {
 
   it('renders the name and role', () => {
     render(<MePage />);
-    expect(screen.getByRole('heading', { level: 1, name: aboutData.name })).toBeInTheDocument();
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
+    expect(screen.getByText(new RegExp(aboutData.name))).toBeInTheDocument();
     expect(screen.getByText(new RegExp(aboutData.roleTitle))).toBeInTheDocument();
   });
 

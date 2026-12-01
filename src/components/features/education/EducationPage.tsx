@@ -6,6 +6,7 @@ import EducationSummary from '@/components/features/education/EducationSummary';
 import { lightMdxComponents } from '@/components/features/education/light-mdx';
 import ResearchEntryCard from '@/components/features/education/ResearchEntryCard';
 import Reveal from '@/components/features/education/Reveal';
+import PageBanner from '@/components/features/site/PageBanner';
 import type { EducationData } from '@/content/education';
 import type { Hackathon } from '@/content/hackathons';
 import type { ResearchEntry } from '@/content/research';
@@ -20,7 +21,13 @@ const heading = 'text-2xl font-bold tracking-tight text-ink';
 
 export default function EducationPage({ education, research, hackathons }: Props) {
   return (
-    <main id="main-content" className="bg-paper pb-24 pt-24 text-ink">
+    <main id="main-content" className="bg-paper pb-24 text-ink">
+      <PageBanner
+        image="/jossue/taiwan-panelist.jpg"
+        alt="Jossue speaking as a panelist in Taiwan"
+        title="where i study and what i’ve learned"
+        subtitle="mechanical engineering at NJIT, research, and hackathons"
+      />
       <div className="mx-auto max-w-5xl space-y-20 px-4 sm:px-8">
         <Reveal>
           <EducationSummary data={education} />

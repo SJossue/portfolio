@@ -4,6 +4,20 @@ import { aboutData } from '@/content/about';
 
 import Home from './page';
 
+beforeAll(() => {
+  vi.stubGlobal(
+    'IntersectionObserver',
+    class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+      takeRecords() {
+        return [];
+      }
+    },
+  );
+});
+
 describe('Home page', () => {
   it('renders the main landmark with skip-link id', () => {
     render(<Home />);
@@ -17,24 +31,55 @@ describe('Home page', () => {
     expect(h1s[0]).toHaveTextContent(aboutData.name);
   });
 
+  it('links robots, apps and communities inline', () => {
+    render(<Home />);
+    expect(screen.getByRole('link', { name: 'robots' })).toHaveAttribute('href', '/projects/tyler');
+    expect(screen.getByRole('link', { name: 'apps' })).toHaveAttribute(
+      'href',
+      '/projects/shpe-app',
+    );
+    expect(screen.getByRole('link', { name: 'communities' })).toHaveAttribute(
+      'href',
+      '/experience',
+    );
+  });
+
   it('lists what i am up to from aboutData.currently', () => {
     render(<Home />);
     const section = screen.getByRole('region', { name: /what i'm up to/i });
+    expect(screen.getByRole('heading', { level: 2, name: /what i'm up to:/i })).toBeInTheDocument();
     expect(within(section).getAllByRole('listitem')).toHaveLength(aboutData.currently.length);
   });
 
-  it('links to the four tabs', () => {
+  it('lists what i like to create with links', () => {
     render(<Home />);
-    for (const [label, href] of [
-      ['projects', '/projects'],
-      ['experience', '/experience'],
-      ['education', '/education'],
-      ['me', '/me'],
-    ]) {
-      expect(screen.getByRole('link', { name: new RegExp(`^${label}`) })).toHaveAttribute(
-        'href',
-        href,
-      );
-    }
+    const section = screen.getByRole('region', { name: /what i like to create/i });
+    expect(within(section).getAllByRole('listitem')).toHaveLength(3);
+    expect(within(section).getByRole('link', { name: 'Tyler' })).toHaveAttribute(
+      'href',
+      '/projects/tyler',
+    );
+    expect(within(section).getByRole('link', { name: 'SHPE NJIT app' })).toHaveAttribute(
+      'href',
+      '/projects/shpe-app',
+    );
+    expect(within(section).getByRole('link', { name: 'command center' })).toHaveAttribute(
+      'href',
+      '/blog/building-my-own-command-center',
+    );
+  });
+
+  it('renders the intro overlay hidden from assistive tech', () => {
+    document.documentElement.dataset.intro = 'play';
+    const { container } = render(<Home />);
+    expect(container.querySelector('.intro-overlay')).toHaveAttribute('aria-hidden', 'true');
+    delete document.documentElement.dataset.intro;
+  });
+
+  it('removes the intro overlay when it was already seen', () => {
+    document.documentElement.dataset.intro = 'seen';
+    const { container } = render(<Home />);
+    expect(container.querySelector('.intro-overlay')).toBeNull();
+    delete document.documentElement.dataset.intro;
   });
 });

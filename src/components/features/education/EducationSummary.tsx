@@ -12,8 +12,7 @@ export default function EducationSummary({ data }: { data: EducationData }) {
 
   return (
     <header>
-      <p className={label}>education</p>
-      <h1 className="mt-3 text-3xl font-bold tracking-tight text-ink sm:text-5xl">{data.school}</h1>
+      <h2 className="text-3xl font-bold tracking-tight text-ink sm:text-5xl">{data.school}</h2>
       <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-line pt-6 sm:grid-cols-4">
         {facts.map((f) => (
           <div key={f.term}>
