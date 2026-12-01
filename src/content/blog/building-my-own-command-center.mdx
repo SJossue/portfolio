@@ -1,0 +1,39 @@
+---
+title: 'Building My Own Command Center'
+date: '2026-12-01'
+excerpt: 'A private agent that reads my notes, deadlines, and chats and tells me what needs attention. It reads and reasons, but it never acts on my accounts.'
+tags: ['AI', 'Systems']
+---
+
+Between classes, an RA role, a co-op office job, and running a chapter, the hard
+part of my week isn't doing the work. It's knowing what the work is. So I built a
+personal agent to keep track of it.
+
+## One core, several lenses
+
+The idea is a shared core of who I am, my goals, and my decisions. Different
+**modes** (student, leadership, professional) read that core through different
+prompts, and a thin router picks the right one. The core is where the value lives;
+the router is deliberately small.
+
+## It reads. It doesn't act.
+
+The most important design decision was a limit: the agent has no autonomy and no
+side effects on my accounts. It can summarize, plan, and flag. Anything that
+sends, posts, or changes something stays with me.
+
+## What it's made of
+
+- A private API that serves a daily brief, a Today view, and a deadline checklist.
+- A native iOS app and a laptop dashboard, both reached over a private network.
+- Importers that pull chat history and course data into a reviewable queue.
+- A planning review that compares what I predicted I'd finish against what I did.
+
+That last one changed how I plan. Seeing the gap between a week's plan and its
+result is more useful than any to-do list.
+
+## What I'd tell someone building one
+
+Start with the notes, not the model. A tidy, current set of files beats a clever
+prompt, and so does a rule that anything stale gets surfaced instead of silently
+trusted.
