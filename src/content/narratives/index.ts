@@ -1,15 +1,15 @@
-import { narrative as autonomousRobot } from './narratives/autonomous-robot';
-import { narrative as companionRobot } from './narratives/companion-robot';
-import { narrative as dataCool } from './narratives/data-cool';
-import { narrative as forge } from './narratives/forge';
-import { narrative as prosthetic } from './narratives/prosthetic';
-import { narrative as recall } from './narratives/recall';
-import { narrative as reunion } from './narratives/reunion';
-import { narrative as shpeApp } from './narratives/shpe-app';
-import { narrative as shpeWeb } from './narratives/shpe-web';
-import { narrative as stressAnalysis } from './narratives/stress-analysis';
-import { narrative as tyler } from './narratives/tyler';
-import type { ProjectNarrative } from './project-narratives';
+import type { ProjectNarrative } from '../project-narratives';
+import { narrative as autonomousRobot } from './autonomous-robot';
+import { narrative as companionRobot } from './companion-robot';
+import { narrative as dataCool } from './data-cool';
+import { narrative as forge } from './forge';
+import { narrative as prosthetic } from './prosthetic';
+import { narrative as recall } from './recall';
+import { narrative as reunion } from './reunion';
+import { narrative as shpeApp } from './shpe-app';
+import { narrative as shpeWeb } from './shpe-web';
+import { narrative as stressAnalysis } from './stress-analysis';
+import { narrative as tyler } from './tyler';
 
 const all: Record<string, ProjectNarrative | null> = {
   tyler: tyler,
