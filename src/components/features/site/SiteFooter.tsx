@@ -2,6 +2,8 @@ import Link from 'next/link';
 
 import { contactLinks } from '@/content/contact';
 
+import FooterGallery from './FooterGallery';
+
 const PAGES = [
   { href: '/', label: 'overview' },
   { href: '/projects', label: 'projects' },
@@ -22,10 +24,10 @@ const linkClass =
 /** Two quiet columns — pages and elsewhere — closing every route. */
 export default function SiteFooter() {
   return (
-    <footer className="mx-auto mt-24 max-w-5xl border-t border-line px-5 pb-12 pt-10 sm:px-8">
-      <div className="grid gap-10 text-sm sm:grid-cols-2">
+    <footer className="mx-auto mt-10 max-w-[110rem] px-[5vw] pb-12 pt-10">
+      <div className="grid gap-10 text-sm md:grid-cols-2 md:gap-[5vw]">
         <nav aria-labelledby="footer-pages">
-          <h2 id="footer-pages" className="font-semibold">
+          <h2 id="footer-pages" className="text-base font-semibold">
             pages
           </h2>
           <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2">
@@ -39,7 +41,7 @@ export default function SiteFooter() {
           </ul>
         </nav>
         <section aria-labelledby="footer-elsewhere">
-          <h2 id="footer-elsewhere" className="font-semibold">
+          <h2 id="footer-elsewhere" className="text-base font-semibold">
             find me elsewhere
           </h2>
           <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2">
@@ -61,6 +63,7 @@ export default function SiteFooter() {
           </ul>
         </section>
       </div>
+      <FooterGallery />
       <p className="mt-12 text-center text-xs text-muted">built by jossue sarango, 2026</p>
     </footer>
   );

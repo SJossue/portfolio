@@ -30,7 +30,8 @@ export default function SiteNav() {
   const onOverview = pathname === '/';
 
   useEffect(() => {
-    const threshold = () => (onOverview ? window.innerHeight - 80 : 8);
+    // The overview hero shrinks to 60% of the viewport, so the bar takes over once its bottom edge passes the nav.
+    const threshold = () => (onOverview ? window.innerHeight * 0.6 - 80 : 8);
     const update = () => setScrolled(window.scrollY > threshold());
     update();
     window.addEventListener('scroll', update, { passive: true });

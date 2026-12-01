@@ -54,7 +54,7 @@ describe('Home page', () => {
   it('lists what i like to create with links', () => {
     render(<Home />);
     const section = screen.getByRole('region', { name: /what i like to create/i });
-    expect(within(section).getAllByRole('listitem')).toHaveLength(3);
+    expect(within(section).getAllByRole('listitem')).toHaveLength(4);
     expect(within(section).getByRole('link', { name: 'Tyler' })).toHaveAttribute(
       'href',
       '/projects/tyler',
@@ -66,6 +66,23 @@ describe('Home page', () => {
     expect(within(section).getByRole('link', { name: 'command center' })).toHaveAttribute(
       'href',
       '/blog/building-my-own-command-center',
+    );
+  });
+
+  it('links the organisations in the up-to list to their sites', () => {
+    render(<Home />);
+    const section = screen.getByRole('heading', { name: /what i'm up to:/i }).closest('section')!;
+    expect(within(section).getByRole('link', { name: 'NJIT Career Services' })).toHaveAttribute(
+      'href',
+      'https://www.njit.edu/careerservices',
+    );
+    expect(within(section).getByRole('link', { name: 'SHPE NJIT' })).toHaveAttribute(
+      'href',
+      'https://shpenjit.org',
+    );
+    expect(within(section).getByRole('link', { name: 'MLT' })).toHaveAttribute(
+      'href',
+      'https://mlt.org',
     );
   });
 
