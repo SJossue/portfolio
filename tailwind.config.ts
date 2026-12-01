@@ -25,15 +25,6 @@ export default {
         sans: ['var(--font-sans)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
       },
-      keyframes: {
-        'island-float': {
-          '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-8px)' },
-        },
-      },
-      animation: {
-        'island-float': 'island-float 4s ease-in-out infinite',
-      },
     },
   },
   plugins: [],

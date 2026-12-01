@@ -15,9 +15,7 @@ export default function BookOgImage() {
         flexDirection: 'column',
         justifyContent: 'center',
         padding: '80px',
-        backgroundColor: '#050510',
-        backgroundImage:
-          'radial-gradient(ellipse 80% 60% at 70% 10%, rgba(34,211,238,0.20), transparent 60%), radial-gradient(ellipse 60% 50% at 10% 100%, rgba(167,139,250,0.14), transparent 60%)',
+        backgroundColor: '#faf8f4',
         fontFamily: 'sans-serif',
       }}
     >
@@ -29,7 +27,7 @@ export default function BookOgImage() {
           fontSize: 22,
           letterSpacing: 8,
           textTransform: 'uppercase',
-          color: '#22d3ee',
+          color: '#b4532a',
           fontFamily: 'monospace',
         }}
       >
@@ -39,10 +37,10 @@ export default function BookOgImage() {
             width: 12,
             height: 12,
             borderRadius: 999,
-            backgroundColor: '#22d3ee',
+            backgroundColor: '#b4532a',
           }}
         />
-        Scheduling console · availability online
+        Book a call
       </div>
       <div
         style={{
@@ -50,7 +48,7 @@ export default function BookOgImage() {
           marginTop: 28,
           fontSize: 120,
           fontWeight: 800,
-          color: 'white',
+          color: '#1c1a17',
           lineHeight: 1.0,
         }}
       >
@@ -61,7 +59,7 @@ export default function BookOgImage() {
           display: 'flex',
           marginTop: 28,
           fontSize: 34,
-          color: 'rgba(255,255,255,0.65)',
+          color: '#6b665d',
           maxWidth: 880,
         }}
       >
@@ -70,9 +68,9 @@ export default function BookOgImage() {
       </div>
       <div style={{ display: 'flex', marginTop: 48, gap: 16 }}>
         {[
-          ['Intro Call', '#22d3ee'],
-          ['Project Chat', '#a78bfa'],
-          ['Mentoring', '#f472b6'],
+          ['Intro Call', '#b4532a'],
+          ['Project Chat', '#b4532a'],
+          ['Mentoring', '#b4532a'],
         ].map(([label, color]) => (
           <div
             key={label}
@@ -80,7 +78,7 @@ export default function BookOgImage() {
               display: 'flex',
               padding: '10px 22px',
               borderRadius: 999,
-              border: `1px solid ${color}66`,
+              border: '1px solid #e4e2de',
               color,
               fontSize: 24,
               fontFamily: 'monospace',

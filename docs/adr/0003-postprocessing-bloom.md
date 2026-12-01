@@ -1,6 +1,6 @@
 # ADR 0003: Post-Processing Bloom
 
-**Status**: Accepted
+**Status**: Superseded by ADR 0012
 **Date**: 2026-03-03
 
 ## Context

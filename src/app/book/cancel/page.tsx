@@ -17,17 +17,9 @@ export default async function CancelBookingPage({
   return (
     <main
       id="main-content"
-      className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#050510] px-5 py-16 text-white"
+      className="flex min-h-dvh items-start justify-center bg-paper px-5 pb-16 pt-28 text-ink"
     >
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            'radial-gradient(800px 500px at 50% 0%, rgba(34,211,238,0.08), transparent 70%)',
-        }}
-      />
-      <div className="relative w-full">
+      <div className="w-full">
         <CancelPanel token={token ?? ''} />
       </div>
     </main>

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 
-import { worlds } from '@/content/worlds';
+import { projects } from '@/content/projects';
 import { getAllPosts } from '@/lib/blog';
 import { siteConfig } from '@/lib/site';
 
@@ -14,11 +14,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 1,
     },
-    ...worlds.map((world) => ({
-      url: `${siteConfig.url}${world.slug}`,
+    ...['/projects', '/experience', '/education', '/me'].map((route) => ({
+      url: `${siteConfig.url}${route}`,
       lastModified,
       changeFrequency: 'monthly' as const,
       priority: 0.8,
+    })),
+    ...projects.map((project) => ({
+      url: `${siteConfig.url}/projects/${project.id}`,
+      lastModified,
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
     })),
     {
       url: `${siteConfig.url}/book`,

@@ -14,7 +14,7 @@ interface SlotListProps {
  *  Calendly time list. */
 export function SlotList({ slots, timezone, selectedUtc, onSelect }: SlotListProps) {
   if (slots.length === 0) {
-    return <p className="py-6 text-center text-sm text-slate-500">No times left on this day.</p>;
+    return <p className="py-6 text-center text-sm text-muted">No times left on this day.</p>;
   }
 
   return (
@@ -31,10 +31,10 @@ export function SlotList({ slots, timezone, selectedUtc, onSelect }: SlotListPro
               role="option"
               aria-selected={selected}
               onClick={() => onSelect(slot.startUtc)}
-              className={`w-full rounded-lg border py-3 text-center text-sm font-medium tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70 ${
+              className={`w-full rounded-lg border py-3 text-center text-sm font-medium tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                 selected
-                  ? 'border-cyan-500 bg-cyan-500 text-[#06060c]'
-                  : 'border-white/15 text-slate-200 hover:border-cyan-400/60 hover:text-white'
+                  ? 'border-accent bg-accent text-paper'
+                  : 'border-line text-ink hover:border-accent hover:text-ink'
               }`}
             >
               {timeLabel(slot.startUtc, timezone)}

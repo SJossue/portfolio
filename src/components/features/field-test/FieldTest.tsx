@@ -1,11 +1,8 @@
 'use client';
 
-import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 
-import { Button } from '@/components/ui/Button';
-import { Input } from '@/components/ui/Input';
-import { Textarea } from '@/components/ui/Textarea';
+import { Button, Input, Textarea } from '@/components/ui/FormControls';
 import {
   type Choice,
   DEPT_CHOICES,
@@ -34,7 +31,7 @@ const STEP_LABELS: Record<Exclude<Step, 7>, string> = {
   6: 'Step 6 of 6',
 };
 
-const eyebrow = 'font-mono text-[0.6rem] uppercase tracking-[0.3em] text-white/45';
+const eyebrow = 'font-mono text-[0.6rem] uppercase tracking-[0.3em] text-muted';
 
 function randomPattern(): number[] {
   return Array.from({ length: PATTERN_LENGTH }, () => Math.floor(Math.random() * GRID_SIZE));
@@ -85,15 +82,12 @@ function ChoiceCard({ choice, selected, onSelect }: ChoiceCardProps) {
     <button
       type="button"
       onClick={onSelect}
-      className="glass-card w-full rounded-2xl p-5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
-      style={
-        selected
-          ? { borderColor: 'rgba(34, 211, 238, 0.55)', background: 'rgba(34, 211, 238, 0.07)' }
-          : undefined
-      }
+      className="data-[selected=true]:bg-accent/[0.07] w-full rounded-2xl border border-line p-5 text-left transition-colors hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-paper data-[selected=true]:border-accent"
+      aria-pressed={selected}
+      data-selected={selected}
     >
-      <p className="font-bold text-white">{choice.title}</p>
-      <p className="mt-1.5 text-sm leading-relaxed text-white/60">{choice.body}</p>
+      <p className="font-bold text-ink">{choice.title}</p>
+      <p className="mt-1.5 text-sm leading-relaxed text-muted">{choice.body}</p>
     </button>
   );
 }
@@ -218,18 +212,10 @@ export function FieldTest() {
 
   return (
     <>
-      <div className="pointer-events-none fixed inset-0 z-0 bg-[#07070b]" aria-hidden="true">
-        <Image
-          src="/wallpaper.jpg"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center"
-        />
-        <div className="absolute inset-0 bg-black/90" />
-      </div>
-      <main id="main-content" className="relative z-10 mx-auto max-w-xl px-5 py-16 sm:py-24">
+      <main
+        id="main-content"
+        className="mx-auto min-h-dvh max-w-xl bg-paper px-5 pb-24 pt-24 text-ink sm:pt-28"
+      >
         <div
           className="mb-10 flex gap-1.5"
           role="progressbar"
@@ -242,10 +228,10 @@ export function FieldTest() {
               key={i}
               className={`h-1 flex-1 rounded-full transition-colors ${
                 i < progress
-                  ? 'bg-cyan-400'
+                  ? 'bg-accent'
                   : i === progress && step !== 7
-                    ? 'bg-cyan-400/40'
-                    : 'bg-white/10'
+                    ? 'bg-accent/40'
+                    : 'bg-ink/10'
               }`}
             />
           ))}
@@ -256,10 +242,10 @@ export function FieldTest() {
         {step === 1 && (
           <div className="flex flex-col gap-6">
             <div>
-              <h1 className="mt-2 text-4xl font-black tracking-tight sm:text-5xl">
+              <h1 className="mt-2 text-4xl font-bold tracking-tight sm:text-5xl">
                 IVP Committee Screening
               </h1>
-              <p className="mt-3 max-w-prose text-white/60">
+              <p className="mt-3 max-w-prose text-muted">
                 Six short steps — a memory round, two quick calls, and one real story. No wrong
                 answers, and once you move forward you can&apos;t go back, so take your time on each
                 step before continuing. About 6&ndash;9 minutes total.
@@ -282,7 +268,7 @@ export function FieldTest() {
               </p>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-xs text-white/45">{STEP_LABELS[1]}</span>
+              <span className="text-xs text-muted">{STEP_LABELS[1]}</span>
               <Button disabled={name.trim().length < 2} onClick={() => setStep(2)}>
                 Start &rarr;
               </Button>
@@ -293,8 +279,8 @@ export function FieldTest() {
         {step === 2 && (
           <div className="flex flex-col gap-6">
             <div>
-              <h2 className="mt-2 text-3xl font-black tracking-tight">Watch the pattern.</h2>
-              <p className="mt-3 max-w-prose text-white/60">
+              <h2 className="mt-2 text-3xl font-bold tracking-tight">Watch the pattern.</h2>
+              <p className="mt-3 max-w-prose text-muted">
                 Press play when you&apos;re ready. You get one replay after that — then you&apos;ll
                 repeat it from memory in step 6, with no way back to check.
               </p>
@@ -313,7 +299,7 @@ export function FieldTest() {
                   : 'No replays left'}
             </Button>
             <div className="flex items-center justify-between">
-              <span className="text-xs text-white/45">
+              <span className="text-xs text-muted">
                 {playbackDone
                   ? "That's the pattern. You'll repeat it in step 6."
                   : 'Not played yet.'}
@@ -328,10 +314,10 @@ export function FieldTest() {
         {step === 3 && (
           <div className="flex flex-col gap-6">
             <div>
-              <h2 className="mt-2 text-3xl font-black tracking-tight">
+              <h2 className="mt-2 text-3xl font-bold tracking-tight">
                 You get handed a department nobody&apos;s cracked yet.
               </h2>
-              <p className="mt-3 max-w-prose text-white/60">
+              <p className="mt-3 max-w-prose text-muted">
                 Jossue splits up NJIT&apos;s academic departments across the committee for outreach.
                 You draw one that&apos;s never once replied to a SHPE email. Where do you actually
                 start?
@@ -356,7 +342,7 @@ export function FieldTest() {
               />
             )}
             <div className="flex items-center justify-between">
-              <span className="text-xs text-white/45">{STEP_LABELS[3]}</span>
+              <span className="text-xs text-muted">{STEP_LABELS[3]}</span>
               <Button disabled={!deptChoice} onClick={() => setStep(4)}>
                 Continue &rarr;
               </Button>
@@ -367,10 +353,10 @@ export function FieldTest() {
         {step === 4 && (
           <div className="flex flex-col gap-6">
             <div>
-              <h2 className="mt-2 text-3xl font-black tracking-tight">
+              <h2 className="mt-2 text-3xl font-bold tracking-tight">
                 You finish early. Nobody else has.
               </h2>
-              <p className="mt-3 max-w-prose text-white/60">
+              <p className="mt-3 max-w-prose text-muted">
                 Your piece of a group task is done a day ahead. The rest of the committee is still
                 grinding through theirs. What do you do with the extra time?
               </p>
@@ -386,7 +372,7 @@ export function FieldTest() {
               ))}
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-xs text-white/45">{STEP_LABELS[4]}</span>
+              <span className="text-xs text-muted">{STEP_LABELS[4]}</span>
               <Button disabled={!earlyChoice} onClick={() => setStep(5)}>
                 Continue &rarr;
               </Button>
@@ -397,11 +383,11 @@ export function FieldTest() {
         {step === 5 && (
           <div className="flex flex-col gap-6">
             <div>
-              <h2 className="mt-2 text-3xl font-black tracking-tight">
+              <h2 className="mt-2 text-3xl font-bold tracking-tight">
                 Tell me about a time you kept pushing on something even though nobody was checking
                 on you.
               </h2>
-              <p className="mt-3 max-w-prose text-white/60">
+              <p className="mt-3 max-w-prose text-muted">
                 Doesn&apos;t have to be engineering. Doesn&apos;t have to be SHPE. Three or four
                 sentences is plenty.
               </p>
@@ -414,7 +400,7 @@ export function FieldTest() {
               onChange={(e) => setQ5(e.target.value)}
             />
             <div className="flex items-center justify-between">
-              <span className="text-xs text-white/45">{STEP_LABELS[5]}</span>
+              <span className="text-xs text-muted">{STEP_LABELS[5]}</span>
               <Button disabled={q5.trim().length < 20} onClick={() => setStep(6)}>
                 Continue &rarr;
               </Button>
@@ -425,10 +411,10 @@ export function FieldTest() {
         {step === 6 && (
           <div className="flex flex-col gap-6">
             <div>
-              <h2 className="mt-2 text-3xl font-black tracking-tight">
+              <h2 className="mt-2 text-3xl font-bold tracking-tight">
                 Repeat the pattern from step 2.
               </h2>
-              <p className="mt-3 max-w-prose text-white/60">
+              <p className="mt-3 max-w-prose text-muted">
                 Tap the tiles in the order they lit up. No hints, no replay.
               </p>
             </div>
@@ -437,7 +423,7 @@ export function FieldTest() {
               <Button variant="secondary" type="button" onClick={() => setRecall([])}>
                 Clear
               </Button>
-              <span className="text-xs text-white/45">
+              <span className="text-xs text-muted">
                 {recall.length} of {PATTERN_LENGTH} tapped
               </span>
               <Button disabled={recall.length < PATTERN_LENGTH} onClick={submit}>
@@ -450,8 +436,8 @@ export function FieldTest() {
         {step === 7 && submitStatus === 'submitting' && (
           <div className="flex flex-col gap-6">
             <p className={eyebrow}>Submitting</p>
-            <h2 className="mt-2 text-3xl font-black tracking-tight">Sending this in&hellip;</h2>
-            <p className="max-w-prose text-white/60">One second — no need to do anything.</p>
+            <h2 className="mt-2 text-3xl font-bold tracking-tight">Sending this in&hellip;</h2>
+            <p className="max-w-prose text-muted">One second — no need to do anything.</p>
           </div>
         )}
 
@@ -459,19 +445,19 @@ export function FieldTest() {
           <div className="flex flex-col gap-6">
             <p className={eyebrow}>Done</p>
             <div>
-              <h2 className="mt-2 text-3xl font-black tracking-tight">
+              <h2 className="mt-2 text-3xl font-bold tracking-tight">
                 That&apos;s it — thank you.
               </h2>
-              <p className="mt-3 max-w-prose text-white/60">
+              <p className="mt-3 max-w-prose text-muted">
                 Saved — you&apos;re all set. There&apos;s nothing else for you to send.
-                <span className="mt-1 block text-white/40">Reference {submitCode}</span>
+                <span className="mt-1 block text-muted">Reference {submitCode}</span>
               </p>
             </div>
-            <p className="text-sm leading-relaxed text-white/55">
+            <p className="text-sm leading-relaxed text-muted">
               Thank you for taking the time to work through this — I know it wasn&apos;t nothing,
               and I genuinely appreciate it.
             </p>
-            <p className="text-xs leading-relaxed text-white/45">
+            <p className="text-xs leading-relaxed text-muted">
               I&apos;ll get back to you with a decision by Tuesday, 11:59 PM.
             </p>
           </div>
@@ -481,10 +467,10 @@ export function FieldTest() {
           <div className="flex flex-col gap-6">
             <p className={eyebrow}>One hiccup</p>
             <div>
-              <h2 className="mt-2 text-3xl font-black tracking-tight">
+              <h2 className="mt-2 text-3xl font-bold tracking-tight">
                 That didn&apos;t go through.
               </h2>
-              <p className="mt-3 max-w-prose text-white/60">
+              <p className="mt-3 max-w-prose text-muted">
                 Your answers are still right here — nothing&apos;s lost. Try submitting again; if it
                 keeps failing, use the backup option below.
               </p>
@@ -492,8 +478,8 @@ export function FieldTest() {
             <div className="flex flex-wrap items-center gap-3">
               <Button onClick={submit}>Try again</Button>
             </div>
-            <div className="glass-card flex flex-col gap-3 rounded-2xl p-5">
-              <p className="text-xs font-semibold uppercase tracking-wide text-white/45">
+            <div className="flex flex-col gap-3 rounded-2xl border border-line p-5">
+              <p className="text-xs font-semibold uppercase tracking-wide text-muted">
                 Backup, only if retrying doesn&apos;t work
               </p>
               <div className="flex flex-wrap items-center gap-3">
@@ -502,7 +488,7 @@ export function FieldTest() {
                 </Button>
                 <a
                   href={fallbackMailHref}
-                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/15 px-5 py-2.5 text-sm font-medium text-slate-200 transition-colors hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+                  className="hover:bg-ink/5 inline-flex items-center justify-center gap-2 rounded-lg border border-line px-5 py-2.5 text-sm font-medium text-ink transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
                 >
                   Email my answers
                 </a>

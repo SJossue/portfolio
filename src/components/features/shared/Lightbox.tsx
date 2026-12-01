@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 
 import { useLightboxStore } from '@/lib/lightbox-store';
 
@@ -15,8 +15,12 @@ export default function Lightbox() {
   const next = useLightboxStore((s) => s.next);
   const prev = useLightboxStore((s) => s.prev);
 
+  const closeRef = useRef<HTMLButtonElement>(null);
+
   useEffect(() => {
     if (!isOpen) return;
+    const opener = document.activeElement as HTMLElement | null;
+    closeRef.current?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') close();
       if (e.key === 'ArrowRight') next();
@@ -28,6 +32,7 @@ export default function Lightbox() {
     return () => {
       window.removeEventListener('keydown', onKey);
       document.body.style.overflow = overflow;
+      opener?.focus?.();
     };
   }, [isOpen, close, next, prev]);
 
@@ -36,17 +41,18 @@ export default function Lightbox() {
 
   return (
     <div
-      className="fixed inset-0 z-[300] flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm"
+      className="bg-ink/90 fixed inset-0 z-[300] flex items-center justify-center p-4"
       role="dialog"
       aria-modal="true"
       aria-label={current.alt}
       onClick={close}
     >
       <button
+        ref={closeRef}
         type="button"
         onClick={close}
         aria-label="Close"
-        className="absolute right-4 top-4 rounded-full bg-white/10 p-2.5 text-white transition-colors hover:bg-white/20"
+        className="bg-paper/15 hover:bg-paper/30 absolute right-4 top-4 rounded-full p-2.5 text-paper transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
       >
         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden>
           <path
@@ -67,7 +73,7 @@ export default function Lightbox() {
               prev();
             }}
             aria-label="Previous image"
-            className="absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-white/10 p-2.5 text-white transition-colors hover:bg-white/20 sm:left-4"
+            className="bg-paper/15 hover:bg-paper/30 absolute left-2 top-1/2 -translate-y-1/2 rounded-full p-2.5 text-paper transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black sm:left-4"
           >
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden>
               <path
@@ -86,7 +92,7 @@ export default function Lightbox() {
               next();
             }}
             aria-label="Next image"
-            className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-white/10 p-2.5 text-white transition-colors hover:bg-white/20 sm:right-4"
+            className="bg-paper/15 hover:bg-paper/30 absolute right-2 top-1/2 -translate-y-1/2 rounded-full p-2.5 text-paper transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black sm:right-4"
           >
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden>
               <path
@@ -113,7 +119,7 @@ export default function Lightbox() {
       </div>
 
       {images.length > 1 ? (
-        <p className="absolute bottom-5 left-1/2 -translate-x-1/2 font-mono text-xs text-white/60">
+        <p className="text-paper/70 absolute bottom-5 left-1/2 -translate-x-1/2 font-mono text-xs">
           {index + 1} / {images.length}
         </p>
       ) : null}

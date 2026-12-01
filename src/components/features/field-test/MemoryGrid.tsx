@@ -21,13 +21,13 @@ export function MemoryGrid({ lit = [], picked = [], onTap }: MemoryGridProps) {
         const isLit = lit.includes(i);
         const isPicked = picked.includes(i);
         const base =
-          'aspect-square rounded-xl border transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0d0d14]';
+          'aspect-square rounded-xl border transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-paper';
         const look = isLit
-          ? 'border-cyan-400 bg-cyan-400/80 scale-95'
+          ? 'border-cyan-400 bg-accent/80 scale-95'
           : isPicked
-            ? 'border-cyan-400 bg-cyan-500/30'
-            : 'border-white/12 bg-white/[0.04]';
-        const hover = interactive && !isLit ? 'hover:border-cyan-400/60 cursor-pointer' : '';
+            ? 'border-accent bg-accent/30'
+            : 'border-line bg-ink/[0.04]';
+        const hover = interactive && !isLit ? 'hover:border-accent cursor-pointer' : '';
 
         if (!interactive) {
           return <div key={i} className={`${base} ${look}`} aria-hidden="true" />;

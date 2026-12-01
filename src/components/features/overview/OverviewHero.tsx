@@ -1,0 +1,99 @@
+'use client';
+
+import { motion, useReducedMotion } from 'motion/react';
+import Image from 'next/image';
+
+interface Column {
+  src: string;
+  alt: string;
+  position: string;
+  grayscale: boolean;
+  className: string;
+  delay: number;
+}
+
+const COLUMNS: Column[] = [
+  {
+    src: '/social/accord-mechanic-work.jpg',
+    alt: 'Jossue working on a car wheel hub, jack stand and tools beside him on a tree-lined street',
+    position: '70% 75%',
+    grayscale: true,
+    className: 'hidden md:block md:w-1/4',
+    delay: 0.15,
+  },
+  {
+    src: '/jossue/headshot.jpg',
+    alt: 'Portrait of Jossue Sarango smiling in a dark suit and striped tie',
+    position: '50% 25%',
+    grayscale: false,
+    className: 'w-full md:w-1/2',
+    delay: 0,
+  },
+  {
+    src: '/social/shpe-eboard-meeting.jpg',
+    alt: 'Jossue leading an SHPE meeting around a table with fellow students',
+    position: '68% 50%',
+    grayscale: true,
+    className: 'hidden md:block md:w-1/4',
+    delay: 0.3,
+  },
+];
+
+const SIZES = ['25vw', '50vw', '25vw'];
+
+/** Full-viewport photo columns: center in color, sides grayscale, staggered reveal. */
+export default function OverviewHero({ name, role }: { name: string; role: string }) {
+  const reduce = useReducedMotion();
+
+  return (
+    <section className="relative flex h-dvh min-h-[28rem] w-full overflow-hidden bg-ink">
+      {COLUMNS.map((col, i) => (
+        <motion.div
+          key={col.src}
+          className={`relative h-full overflow-hidden ${col.className}`}
+          initial={reduce ? false : { opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: col.delay, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <Image
+            src={col.src}
+            alt={col.alt}
+            fill
+            priority={i === 1}
+            sizes={`(min-width: 768px) ${SIZES[i]}, 100vw`}
+            className={`object-cover ${col.grayscale ? 'grayscale' : ''}`}
+            style={{ objectPosition: col.position }}
+          />
+        </motion.div>
+      ))}
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/55 to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-black/60 to-transparent"
+      />
+
+      <div className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-6 px-5 pb-8 text-center text-white [text-shadow:0_1px_10px_rgba(0,0,0,0.4)]">
+        <div>
+          <h1 className="text-3xl font-medium tracking-tight sm:text-4xl">{name}</h1>
+          <p className="mt-1 text-sm opacity-80">{role}</p>
+        </div>
+        <a
+          href="#intro"
+          className="flex flex-col items-center gap-2 rounded text-xs opacity-80 transition-opacity hover:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+        >
+          <span>scroll</span>
+          <motion.span
+            aria-hidden="true"
+            className="block h-6 w-px bg-white"
+            animate={reduce ? undefined : { scaleY: [0.3, 1, 0.3], originY: 0 }}
+            transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+          />
+        </a>
+      </div>
+    </section>
+  );
+}

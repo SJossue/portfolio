@@ -23,7 +23,7 @@ export function LightboxTrigger({ images, index, className, children }: Lightbox
     <button
       type="button"
       onClick={() => open(images, index)}
-      className={className}
+      className={`focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-paper ${className ?? ''}`}
       aria-label={`View ${images[index]?.alt ?? 'image'} larger`}
     >
       {children}

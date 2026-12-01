@@ -1,6 +1,6 @@
 # ADR 0006: Hyperspeed World Loader
 
-**Status**: Accepted
+**Status**: Superseded by ADR 0012
 **Date**: 2026-04-21
 
 ## Context

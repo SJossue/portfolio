@@ -2,9 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { Button } from '@/components/ui/Button';
-import { Card } from '@/components/ui/Card';
 import type { Slot } from '@/lib/scheduling/types';
+import { Button, Card } from '@/components/ui/FormControls';
 import { groupByDay, longDayLabel, timeLabel } from './format';
 import { CalendarIcon, CheckIcon, GlobeIcon } from './icons';
 import { MonthCalendar } from './MonthCalendar';
@@ -115,7 +114,7 @@ export function ReschedulePanel({ token }: { token: string }) {
   return (
     <Card className="mx-auto w-full max-w-3xl p-6 sm:p-8">
       {phase === 'loading' ? (
-        <p className="py-8 text-center text-sm text-slate-500">Loading…</p>
+        <p className="py-8 text-center text-sm text-muted">Loading…</p>
       ) : phase === 'notfound' ? (
         <Message title="Booking not found" body="This link is invalid or has expired." />
       ) : phase === 'cancelled' ? (
@@ -127,31 +126,28 @@ export function ReschedulePanel({ token }: { token: string }) {
         <Message title="Something went wrong" body="Please try again in a moment." />
       ) : phase === 'done' && booking && newStartUtc ? (
         <div className="flex flex-col items-center py-6 text-center">
-          <span className="flex h-14 w-14 items-center justify-center rounded-full bg-cyan-500/15 text-cyan-300">
+          <span className="bg-accent/10 flex h-14 w-14 items-center justify-center rounded-full text-accent">
             <CheckIcon className="h-7 w-7" />
           </span>
-          <h1 className="mt-5 text-2xl font-semibold text-white">Rescheduled</h1>
-          <p className="mt-2 text-sm text-slate-400">
+          <h1 className="mt-5 text-2xl font-semibold text-ink">Rescheduled</h1>
+          <p className="mt-2 text-sm text-muted">
             Your {booking.meetingTypeName.toLowerCase()} is moved. A new invite is on the way.
           </p>
-          <div className="mt-5 flex items-center gap-2 rounded-lg border border-cyan-400/20 bg-cyan-500/[0.06] px-4 py-3 text-sm text-cyan-100">
-            <CalendarIcon className="h-4 w-4 text-cyan-300" />
+          <div className="border-accent/30 bg-accent/[0.06] mt-5 flex items-center gap-2 rounded-lg border px-4 py-3 text-sm text-ink">
+            <CalendarIcon className="h-4 w-4 text-accent" />
             {longDayLabel(newStartUtc, timezone)} · {timeLabel(newStartUtc, timezone)}
           </div>
-          <Link
-            href="/"
-            className="mt-6 text-sm text-slate-500 transition-colors hover:text-slate-300"
-          >
+          <Link href="/" className="hover:text-ink/80 mt-6 text-sm text-muted transition-colors">
             Back to jossue.dev
           </Link>
         </div>
       ) : booking ? (
         <div>
-          <h1 className="text-xl font-semibold text-white">
+          <h1 className="text-xl font-semibold text-ink">
             Reschedule your {booking.meetingTypeName.toLowerCase()}
           </h1>
-          <p className="mt-1.5 flex items-center gap-2 text-sm text-slate-400">
-            <CalendarIcon className="h-4 w-4 text-slate-500" />
+          <p className="mt-1.5 flex items-center gap-2 text-sm text-muted">
+            <CalendarIcon className="h-4 w-4 text-muted" />
             Currently {longDayLabel(booking.startUtc, timezone)} at{' '}
             {timeLabel(booking.startUtc, timezone)}
           </p>
@@ -159,7 +155,7 @@ export function ReschedulePanel({ token }: { token: string }) {
           {notice ? (
             <p
               role="status"
-              className="mt-4 rounded-lg border border-amber-400/30 bg-amber-400/10 px-3 py-2 text-sm text-amber-200"
+              className="border-accent/30 bg-accent/10 mt-4 rounded-lg border px-3 py-2 text-sm text-ink"
             >
               {notice}
             </p>
@@ -176,16 +172,16 @@ export function ReschedulePanel({ token }: { token: string }) {
                   setSlotUtc(null);
                 }}
               />
-              <label className="mt-5 flex items-center gap-2 text-sm text-slate-400">
-                <GlobeIcon className="h-4 w-4 text-slate-500" />
+              <label className="mt-5 flex items-center gap-2 text-sm text-muted">
+                <GlobeIcon className="h-4 w-4 text-muted" />
                 <span className="sr-only">Timezone</span>
                 <select
                   value={timezone}
                   onChange={(e) => setTimezone(e.target.value)}
-                  className="rounded-md border border-white/10 bg-transparent py-1 text-sm text-slate-300 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-cyan-400/40"
+                  className="text-ink/80 rounded-md border border-line bg-transparent py-1 text-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent"
                 >
                   {timezoneOptions(detected).map((tz) => (
-                    <option key={tz} value={tz} className="bg-[#0d0d14]">
+                    <option key={tz} value={tz} className="bg-paper">
                       {tz.replace(/_/g, ' ')} ({offsetLabel(tz)})
                     </option>
                   ))}
@@ -194,7 +190,7 @@ export function ReschedulePanel({ token }: { token: string }) {
             </div>
             {dayKey ? (
               <div className="min-w-0">
-                <div className="mb-3 text-sm font-medium text-white">{dayHeading}</div>
+                <div className="mb-3 text-sm font-medium text-ink">{dayHeading}</div>
                 <SlotList
                   slots={daySlots}
                   timezone={timezone}
@@ -205,13 +201,13 @@ export function ReschedulePanel({ token }: { token: string }) {
             ) : null}
           </div>
 
-          <div className="mt-6 flex items-center gap-3 border-t border-white/10 pt-5">
+          <div className="mt-6 flex items-center gap-3 border-t border-line pt-5">
             <Button onClick={confirm} disabled={!slotUtc || phase === 'submitting'}>
               {phase === 'submitting' ? 'Rescheduling…' : 'Confirm new time'}
             </Button>
             <Link
               href={`/book/cancel?token=${encodeURIComponent(token)}`}
-              className="text-sm text-slate-500 transition-colors hover:text-slate-300"
+              className="hover:text-ink/80 text-sm text-muted transition-colors"
             >
               Cancel instead
             </Link>
@@ -225,8 +221,8 @@ export function ReschedulePanel({ token }: { token: string }) {
 function Message({ title, body }: { title: string; body: string }) {
   return (
     <div className="py-6 text-center">
-      <h1 className="text-xl font-semibold text-white">{title}</h1>
-      <p className="mt-2 text-sm text-slate-400">{body}</p>
+      <h1 className="text-xl font-semibold text-ink">{title}</h1>
+      <p className="mt-2 text-sm text-muted">{body}</p>
     </div>
   );
 }

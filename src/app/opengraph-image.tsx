@@ -15,9 +15,7 @@ export default function OpengraphImage() {
         flexDirection: 'column',
         justifyContent: 'center',
         padding: '80px',
-        backgroundColor: '#050510',
-        backgroundImage:
-          'radial-gradient(ellipse 80% 60% at 30% 20%, rgba(6,182,212,0.18), transparent 60%)',
+        backgroundColor: '#faf8f4',
         fontFamily: 'sans-serif',
       }}
     >
@@ -27,7 +25,7 @@ export default function OpengraphImage() {
           fontSize: 22,
           letterSpacing: 8,
           textTransform: 'uppercase',
-          color: '#22d3ee',
+          color: '#b4532a',
           fontFamily: 'monospace',
         }}
       >
@@ -39,7 +37,7 @@ export default function OpengraphImage() {
           marginTop: 24,
           fontSize: 108,
           fontWeight: 800,
-          color: 'white',
+          color: '#1c1a17',
           lineHeight: 1.05,
         }}
       >
@@ -50,7 +48,7 @@ export default function OpengraphImage() {
           display: 'flex',
           marginTop: 28,
           fontSize: 36,
-          color: 'rgba(255,255,255,0.65)',
+          color: '#6b665d',
           maxWidth: 900,
         }}
       >
@@ -64,15 +62,15 @@ export default function OpengraphImage() {
           gap: 16,
         }}
       >
-        {['Garage', 'Timeline', 'Student', 'About'].map((label) => (
+        {['Projects', 'Experience', 'Education', 'Me'].map((label) => (
           <div
             key={label}
             style={{
               display: 'flex',
               padding: '10px 22px',
               borderRadius: 999,
-              border: '1px solid rgba(6,182,212,0.4)',
-              color: '#67e8f9',
+              border: '1px solid #e4e2de',
+              color: '#6b665d',
               fontSize: 24,
               fontFamily: 'monospace',
             }}

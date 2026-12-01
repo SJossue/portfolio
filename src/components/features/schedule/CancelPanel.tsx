@@ -2,8 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Button } from '@/components/ui/Button';
-import { Card } from '@/components/ui/Card';
+import { Button, Card } from '@/components/ui/FormControls';
 import { longDayLabel, timeLabel } from './format';
 import { CalendarIcon, ClockIcon } from './icons';
 
@@ -61,7 +60,7 @@ export function CancelPanel({ token }: { token: string }) {
   return (
     <Card className="mx-auto w-full max-w-md p-6 sm:p-8">
       {phase === 'loading' ? (
-        <p className="py-8 text-center text-sm text-slate-500">Loading…</p>
+        <p className="py-8 text-center text-sm text-muted">Loading…</p>
       ) : phase === 'notfound' ? (
         <Message title="Booking not found" body="This link is invalid or has expired." />
       ) : phase === 'error' ? (
@@ -73,15 +72,15 @@ export function CancelPanel({ token }: { token: string }) {
         />
       ) : booking ? (
         <div className="flex flex-col gap-5">
-          <h1 className="text-xl font-semibold text-white">Cancel this booking?</h1>
-          <div className="space-y-3 rounded-xl border border-white/10 bg-white/[0.03] p-4 text-sm">
-            <div className="font-medium text-white">{booking.meetingTypeName}</div>
-            <div className="flex items-center gap-2 text-slate-300">
-              <CalendarIcon className="h-4 w-4 text-slate-500" />
+          <h1 className="text-xl font-semibold text-ink">Cancel this booking?</h1>
+          <div className="bg-ink/[0.03] space-y-3 rounded-xl border border-line p-4 text-sm">
+            <div className="font-medium text-ink">{booking.meetingTypeName}</div>
+            <div className="text-ink/80 flex items-center gap-2">
+              <CalendarIcon className="h-4 w-4 text-muted" />
               {longDayLabel(booking.startUtc, tz)}
             </div>
-            <div className="flex items-center gap-2 text-slate-300">
-              <ClockIcon className="h-4 w-4 text-slate-500" />
+            <div className="text-ink/80 flex items-center gap-2">
+              <ClockIcon className="h-4 w-4 text-muted" />
               {timeLabel(booking.startUtc, tz)}
             </div>
           </div>
@@ -95,7 +94,7 @@ export function CancelPanel({ token }: { token: string }) {
           </div>
           <Link
             href={`/book/reschedule?token=${encodeURIComponent(token)}`}
-            className="text-sm text-cyan-300 transition-colors hover:text-cyan-200"
+            className="text-sm text-accent transition-colors hover:text-ink"
           >
             Or reschedule to a new time instead
           </Link>
@@ -103,10 +102,7 @@ export function CancelPanel({ token }: { token: string }) {
       ) : null}
 
       <div className="mt-6 text-center">
-        <Link
-          href="/book"
-          className="text-sm text-slate-500 transition-colors hover:text-slate-300"
-        >
+        <Link href="/book" className="hover:text-ink/80 text-sm text-muted transition-colors">
           Book a different time
         </Link>
       </div>
@@ -117,8 +113,8 @@ export function CancelPanel({ token }: { token: string }) {
 function Message({ title, body }: { title: string; body: string }) {
   return (
     <div className="py-6 text-center">
-      <h1 className="text-xl font-semibold text-white">{title}</h1>
-      <p className="mt-2 text-sm text-slate-400">{body}</p>
+      <h1 className="text-xl font-semibold text-ink">{title}</h1>
+      <p className="mt-2 text-sm text-muted">{body}</p>
     </div>
   );
 }

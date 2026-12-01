@@ -1,6 +1,6 @@
 # ADR 0008: Trifold Spatial Hub
 
-**Status**: Accepted
+**Status**: Superseded by ADR 0012
 **Date**: 2026-06-28
 
 ## Context

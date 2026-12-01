@@ -3,10 +3,10 @@
 import Link from 'next/link';
 import { motion, useReducedMotion } from 'motion/react';
 import { addMinutes } from 'date-fns';
-import { Button } from '@/components/ui/Button';
 import { buildIcs } from '@/lib/scheduling/ics';
 import { siteConfig } from '@/lib/site';
 import type { MeetingType } from '@/lib/scheduling/types';
+import { Button } from '@/components/ui/FormControls';
 import { longDayLabel, timeLabel } from './format';
 import { CalendarIcon, CheckIcon, ClockIcon, VideoIcon } from './icons';
 
@@ -50,7 +50,7 @@ export function Confirmation({
   return (
     <div className="mx-auto flex max-w-md flex-col items-center px-2 py-8 text-center">
       <motion.span
-        className="flex h-14 w-14 items-center justify-center rounded-full bg-cyan-500/15 text-cyan-300"
+        className="bg-accent/10 flex h-14 w-14 items-center justify-center rounded-full text-accent"
         initial={reduce ? false : { scale: 0.7, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ duration: 0.35 }}
@@ -58,19 +58,19 @@ export function Confirmation({
         <CheckIcon className="h-7 w-7" />
       </motion.span>
 
-      <h2 className="mt-5 text-2xl font-semibold text-white">You&apos;re booked</h2>
-      <p className="mt-2 text-sm text-slate-400">
+      <h2 className="mt-5 text-2xl font-semibold text-ink">You&apos;re booked</h2>
+      <p className="mt-2 text-sm text-muted">
         A confirmation and calendar invite are on the way to your inbox.
       </p>
 
-      <div className="mt-6 w-full space-y-3 rounded-xl border border-white/10 bg-white/[0.03] p-5 text-left text-sm">
-        <div className="font-medium text-white">{meetingType.name}</div>
-        <div className="flex items-center gap-2 text-slate-300">
-          <CalendarIcon className="h-4 w-4 text-slate-500" />
+      <div className="bg-ink/[0.03] mt-6 w-full space-y-3 rounded-xl border border-line p-5 text-left text-sm">
+        <div className="font-medium text-ink">{meetingType.name}</div>
+        <div className="text-ink/80 flex items-center gap-2">
+          <CalendarIcon className="h-4 w-4 text-muted" />
           {longDayLabel(startUtc, timezone)}
         </div>
-        <div className="flex items-center gap-2 text-slate-300">
-          <ClockIcon className="h-4 w-4 text-slate-500" />
+        <div className="text-ink/80 flex items-center gap-2">
+          <ClockIcon className="h-4 w-4 text-muted" />
           {timeLabel(startUtc, timezone)} · {meetingType.durationMin} min
         </div>
         {videoUrl ? (
@@ -78,9 +78,9 @@ export function Confirmation({
             href={videoUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 break-all text-cyan-300 transition-colors hover:text-cyan-200"
+            className="flex items-center gap-2 break-all text-accent transition-colors hover:text-ink"
           >
-            <VideoIcon className="h-4 w-4 shrink-0 text-cyan-400" />
+            <VideoIcon className="h-4 w-4 shrink-0 text-accent" />
             Join the Zoom call
           </a>
         ) : null}
@@ -93,7 +93,7 @@ export function Confirmation({
         </Button>
       </div>
 
-      <Link href="/" className="mt-6 text-sm text-slate-500 transition-colors hover:text-slate-300">
+      <Link href="/" className="hover:text-ink/80 mt-6 text-sm text-muted transition-colors">
         Back to jossue.dev
       </Link>
     </div>

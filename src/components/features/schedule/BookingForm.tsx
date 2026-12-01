@@ -1,9 +1,7 @@
 'use client';
 
+import { Button, Input, Textarea } from '@/components/ui/FormControls';
 import { useState } from 'react';
-import { Button } from '@/components/ui/Button';
-import { Input } from '@/components/ui/Input';
-import { Textarea } from '@/components/ui/Textarea';
 import { identifyLogRocketUser } from '@/lib/logrocket';
 import type { BookingInput } from '@/lib/scheduling/types';
 
@@ -67,7 +65,7 @@ export function BookingForm({
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
-      <h2 className="text-lg font-semibold text-white">Enter your details</h2>
+      <h2 className="text-lg font-semibold text-ink">Enter your details</h2>
 
       <Input
         label="Name"
@@ -95,7 +93,7 @@ export function BookingForm({
       />
 
       {status === 'error' ? (
-        <p role="alert" className="text-sm text-rose-400">
+        <p role="alert" className="text-sm text-accent">
           {error}
         </p>
       ) : null}

@@ -71,7 +71,7 @@ export function MonthCalendar({
   return (
     <div>
       <div className="mb-3 flex items-center justify-between">
-        <div className="text-base font-medium text-white" aria-live="polite">
+        <div className="text-base font-medium text-ink" aria-live="polite">
           {monthLabel}
         </div>
         <div className="flex gap-1">
@@ -82,7 +82,7 @@ export function MonthCalendar({
             }
             disabled={!canGoPrev}
             aria-label="Previous month"
-            className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-300 transition-colors hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70 disabled:opacity-25 disabled:hover:bg-transparent"
+            className="text-ink/80 hover:bg-ink/5 flex h-9 w-9 items-center justify-center rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-25 disabled:hover:bg-transparent"
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
@@ -90,7 +90,7 @@ export function MonthCalendar({
             type="button"
             onClick={() => setView(({ y, m }) => (m === 11 ? { y: y + 1, m: 0 } : { y, m: m + 1 }))}
             aria-label="Next month"
-            className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-300 transition-colors hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70"
+            className="text-ink/80 hover:bg-ink/5 flex h-9 w-9 items-center justify-center rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             <ChevronRight className="h-4 w-4" />
           </button>
@@ -99,7 +99,7 @@ export function MonthCalendar({
 
       <div className="mb-1 grid grid-cols-7">
         {WEEKDAYS.map((d) => (
-          <div key={d} aria-hidden className="py-1 text-center text-xs font-medium text-slate-500">
+          <div key={d} aria-hidden className="py-1 text-center text-xs font-medium text-muted">
             {d}
           </div>
         ))}
@@ -137,15 +137,15 @@ export function MonthCalendar({
                 tabIndex={tabbable ? 0 : -1}
                 onKeyDown={(e) => onKeyDown(e, date)}
                 onClick={() => available && onSelectDay(k)}
-                className={`flex h-10 w-10 items-center justify-center rounded-full text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70 ${
+                className={`flex h-10 w-10 items-center justify-center rounded-full text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                   !inMonth
                     ? 'invisible'
                     : isSelected
-                      ? 'bg-cyan-500 font-semibold text-[#06060c]'
+                      ? 'bg-accent font-semibold text-paper'
                       : available
-                        ? 'font-medium text-cyan-300 hover:bg-cyan-500/15'
-                        : 'cursor-not-allowed text-slate-600'
-                } ${isToday && !isSelected ? 'ring-1 ring-inset ring-white/25' : ''}`}
+                        ? 'hover:bg-accent/10 font-medium text-accent'
+                        : 'text-muted/50 cursor-not-allowed'
+                } ${isToday && !isSelected ? 'ring-ink/30 ring-1 ring-inset' : ''}`}
               >
                 {date.getDate()}
               </button>

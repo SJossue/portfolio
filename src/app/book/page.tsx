@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 
-import BookingTrifold from '@/components/features/schedule/BookingTrifold';
+import BookingFlow from '@/components/features/schedule/BookingFlow';
 
 export const metadata: Metadata = {
   title: 'Book a call',
@@ -15,5 +15,5 @@ export const metadata: Metadata = {
 };
 
 export default function BookPage() {
-  return <BookingTrifold />;
+  return <BookingFlow />;
 }

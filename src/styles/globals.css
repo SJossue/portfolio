@@ -2,8 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-/* scroll-behavior handled by Lenis when active */
-
 /* Fluid root font-size: every rem-based Tailwind utility scales with viewport.
    Reference points:
      ≤1280px laptop → 16px (floor, mobile/small-laptop untouched)
@@ -22,90 +20,9 @@ body {
 }
 
 /* Safe area insets for notched devices (iPhone X+, etc.) */
-.mode-3d header,
 header {
   padding-left: max(env(safe-area-inset-left), 0px);
   padding-right: max(env(safe-area-inset-right), 0px);
-}
-
-/* Trifold frame: honour the notch / home indicator under `viewport-fit: cover`.
-   Mirrors the old `p-4` (1rem) but never lets a panel slide under a safe area. */
-.trifold-frame {
-  padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right))
-    max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
-}
-
-/* The side panels angle inward only on the desktop grid (>=1024px), where they sit
-   side by side. Below that the panels stack into one column, so the perspective skew
-   is dropped entirely — this is what keeps the 768-1023px range from rendering tilted.
-   Driven by CSS (not JS) so it can never desync from the grid breakpoint. */
-@media (min-width: 1024px) {
-  .trifold-frame {
-    padding: 1.5rem;
-  }
-  .trifold-panel--left {
-    transform: perspective(1600px) rotateY(13deg);
-    transform-origin: right center;
-  }
-  .trifold-panel--right {
-    transform: perspective(1600px) rotateY(-13deg);
-    transform-origin: left center;
-  }
-}
-
-/* Island card "enter" affordance, resolved by pointer type in CSS so it's correct on
-   the first paint with no hydration flash: a light chevron on touch (every card enters
-   on a single tap), the full Enter pill on fine pointers (hover-selected card only). */
-.island-enter-chevron {
-  display: flex;
-}
-.island-enter-pill {
-  display: none;
-}
-@media (pointer: fine) {
-  .island-enter-chevron {
-    display: none;
-  }
-  .island-enter-pill {
-    display: flex;
-  }
-}
-
-/* Lock viewport for 3D immersive mode */
-.mode-3d,
-.mode-3d body {
-  overflow: hidden;
-  position: fixed;
-  width: 100%;
-  height: 100dvh;
-}
-
-/* Corner bracket decorations */
-.corner-brackets {
-  position: relative;
-}
-
-.corner-brackets::before,
-.corner-brackets::after {
-  content: '';
-  position: absolute;
-  width: 12px;
-  height: 12px;
-  pointer-events: none;
-}
-
-.corner-brackets::before {
-  top: -1px;
-  left: -1px;
-  border-top: 1px solid rgba(0, 240, 255, 0.4);
-  border-left: 1px solid rgba(0, 240, 255, 0.4);
-}
-
-.corner-brackets::after {
-  bottom: -1px;
-  right: -1px;
-  border-bottom: 1px solid rgba(0, 240, 255, 0.4);
-  border-right: 1px solid rgba(0, 240, 255, 0.4);
 }
 
 :root {
@@ -127,177 +44,15 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Cyberpunk thin scrollbar */
-.scrollbar-cyber::-webkit-scrollbar {
-  width: 4px;
-}
-
-.scrollbar-cyber::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.scrollbar-cyber::-webkit-scrollbar-thumb {
-  background: rgba(0, 240, 255, 0.2);
-  border-radius: 2px;
-}
-
-.scrollbar-cyber::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 240, 255, 0.4);
-}
-
-.scrollbar-cyber {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(0, 240, 255, 0.2) transparent;
-}
-
-.scrollbar-none::-webkit-scrollbar {
-  display: none;
-}
-
-.scrollbar-none {
-  scrollbar-width: none;
-}
-
-/* CRT scanline overlay */
-.scanline-overlay {
-  pointer-events: none;
-  background: repeating-linear-gradient(
-    0deg,
-    rgba(0, 0, 0, 0.03) 0px,
-    rgba(0, 0, 0, 0.03) 1px,
-    transparent 1px,
-    transparent 2px
-  );
-}
-
-/* Circuit board grid pattern */
-.circuit-grid {
-  background-image:
-    linear-gradient(rgba(0, 240, 255, 0.02) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 240, 255, 0.02) 1px, transparent 1px);
-  background-size: 40px 40px;
-}
-
-/* Subtle vignette overlay */
-.vignette {
-  background: radial-gradient(ellipse at center, transparent 50%, rgba(0, 0, 0, 0.4) 100%);
-}
-
-/* Noise texture overlay — tiny base64 PNG for subtle grain */
-.noise-bg {
-  position: relative;
-}
-
-.noise-bg::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  opacity: 0.03;
-  pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-repeat: repeat;
-  background-size: 256px 256px;
-}
-
-/* Animated gradient mesh for hero backgrounds */
-.gradient-mesh {
-  --gx: 50%;
-  --gy: 50%;
-  background:
-    radial-gradient(
-      ellipse 600px 400px at var(--gx) var(--gy),
-      rgba(0, 240, 255, 0.06) 0%,
-      transparent 70%
-    ),
-    radial-gradient(ellipse 500px 350px at 70% 80%, rgba(255, 0, 255, 0.04) 0%, transparent 70%),
-    radial-gradient(ellipse 400px 300px at 20% 30%, rgba(0, 240, 255, 0.03) 0%, transparent 70%);
-}
-
-/* Glass card treatment */
-.glass-card {
-  background: rgba(255, 255, 255, 0.03);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.glass-card:hover {
-  border-color: rgba(0, 240, 255, 0.15);
-}
-
-/* visionOS "liquid glass" panel — a stronger variant of .glass-card used by
-   the trifold hub. Translucent dark glass, heavy backdrop blur + saturate, a
-   specular 1px border, an inset top highlight, and a soft drop shadow. */
-.glass-panel {
-  /* Frosted liquid glass. The frost is a baked-in top-light → bottom-dark
-     gradient (a self-contained "Spotify color bleed") that reads identically in
-     EVERY browser, because it's plain painting — it does not depend on
-     backdrop-filter compositing (which Firefox and software/GPU-blocklisted
-     renderers silently drop). These stops are tuned opaque enough that the
-     wallpaper never shows sharply through the glass even with no blur, so Chrome,
-     Firefox/Zen, Safari, etc. all match. The backdrop-filter below is a pure
-     enhancement — where it composites it softens the faint wallpaper still
-     showing, but the look no longer hinges on it. Layers: specular → frost. */
-  background:
-    linear-gradient(
-      150deg,
-      rgba(255, 255, 255, 0.1) 0%,
-      rgba(255, 255, 255, 0.02) 45%,
-      rgba(255, 255, 255, 0.05) 100%
-    ),
-    linear-gradient(
-      to bottom,
-      rgba(28, 31, 42, 0.66) 0%,
-      rgba(18, 20, 28, 0.74) 42%,
-      rgba(10, 11, 17, 0.84) 100%
-    );
-  backdrop-filter: blur(80px) saturate(190%) brightness(1.05);
-  -webkit-backdrop-filter: blur(80px) saturate(190%) brightness(1.05);
-  border-radius: 34px;
-  /* No hard stroke — the edge reads from the inset specular highlight + the
-     soft float shadow. */
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.32),
-    inset 0 -1px 1px rgba(0, 0, 0, 0.22),
-    0 36px 90px -34px rgba(0, 0, 0, 0.7);
-}
-
-/* Optional per-world accent — a soft colored glow (NOT an outline) that picks
-   up --world-color-rgb from the hub root. */
-.glass-panel--accent {
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.32),
-    inset 0 -1px 1px rgba(0, 0, 0, 0.22),
-    0 0 90px -30px rgba(var(--world-color-rgb, 0, 240, 255), 0.5),
-    0 36px 90px -34px rgba(0, 0, 0, 0.7);
-}
-
-/* Transparent variant of the panel — same radius + a faint edge, but no frost.
-   Used by the loader's center so the effect behind it reads crisp as the
-   "main loader" while the angled side panels stay frosted. */
-.glass-panel--frame {
-  border-radius: 34px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.14),
-    0 0 80px -30px rgba(var(--world-color-rgb, 0, 240, 255), 0.45);
-}
-
-/* highlight.js — the imported theme (blog layout) colors the tokens; strip its
-   own block background/padding so our styled <pre> container shows through. */
+/* hljs theme (blog) supplies token colors; our styled <pre> supplies the surface. */
 .hljs {
   background: transparent !important;
   padding: 0 !important;
 }
 
-/* Gradient section divider */
-.section-divider {
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(0, 240, 255, 0.2) 50%, transparent);
-}
-
-/* Accessible focus rings — cyberpunk themed */
+/* Accessible focus ring */
 *:focus-visible {
-  outline: 2px solid rgba(0, 240, 255, 0.8);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
@@ -305,27 +60,15 @@ body {
   outline: none;
 }
 
-/* Per-world text selection — picks up --world-color-rgb from WorldTheme,
-   falls back to hub cyan. */
 ::selection {
-  background-color: rgba(var(--world-color-rgb, 0, 240, 255), 0.2);
-  color: rgb(var(--world-color-rgb, 0, 240, 255));
+  background-color: rgba(180, 83, 42, 0.2);
+  color: var(--ink);
 }
 
-/* Suppress animations for reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .animate-bounce,
   .animate-ping,
   .animate-pulse {
     animation: none !important;
   }
-}
-
-/* Freeze animations on non-active island previews to save GPU/CPU
-   — only the island the viewer is looking at runs live. */
-[data-island-frozen='true'],
-[data-island-frozen='true'] *,
-[data-island-frozen='true'] *::before,
-[data-island-frozen='true'] *::after {
-  animation-play-state: paused !important;
 }

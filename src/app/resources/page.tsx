@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 
-import ResourcesShell from '@/components/features/worlds/resources/ResourcesShell';
+import ResourcesBrowser from '@/components/features/resources/ResourcesBrowser';
 import { resourceStages } from '@/content/resources';
 
 export const metadata: Metadata = {
@@ -16,5 +16,5 @@ export const metadata: Metadata = {
 };
 
 export default function ResourcesPage() {
-  return <ResourcesShell stages={resourceStages} />;
+  return <ResourcesBrowser stages={resourceStages} />;
 }
