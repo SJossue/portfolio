@@ -8,7 +8,7 @@ const PAGES = [
   { href: '/', label: 'overview' },
   { href: '/projects', label: 'projects' },
   { href: '/experience', label: 'experience' },
-  { href: '/education', label: 'education' },
+  { href: '/research', label: 'research' },
   { href: '/blog', label: 'writing' },
   { href: '/resources', label: 'resources' },
   { href: '/book', label: 'book a chat' },

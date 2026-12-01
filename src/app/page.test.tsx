@@ -76,6 +76,14 @@ describe('Home page', () => {
     }
   });
 
+  it('links mechanical engineering to the research page', () => {
+    render(<Home />);
+    expect(screen.getByRole('link', { name: 'mechanical engineering' })).toHaveAttribute(
+      'href',
+      '/research',
+    );
+  });
+
   it('no longer links to a me page', () => {
     const { container } = render(<Home />);
     expect(container.querySelector('a[href="/me"]')).toBeNull();

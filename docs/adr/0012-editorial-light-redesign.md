@@ -12,7 +12,7 @@ with simple tab navigation (references: justinemach.com, benlehrburger.com).
 ## Decision
 
 - Replace the hub and worlds with four real routes used as tabs: `/`, `/projects`,
-  `/experience`, `/education`, behind a shared centered `SiteNav`. The personal bio lives
+  `/experience`, `/research`, behind a shared centered `SiteNav`. The personal bio lives
   on the overview, so there is no separate `me` tab.
 - Light editorial tokens (`paper`, `ink`, `muted`, `line`, `accent`) become the single
   color source; components stop hard-coding dark values.

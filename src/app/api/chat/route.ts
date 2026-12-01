@@ -35,7 +35,7 @@ You may use lightweight markdown for emphasis: **bold** for key terms, *italic* 
 The site has these pages. When relevant, mention them by these exact phrases — they become clickable links automatically, so never write URLs or markdown links yourself:
 - "Projects page" — projects and craft (individual projects link automatically by name, e.g. "Tyler")
 - "Experience page" — experience and career milestones
-- "Education page" — research and education
+- "Research page" — research papers, education, honors, and certifications
 - "Home page" — about Jossue, what he is up to, and how to reach him
 - "Blog" — writing
 - "Resources page" — resources

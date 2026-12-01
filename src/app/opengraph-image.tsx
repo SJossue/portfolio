@@ -63,7 +63,7 @@ export default function OpengraphImage() {
           gap: 16,
         }}
       >
-        {['Projects', 'Experience', 'Education', 'Me'].map((label) => (
+        {['Projects', 'Experience', 'Research'].map((label) => (
           <div
             key={label}
             style={{

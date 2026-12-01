@@ -10,7 +10,7 @@ export const NAV_ITEMS = [
   { href: '/', label: 'overview' },
   { href: '/projects', label: 'projects' },
   { href: '/experience', label: 'experience' },
-  { href: '/education', label: 'education' },
+  { href: '/research', label: 'research' },
 ] as const;
 
 function isActive(pathname: string, href: string) {

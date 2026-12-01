@@ -114,7 +114,7 @@ export default function Home() {
               <p>hi! i&apos;m jossue.</p>
               <p>
                 i study{' '}
-                <Link href="/education" className={LINK_CLASS}>
+                <Link href="/research" className={LINK_CLASS}>
                   mechanical engineering
                 </Link>{' '}
                 with a minor in electrical at{' '}

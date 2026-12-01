@@ -37,7 +37,7 @@ benlehrburger.com (project cards: image on top, bold title, one sentence, `🕑 
 | overview   | `/`                           | hub         |
 | projects   | `/projects`, `/projects/[id]` | `/garage`   |
 | experience | `/experience`                 | `/timeline` |
-| education  | `/education`                  | `/student`  |
+| research   | `/research`                   | `/student`  |
 | (bio)      | folded into `/`               | `/real-me`  |
 
 Secondary (footer links, restyled light): `/blog`, `/blog/[slug]`, `/resources`, `/book`
@@ -67,8 +67,8 @@ Secondary (footer links, restyled light): `/blog`, `/blog/[slug]`, `/resources`,
   approach, outcome, lessons, gallery, before/after, links) reusing existing content.
 - **experience**: light vertical list from `experienceData` (two bands: experience,
   leadership), logo/monogram, role, org, period, short description, tags.
-- **education**: school/degree/minor/gpa/grad term, coursework, honors & certifications,
-  research entries, all from `educationData` / `researchData`.
+- **research**: the research papers (`researchData`), then a short education block (school,
+  degree/minor/gpa/grad term, coursework, honors & certifications from `educationData`).
 - **bio (on overview)**: the two opening story paragraphs follow the intro lines; there is no `me` tab.
 
 ## Approaches considered

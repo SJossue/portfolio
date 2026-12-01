@@ -1,13 +1,12 @@
 import { render, screen } from '@testing-library/react';
 
-import EducationPage from '@/components/features/education/EducationPage';
+import ResearchPage from '@/components/features/research/ResearchPage';
 import { educationData } from '@/content/education';
-import { hackathons } from '@/content/hackathons';
 import { researchData } from '@/content/research';
 
 vi.mock('next-mdx-remote/rsc', () => ({ MDXRemote: () => <div data-testid="mdx" /> }));
 
-describe('EducationPage', () => {
+describe('ResearchPage', () => {
   beforeEach(() => {
     vi.stubGlobal(
       'IntersectionObserver',
@@ -17,13 +16,13 @@ describe('EducationPage', () => {
         disconnect() {}
       },
     );
-    render(
-      <EducationPage education={educationData} research={researchData} hackathons={hackathons} />,
-    );
+    render(<ResearchPage education={educationData} research={researchData} />);
   });
 
-  it('renders school and degree', () => {
+  it('has a single research h1 and an education block with the school and degree', () => {
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
+    expect(screen.getByRole('heading', { level: 1, name: /researched/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'education' })).toBeInTheDocument();
     expect(
       screen.getByRole('heading', { level: 2, name: educationData.school }),
     ).toBeInTheDocument();

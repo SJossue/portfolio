@@ -8,7 +8,7 @@ const PHRASES: Record<string, string> = {
   '/': 'jossue sarango',
   '/projects': 'things i’ve built',
   '/experience': 'where i’ve worked',
-  '/education': 'where i study',
+  '/research': 'what i’ve researched',
 };
 
 const TYPE_MS = 32;
