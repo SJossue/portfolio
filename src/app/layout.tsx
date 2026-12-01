@@ -6,7 +6,8 @@ import '@/styles/globals.css';
 import { JsonLd } from '@/components/features/JsonLd';
 import LogRocketInit from '@/components/features/LogRocketInit';
 import Lightbox from '@/components/features/shared/Lightbox';
-import WorldLoader from '@/components/features/hub/WorldLoader';
+import SiteFooter from '@/components/features/site/SiteFooter';
+import SiteNav from '@/components/features/site/SiteNav';
 import { siteConfig } from '@/lib/site';
 
 const spaceGrotesk = Space_Grotesk({
@@ -68,17 +69,18 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${spaceGrotesk.variable} ${jetbrainsMono.variable}`}>
-      <body className="font-sans antialiased">
+      <body className="bg-paper font-sans text-ink antialiased">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[999] focus:rounded focus:bg-cyan-400 focus:px-4 focus:py-2 focus:font-mono focus:text-sm focus:text-black"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[999] focus:rounded focus:bg-ink focus:px-4 focus:py-2 focus:font-mono focus:text-sm focus:text-paper"
         >
           Skip to content
         </a>
         <JsonLd />
         <LogRocketInit />
+        <SiteNav />
         {children}
-        <WorldLoader />
+        <SiteFooter />
         <Lightbox />
         <Analytics />
         <SpeedInsights />

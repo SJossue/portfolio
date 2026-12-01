@@ -109,15 +109,14 @@ header {
 }
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* Editorial light palette — the single source for site colors (see Tailwind: paper, ink, muted, line, accent). */
+  --background: #faf8f4;
+  --foreground: #1c1a17;
+  --paper: #faf8f4;
+  --ink: #1c1a17;
+  --muted: #6b665d;
+  --line: rgba(28, 26, 23, 0.12);
+  --accent: #b4532a;
 }
 
 body {

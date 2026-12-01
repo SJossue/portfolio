@@ -8,6 +8,14 @@ const projectRoot = path.dirname(fileURLToPath(import.meta.url));
 const nextConfig: NextConfig = {
   outputFileTracingRoot: projectRoot,
   reactStrictMode: false,
+  async redirects() {
+    return [
+      { source: '/garage', destination: '/projects', permanent: true },
+      { source: '/timeline', destination: '/experience', permanent: true },
+      { source: '/student', destination: '/education', permanent: true },
+      { source: '/real-me', destination: '/me', permanent: true },
+    ];
+  },
   images: {
     // Serve AVIF (then WebP) from next/image — big byte savings on the photo-heavy
     // hero, gallery, and wallpaper vs. the JPEG/PNG/WebP sources.
