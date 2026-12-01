@@ -1,25 +1,67 @@
 import Link from 'next/link';
 
-const LINKS = [
+import { contactLinks } from '@/content/contact';
+
+const PAGES = [
+  { href: '/', label: 'overview' },
+  { href: '/projects', label: 'projects' },
+  { href: '/experience', label: 'experience' },
+  { href: '/education', label: 'education' },
+  { href: '/me', label: 'me' },
   { href: '/blog', label: 'writing' },
   { href: '/resources', label: 'resources' },
   { href: '/book', label: 'book a chat' },
 ] as const;
 
-/** Quiet footer carrying the secondary routes that don't earn a top-level tab. */
+const ELSEWHERE_IDS = ['github', 'linkedin', 'x', 'email', 'resume'];
+const ELSEWHERE = contactLinks.filter((c) => ELSEWHERE_IDS.includes(c.id));
+
+const linkClass =
+  'transition-cinematic rounded underline decoration-line underline-offset-4 hover:italic hover:decoration-ink';
+
+/** Two quiet columns — pages and elsewhere — closing every route. */
 export default function SiteFooter() {
   return (
-    <footer className="mx-auto mt-24 flex max-w-5xl flex-wrap items-center justify-between gap-4 border-t border-line px-5 py-8 text-sm text-muted sm:px-8">
-      <p>© {new Date().getFullYear()} Jossue Sarango</p>
-      <ul className="flex gap-6">
-        {LINKS.map(({ href, label }) => (
-          <li key={href}>
-            <Link href={href} className="rounded transition-colors hover:text-ink">
-              {label}
-            </Link>
-          </li>
-        ))}
-      </ul>
+    <footer className="mx-auto mt-24 max-w-5xl border-t border-line px-5 pb-12 pt-10 sm:px-8">
+      <div className="grid gap-10 text-sm sm:grid-cols-2">
+        <nav aria-labelledby="footer-pages">
+          <h2 id="footer-pages" className="font-semibold">
+            pages
+          </h2>
+          <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2">
+            {PAGES.map(({ href, label }) => (
+              <li key={href}>
+                <Link href={href} className={linkClass}>
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <section aria-labelledby="footer-elsewhere">
+          <h2 id="footer-elsewhere" className="font-semibold">
+            find me elsewhere
+          </h2>
+          <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2">
+            {ELSEWHERE.map(({ id, label, href }) => {
+              const external = href.startsWith('http');
+              return (
+                <li key={id}>
+                  <a
+                    href={href}
+                    {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                    className={linkClass}
+                  >
+                    {label.toLowerCase()}
+                    {external ? <span aria-hidden="true"> ↗</span> : null}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      </div>
+      <p className="mt-12 text-center text-xs text-muted">built by jossue sarango, 2026</p>
     </footer>
   );
 }

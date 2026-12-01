@@ -44,16 +44,17 @@ export default function SiteNav() {
   const overlay = onOverview && !scrolled;
   const tone = overlay ? 'text-white [text-shadow:0_1px_8px_rgba(0,0,0,0.45)]' : 'text-ink';
   const surface = scrolled || !onOverview ? 'bg-paper/95 backdrop-blur-lg' : '';
+  const slide = onOverview && scrolled ? 'nav-slide-in' : '';
   const edge = scrolled ? 'border-b border-line' : 'border-b border-transparent';
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${tone} ${surface} ${edge}`}
+      className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${tone} ${surface} ${edge} ${slide}`}
     >
       <div className="relative mx-auto flex max-w-7xl flex-col items-center gap-2 px-5 py-3 sm:grid sm:grid-cols-[1fr_auto_1fr] sm:gap-0 sm:px-8 sm:py-4">
         <Link
           href="/"
-          className="justify-self-start rounded text-sm font-medium tracking-tight focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
+          className="transition-cinematic justify-self-start rounded text-sm font-medium tracking-tight hover:italic focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
         >
           {siteConfig.name.toLowerCase()}
         </Link>
@@ -66,7 +67,7 @@ export default function SiteNav() {
                   <Link
                     href={href}
                     aria-current={active ? 'page' : undefined}
-                    className={`relative rounded py-1 transition-opacity focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current ${
+                    className={`transition-cinematic relative rounded py-1 hover:italic focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current ${
                       active ? 'opacity-100' : 'opacity-80 hover:opacity-100'
                     }`}
                   >

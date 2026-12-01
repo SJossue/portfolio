@@ -44,6 +44,32 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Shared easing for hover and reveal motion (matches the reference's slow, soft feel). */
+.transition-cinematic {
+  transition: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* The fixed bar slides down from the top once the visitor scrolls past the hero. */
+@keyframes nav-in {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.nav-slide-in {
+  animation: nav-in 0.5s cubic-bezier(0, 0, 0.2, 1) both;
+}
+
+/* The typed intro plays once per browser session; the flag is set before paint in layout.tsx. */
+html[data-intro='seen'] .intro-overlay {
+  display: none;
+}
+
 /* hljs theme (blog) supplies token colors; our styled <pre> supplies the surface. */
 .hljs {
   background: transparent !important;
@@ -66,6 +92,10 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .nav-slide-in {
+    animation: none;
+  }
+
   .animate-bounce,
   .animate-ping,
   .animate-pulse {
