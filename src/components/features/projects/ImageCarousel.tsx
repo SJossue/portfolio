@@ -65,11 +65,11 @@ export function ImageCarousel({
                 className="object-contain"
               />
             </LightboxTrigger>
-            <p className="mt-2 text-center font-mono text-xs text-muted">{slide.caption}</p>
+            <p className="mt-3 text-center font-code text-xs text-ink">{slide.caption}</p>
           </li>
         ))}
       </ul>
-      <div className="mt-3 flex items-center justify-center gap-4 font-mono text-xs text-muted">
+      <div className="mt-3 flex items-center justify-center gap-4 font-code text-xs text-muted">
         <button
           type="button"
           onClick={() => go(-1)}

@@ -25,11 +25,13 @@ function ProjectCard({ project, priority }: { project: Project; priority: boolea
           />
         ) : null}
       </div>
-      <h2 className="mt-4 text-xl font-bold tracking-tight text-ink group-hover:text-accent">
+      <h2 className="mt-4 font-heading text-xl font-semibold tracking-tight text-ink group-hover:text-accent">
         {project.title}
       </h2>
-      <p className="mt-1.5 leading-relaxed text-muted">{firstSentence(project.description)}</p>
-      <p className="mt-3 font-mono text-xs leading-relaxed text-muted">
+      <p className="mt-1.5 font-body leading-relaxed text-muted">
+        {firstSentence(project.description)}
+      </p>
+      <p className="mt-3 font-code text-xs leading-relaxed text-muted">
         <span className="text-accent">tools</span> · {project.techStack.slice(0, 4).join(', ')}
       </p>
     </Link>
@@ -51,7 +53,7 @@ export default function ProjectsIndex({ projects }: { projects: Project[] }) {
                 <ProjectCard project={project} priority={i === 0} />
               </div>
               <p
-                className={`text-2xl font-medium leading-snug tracking-tight text-ink sm:text-3xl ${
+                className={`font-heading text-2xl font-medium leading-snug tracking-tight text-ink sm:text-3xl ${
                   flip ? 'lg:order-1' : ''
                 }`}
               >

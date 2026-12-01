@@ -12,9 +12,9 @@ export interface Figure {
   caption: string;
 }
 
-/** `solo`: one image at its natural width. `pair`: two side by side. `strip`: a row of 3+ portraits. */
+/** `solo`: one image. `pair`: two landscape or square tiles side by side. `row`: up to three portraits across. */
 export interface FigureGroup {
-  kind: 'solo' | 'pair' | 'strip';
+  kind: 'solo' | 'pair' | 'row';
   figures: Figure[];
 }
 
@@ -29,7 +29,8 @@ export interface FigurePlan {
   all: Figure[];
 }
 
-const MAX_STRIP = 5;
+/** Vertical images sit three across, like the reference's pairs but narrower. */
+const MAX_PORTRAITS_PER_ROW = 3;
 
 function orientationOf(width: number, height: number): Orientation {
   const ratio = height / width;
@@ -49,7 +50,24 @@ function toFigure(src: string, title: string): Figure {
   };
 }
 
-/** Group runs of same-orientation images: portraits into strips or pairs, the rest into pairs. */
+/** Row sizes for a run of portraits: threes, rebalanced so a run of four or more never ends in a lone image. */
+export function rowSizes(count: number): number[] {
+  if (count <= MAX_PORTRAITS_PER_ROW) return [count];
+  const sizes: number[] = [];
+  let left = count;
+  while (left > 0) {
+    if (left % MAX_PORTRAITS_PER_ROW === 1 && left <= 4) {
+      sizes.push(2, 2);
+      break;
+    }
+    const take = Math.min(MAX_PORTRAITS_PER_ROW, left);
+    sizes.push(take);
+    left -= take;
+  }
+  return sizes;
+}
+
+/** Group runs of same-orientation images: portraits into rows of up to three, the rest into pairs. */
 export function groupFigures(figures: Figure[]): FigureGroup[] {
   const groups: FigureGroup[] = [];
   let i = 0;
@@ -61,13 +79,9 @@ export function groupFigures(figures: Figure[]): FigureGroup[] {
       end += 1;
     }
     const run = figures.slice(i, end);
-    if (portrait && run.length >= 3) {
-      for (let s = 0; s < run.length; s += MAX_STRIP) {
-        const chunk = run.slice(s, s + MAX_STRIP);
-        groups.push({
-          kind: chunk.length >= 3 ? 'strip' : chunk.length === 2 ? 'pair' : 'solo',
-          figures: chunk,
-        });
+    if (portrait) {
+      for (const size of rowSizes(run.length)) {
+        groups.push({ kind: size === 1 ? 'solo' : 'row', figures: run.splice(0, size) });
       }
     } else {
       for (let s = 0; s < run.length; s += 2) {
@@ -104,12 +118,19 @@ export function planFigures(project: Project): FigurePlan {
   slots.slice(0, inlineCount).forEach((slot, i) => {
     bySlot[slot] = [groups[i]];
   });
-  const carousel = groups.slice(inlineCount).flatMap((g) => g.figures);
+  const leftover = groups.slice(inlineCount);
+  const leftoverCount = leftover.reduce((n, g) => n + g.figures.length, 0);
+  let carousel: Figure[] = [];
+  if (leftoverCount > 0 && leftoverCount < 3 && slots.length > 0) {
+    // A carousel of one or two images is clumsier than just showing them inline.
+    const last = slots[Math.min(inlineCount, slots.length) - 1];
+    bySlot[last] = [...(bySlot[last] ?? []), ...leftover];
+  } else {
+    carousel = leftover.flatMap((g) => g.figures);
+  }
 
   const all = [
-    ...slots
-      .slice(0, inlineCount)
-      .flatMap((slot) => (bySlot[slot] ?? []).flatMap((g) => g.figures)),
+    ...slots.flatMap((slot) => (bySlot[slot] ?? []).flatMap((g) => g.figures)),
     ...carousel,
   ];
   return { bySlot, carousel, all };

@@ -3,7 +3,14 @@ import '@/styles/globals.css';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import type { Metadata, Viewport } from 'next';
-import { Instrument_Serif, JetBrains_Mono, Space_Grotesk } from 'next/font/google';
+import {
+  Instrument_Serif,
+  JetBrains_Mono,
+  Montserrat,
+  Quicksand,
+  Source_Code_Pro,
+  Space_Grotesk,
+} from 'next/font/google';
 
 import ChatLauncher from '@/components/features/chat/ChatLauncher';
 import { JsonLd } from '@/components/features/JsonLd';
@@ -24,6 +31,28 @@ const instrumentSerif = Instrument_Serif({
   weight: '400',
   style: ['normal', 'italic'],
   variable: '--font-serif',
+  display: 'swap',
+});
+
+// Project pages: geometric headings, a light rounded body, and a code-style monospace.
+const montserrat = Montserrat({
+  subsets: ['latin'],
+  weight: ['500', '600'],
+  variable: '--font-heading',
+  display: 'swap',
+});
+
+const quicksand = Quicksand({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  variable: '--font-body',
+  display: 'swap',
+});
+
+const sourceCodePro = Source_Code_Pro({
+  subsets: ['latin'],
+  weight: '400',
+  variable: '--font-code',
   display: 'swap',
 });
 
@@ -83,7 +112,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${spaceGrotesk.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
+      className={`${spaceGrotesk.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} ${montserrat.variable} ${quicksand.variable} ${sourceCodePro.variable}`}
     >
       <head>
         <script

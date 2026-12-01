@@ -1,6 +1,6 @@
 import { projects } from '@/content/projects';
 
-import { type Figure, groupFigures, planFigures } from './figures';
+import { type Figure, groupFigures, planFigures, rowSizes } from './figures';
 
 const fig = (src: string, orientation: Figure['orientation']): Figure => ({
   src,
@@ -20,19 +20,30 @@ describe('groupFigures', () => {
     expect(groups.map((g) => g.kind)).toEqual(['pair', 'solo']);
   });
 
-  it('turns three or more portraits into a strip', () => {
+  it('places up to three portraits side by side in a row', () => {
     const groups = groupFigures([fig('a', 'portrait'), fig('b', 'portrait'), fig('c', 'portrait')]);
     expect(groups).toHaveLength(1);
-    expect(groups[0].kind).toBe('strip');
+    expect(groups[0].kind).toBe('row');
   });
 
-  it('pairs two portraits and never mixes orientations in a group', () => {
+  it('rebalances runs so no portrait is left alone', () => {
+    expect(rowSizes(1)).toEqual([1]);
+    expect(rowSizes(2)).toEqual([2]);
+    expect(rowSizes(3)).toEqual([3]);
+    expect(rowSizes(4)).toEqual([2, 2]);
+    expect(rowSizes(5)).toEqual([3, 2]);
+    expect(rowSizes(6)).toEqual([3, 3]);
+    expect(rowSizes(7)).toEqual([3, 2, 2]);
+    expect(rowSizes(10)).toEqual([3, 3, 2, 2]);
+  });
+
+  it('never mixes orientations in a group', () => {
     const groups = groupFigures([
       fig('a', 'portrait'),
       fig('b', 'portrait'),
       fig('c', 'landscape'),
     ]);
-    expect(groups.map((g) => g.kind)).toEqual(['pair', 'solo']);
+    expect(groups.map((g) => g.kind)).toEqual(['row', 'solo']);
     expect(groups[1].figures[0].orientation).toBe('landscape');
   });
 });
