@@ -41,7 +41,7 @@ export default function Lightbox() {
 
   return (
     <div
-      className="bg-ink/90 fixed inset-0 z-[300] flex items-center justify-center p-4"
+      className="lightbox-backdrop fixed inset-0 z-[300] flex items-center justify-center p-4"
       role="dialog"
       aria-modal="true"
       aria-label={current.alt}
@@ -52,7 +52,7 @@ export default function Lightbox() {
         type="button"
         onClick={close}
         aria-label="Close"
-        className="bg-paper/15 hover:bg-paper/30 absolute right-4 top-4 rounded-full p-2.5 text-paper transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+        className="absolute right-4 top-4 rounded-full bg-white/15 p-2.5 text-white transition-colors hover:bg-white/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
       >
         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden>
           <path
@@ -73,7 +73,7 @@ export default function Lightbox() {
               prev();
             }}
             aria-label="Previous image"
-            className="bg-paper/15 hover:bg-paper/30 absolute left-2 top-1/2 -translate-y-1/2 rounded-full p-2.5 text-paper transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black sm:left-4"
+            className="absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-white/15 p-2.5 text-white transition-colors hover:bg-white/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black sm:left-4"
           >
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden>
               <path
@@ -92,7 +92,7 @@ export default function Lightbox() {
               next();
             }}
             aria-label="Next image"
-            className="bg-paper/15 hover:bg-paper/30 absolute right-2 top-1/2 -translate-y-1/2 rounded-full p-2.5 text-paper transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black sm:right-4"
+            className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-white/15 p-2.5 text-white transition-colors hover:bg-white/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black sm:right-4"
           >
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden>
               <path
@@ -119,7 +119,7 @@ export default function Lightbox() {
       </div>
 
       {images.length > 1 ? (
-        <p className="text-paper/70 absolute bottom-5 left-1/2 -translate-x-1/2 font-mono text-xs">
+        <p className="absolute bottom-5 left-1/2 -translate-x-1/2 font-mono text-xs text-white/70">
           {index + 1} / {images.length}
         </p>
       ) : null}

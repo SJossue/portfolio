@@ -61,6 +61,21 @@ body {
   }
 }
 
+/* The photo viewer's backdrop dims the page behind it instead of cutting to black. */
+@keyframes lightbox-dim {
+  from {
+    background-color: rgb(0 0 0 / 0);
+  }
+  to {
+    background-color: rgb(0 0 0 / 0.82);
+  }
+}
+
+.lightbox-backdrop {
+  background-color: rgb(0 0 0 / 0.82);
+  animation: lightbox-dim 0.25s ease-out;
+}
+
 .nav-slide-in {
   animation: nav-in 0.5s cubic-bezier(0, 0, 0.2, 1) both;
 }
@@ -98,7 +113,8 @@ html[data-intro='play'] body:has(.intro-overlay) [aria-label^='Ask Jossue'] {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nav-slide-in {
+  .nav-slide-in,
+  .lightbox-backdrop {
     animation: none;
   }
 
