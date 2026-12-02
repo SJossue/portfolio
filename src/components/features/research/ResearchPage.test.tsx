@@ -45,3 +45,20 @@ describe('ResearchPage', () => {
     expect(screen.getByRole('main')).toHaveAttribute('id', 'main-content');
   });
 });
+
+describe('ResearchPage subheading', () => {
+  it('describes the papers in one line', () => {
+    vi.stubGlobal(
+      'IntersectionObserver',
+      class {
+        observe() {}
+        unobserve() {}
+        disconnect() {}
+      },
+    );
+    render(<ResearchPage education={educationData} research={researchData} />);
+    expect(
+      screen.getByText('An anthology of papers on how we might fly and move through cities.'),
+    ).toBeInTheDocument();
+  });
+});

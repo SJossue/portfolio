@@ -19,7 +19,7 @@ export default function ProjectsPage() {
     <main id="main-content">
       <PageHeader
         title="Personal Projects"
-        subtitle="An amalgamation of projects that I work on in my free time."
+        subtitle="An amalgamation of projects that I’ve worked on."
       />
       <div className="mx-auto max-w-6xl px-5 pb-8 sm:px-8">
         <ProjectsIndex projects={projects} />

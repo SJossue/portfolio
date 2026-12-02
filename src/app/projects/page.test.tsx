@@ -76,3 +76,12 @@ describe('Projects page header', () => {
     ).toBeInTheDocument();
   });
 });
+
+describe('Projects page subheading', () => {
+  it('reads as a quiet summary of the work', () => {
+    render(<ProjectsPage />);
+    expect(
+      screen.getByText('An amalgamation of projects that I’ve worked on.'),
+    ).toBeInTheDocument();
+  });
+});
