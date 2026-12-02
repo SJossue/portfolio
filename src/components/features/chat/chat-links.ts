@@ -21,7 +21,6 @@ export const chatLinks: readonly ChatLink[] = [
   { patterns: ['Experience page', 'Experience tab'], href: '/experience' },
   { patterns: ['Research page', 'Research tab'], href: '/research' },
   { patterns: ['Home page', 'Overview page'], href: '/' },
-  { patterns: ['Blog'], href: '/blog' },
   { patterns: ['Resources page', 'Resources tab'], href: '/resources' },
   { patterns: ['book a call', 'book a meeting'], href: '/book' },
   { patterns: ['GitHub'], href: contactById.github.href, external: true },

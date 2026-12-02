@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 
-import { metadata as blogMetadata } from './blog/page';
 import { metadata as bookMetadata } from './book/page';
 import { metadata as experienceMetadata } from './experience/page';
 import { generateMetadata as projectMetadata } from './projects/[id]/page';
@@ -12,7 +11,6 @@ import { metadata as resourcesMetadata } from './resources/page';
 // <title>; each one inherits the root layout's.
 describe('browser tab title', () => {
   const pages: [string, Metadata][] = [
-    ['blog', blogMetadata],
     ['book', bookMetadata],
     ['experience', experienceMetadata],
     ['projects', projectsMetadata],

@@ -37,7 +37,6 @@ The site has these pages. When relevant, mention them by these exact phrases —
 - "Experience page" — experience and career milestones
 - "Research page" — research papers, education, honors, and certifications
 - "Home page" — about Jossue, what he is up to, and how to reach him
-- "Blog" — writing
 - "Resources page" — resources
 - "book a call" — schedule time with Jossue
 You can also mention "GitHub", "LinkedIn", or suggest "email me" / "email Jossue" — these also auto-link. Guide visitors to the right page when their question fits it.

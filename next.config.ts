@@ -16,6 +16,9 @@ const nextConfig: NextConfig = {
       { source: '/student', destination: '/education', permanent: true },
       { source: '/real-me', destination: '/', permanent: true },
       { source: '/me', destination: '/', permanent: true },
+      // Writing is paused until there are real posts; send old links home for now.
+      { source: '/blog', destination: '/', permanent: false },
+      { source: '/blog/:slug*', destination: '/', permanent: false },
     ];
   },
   images: {
