@@ -69,10 +69,10 @@ describe('case study related links', () => {
 });
 
 describe('Projects page header', () => {
-  it('opens with the process-focused title', () => {
+  it('opens with the personal projects title and subtitle', () => {
     render(<ProjectsPage />);
     expect(
-      screen.getByRole('heading', { level: 1, name: 'How I build things' }),
+      screen.getByRole('heading', { level: 1, name: 'Personal Projects' }),
     ).toBeInTheDocument();
   });
 });

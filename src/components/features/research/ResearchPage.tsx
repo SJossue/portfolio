@@ -20,8 +20,8 @@ export default function ResearchPage({ education, research }: Props) {
   return (
     <main id="main-content" className="bg-paper pb-24 text-ink">
       <PageHeader
-        title="Digging deeper"
-        subtitle="The trends I’m researching in electric aviation and urban mobility"
+        title="Academic Research"
+        subtitle="A collection of papers on electric aviation and urban mobility."
       />
       <div className="mx-auto max-w-5xl space-y-20 px-4 sm:px-8">
         <section aria-label="Research papers" className="space-y-12">

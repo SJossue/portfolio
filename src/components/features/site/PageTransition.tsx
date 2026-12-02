@@ -6,9 +6,9 @@ import { type ReactNode, useEffect, useState } from 'react';
 
 const PHRASES: Record<string, string> = {
   '/': 'jossue sarango',
-  '/projects': 'How I build things',
-  '/experience': 'My path',
-  '/research': 'Digging deeper',
+  '/projects': 'Personal Projects',
+  '/experience': 'Experience',
+  '/research': 'Academic Research',
 };
 
 const TYPE_MS = 32;

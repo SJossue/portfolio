@@ -29,8 +29,8 @@ export default function ExperiencePage() {
     >
       <div className="pb-24">
         <PageHeader
-          title="My path"
-          subtitle="Robotics, utilities, and leadership: the roles that shaped how I build"
+          title="Experience"
+          subtitle="A look back at the roles and leadership that shaped how I work."
         />
         <div className="lg:hidden">
           <ResumeCard pdfUrl={RESUME_URL} imageSrc={RESUME_IMAGE} />
