@@ -26,6 +26,12 @@ export const experienceData: ExperienceEntry[] = [
     section: 'experience',
     description:
       'Incoming product development engineering co-op at Eaton, a power management company, for the spring 2027 term.',
+    images: [
+      {
+        src: '/experience/eaton-booth.webp',
+        alt: 'At the Eaton booth, holding a #LifeAtEaton photo frame',
+      },
+    ],
     techStack: ['Product Development', 'Mechanical Design', 'Power Management'],
   },
   {
@@ -36,6 +42,7 @@ export const experienceData: ExperienceEntry[] = [
     section: 'experience',
     description:
       "Lead NJIT Career Services' undergraduate engineering co-op pipeline: employer research and business development, posting-eligibility review, program data and assessment (reference lists, testimonials, trend analysis), student communications, and career-resource upkeep.",
+    images: [{ src: '/social/shpe-eboard-meeting.jpg', alt: 'A group meeting around a table' }],
     techStack: ['Employer Research', 'Program Assessment', 'Student Communications'],
   },
   {
@@ -47,9 +54,15 @@ export const experienceData: ExperienceEntry[] = [
     description:
       'Authored the civil and layout design review (IFR pageturn) for a 138kV ring-bus substation expansion, validating structural steel alignment, H-frame foundation elevations, and disconnect-switch coordination against geotechnical and survey data. Audited legacy foundation drawings and ran field walkdowns across a $60M+, 5-project substation portfolio, matching CAD drawings to as-built conditions and introducing verification test pits after identifying legacy foundations 5 ft below grade.',
     images: [
-      { src: '/work/PSEG-transformer.jpg', alt: 'A substation transformer at the PSEG site' },
       { src: '/work/PSEG-intern2.jpg', alt: 'The PSEG intern group in front of a cooling tower' },
-      { src: '/work/PSEG-intern.jpg', alt: 'In front of the PSEG sign at the company office' },
+      {
+        src: '/experience/pseg-site-visit-group.webp',
+        alt: 'The intern group in hard hats and safety vests beside a utility road',
+      },
+      {
+        src: '/experience/pseg-energy-equipment.webp',
+        alt: 'Large energy equipment inside an industrial facility',
+      },
     ],
     techStack: [
       'Electrical T&D',
@@ -69,13 +82,16 @@ export const experienceData: ExperienceEntry[] = [
       'Designed the 912 × 728 × 145 mm chassis base in Autodesk Fusion for Tyler, a 50 lb autonomous floor-tiling robot, sizing it for standard doorways, center of mass, and wheel clearance. Engineered interchangeable end-effectors (a three-pad vacuum gripper on Hitec HLS12 linear servos for LVT and VCT, and a hook-and-loop pad for 305 × 305 mm carpet tile) with a quick-release tool-change interface balanced by moments to hold a ±1mm placement spec, replacing 8 screws with 2 latches. Split the PETG side panel to fit the build volume and speed service. Tyler is deployed at Plaza Las Américas, Puerto Rico, installing flooring at 100 sq ft/hr, and the panel design allowed an on-site wire repair during deployment.',
     images: [
       {
-        src: '/projects/tyler/tyler-hero.webp',
-        alt: 'Tyler on an interior floor, ready to place tile',
+        src: '/projects/tyler/tyler-jobsite-wide.webp',
+        alt: 'Tyler on a wide, empty jobsite floor with a crew member',
       },
-      { src: '/projects/tyler/tyler-crew.webp', alt: 'Tyler on the jobsite with the install crew' },
       {
-        src: '/projects/tyler/tyler-suction-carriage.webp',
-        alt: 'The suction carriage end-effector',
+        src: '/projects/tyler/tyler-tilt-placement.webp',
+        alt: 'The tilt mechanism setting a tile',
+      },
+      {
+        src: '/experience/hfr-robot-arm.webp',
+        alt: 'Close-up of the robot arm and its pneumatic tubing',
       },
     ],
     techStack: ['Autodesk Fusion', 'Creo', 'GD&T', 'Tolerance Analysis', 'Servo Mechanisms'],
@@ -113,6 +129,14 @@ export const experienceData: ExperienceEntry[] = [
         src: '/work/PSEG-community-service.jpg',
         alt: 'With PSEG colleagues at a community service event',
       },
+      {
+        src: '/experience/pseg-pa-office-wall.webp',
+        alt: 'With a colleague in front of the PSEG Since 1903 wall',
+      },
+      {
+        src: '/experience/pseg-pa-capitol-lawn.webp',
+        alt: 'Standing on the lawn in front of a gold-domed capitol building',
+      },
     ],
     techStack: ['Community Outreach', 'Research', 'Communication'],
     logo: '/experience/pseg.png',
@@ -127,6 +151,17 @@ export const experienceData: ExperienceEntry[] = [
     section: 'leadership',
     description:
       'Selected for a competitive 20-month national fellowship preparing high-potential technologists through technical interview prep, system design training, and mentorship from industry engineers, with intensive case preparation and personalized coaching.',
+    images: [
+      {
+        src: '/experience/mlt-conference-seating.webp',
+        alt: 'Seated with three others in a hotel conference room',
+      },
+      { src: '/experience/mlt-group.webp', alt: 'A large group posed in a conference room' },
+      {
+        src: '/experience/mlt-lobby-letters.webp',
+        alt: 'Sitting beside giant black letters in a lobby',
+      },
+    ],
     techStack: ['Leadership', 'System Design', 'Career Readiness'],
     logo: '/experience/mlt.png',
   },
@@ -139,8 +174,15 @@ export const experienceData: ExperienceEntry[] = [
     description:
       "Lead internal chapter operations for NJIT's largest engineering organization — coordinating the executive board, internal communications, and member engagement while mentoring members across the chapter's engineering team. Secured $40,000+ in operating funding through a targeted outreach campaign, building partnerships with Deans, Department Chairs, and Executive Cabinets to support 410+ active students and alumni.",
     images: [
-      { src: '/social/shpe-eboard-meeting.jpg', alt: 'SHPE NJIT e-board meeting around a table' },
-      { src: '/social/shpe-convention.png', alt: 'At the SHPE national convention' },
+      {
+        src: '/experience/shpe-ivp-dinner.webp',
+        alt: 'Posing with a large group at a chapter dinner',
+      },
+      { src: '/experience/shpe-ivp-event.webp', alt: 'A packed room of students at a large event' },
+      {
+        src: '/experience/shpe-ivp-conference.webp',
+        alt: 'Four people posing in a conference hall with blue stage lighting',
+      },
     ],
     techStack: ['Leadership', 'Fundraising', 'Chapter Operations', 'Mentorship'],
     logo: '/experience/shpe.png',
@@ -154,9 +196,12 @@ export const experienceData: ExperienceEntry[] = [
     description:
       "Managed the chapter's digital infrastructure and led a 5-member engineering team — establishing version control, pull requests, and CI/CD workflows while mentoring members in modern software development. Shipped the chapter's mobile app in 27 days — SHPE's highest-rated app nationally, reaching 300 users in its first month and now live on the Apple App Store and Google Play.",
     images: [
-      { src: '/projects/shpe-web/gala-home.jpg', alt: 'The Gala microsite home page' },
-      { src: '/projects/shpe-web/convention.png', alt: 'The convention microsite' },
-      { src: '/projects/shpe-app/app-store-home-feed.jpg', alt: 'The SHPE NJIT app home feed' },
+      { src: '/projects/shpe-app/app-store-listing.png', alt: 'The SHPE NJIT App Store listing' },
+      {
+        src: '/projects/shpe-web/group.jpeg',
+        alt: 'The SHPE NJIT chapter gathered after a meeting',
+      },
+      { src: '/social/shpe-convention.png', alt: 'At the SHPE national convention' },
     ],
     techStack: ['React Native', 'Supabase', 'Next.js', 'Tailwind CSS'],
     logo: '/experience/shpe.png',
@@ -209,7 +254,12 @@ export const experienceData: ExperienceEntry[] = [
     section: 'leadership',
     description:
       'Collaborated with local community organizations to foster partnerships. Coordinated service opportunities and managed disciplinary issues within the Senate, overseeing impeachment hearings and upholding student governance.',
-    images: [{ src: '/social/jossue-njit-president.jpg', alt: 'With the NJIT president' }],
+    images: [
+      {
+        src: '/experience/senate-bus-selfie.webp',
+        alt: 'A bus full of people taking a group selfie',
+      },
+    ],
     techStack: ['Public Relations', 'Policy Interpretation', 'Leadership'],
     logo: '/experience/senate.png',
   },
@@ -223,7 +273,8 @@ export const experienceData: ExperienceEntry[] = [
       'Led a 6-member team in an 8-week CHPRD NJ Fellows Project to develop a strategic plan adopted by HISPA. Gained hands-on experience in public service collaborating with industry leaders and public officials.',
     images: [
       { src: '/work/CHPRD-fellowship.jpg', alt: 'At the CHPRD fellowship banner' },
-      { src: '/social/jossue-governor-selfie.jpg', alt: 'Selfie with the governor' },
+      { src: '/experience/nj-gov-essex-flag.webp', alt: 'Standing beside the Essex County flag' },
+      { src: '/experience/nj-gov-chamber.webp', alt: 'A legislative chamber seen from above' },
     ],
     techStack: ['Public Service', 'Strategic Planning', 'Leadership'],
     logo: '/experience/new-jersey.png',
