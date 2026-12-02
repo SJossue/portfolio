@@ -49,6 +49,6 @@ describe('experience data', () => {
   it('lists the Eaton co-op under experience', () => {
     const eaton = experienceData.find((e) => e.id === 'eaton');
     expect(eaton?.section).toBe('experience');
-    expect(eaton?.period).toBe('Jan 2027 — Apr 2027');
+    expect(eaton?.period).toBe('Jan 2027 — May 2027');
   });
 });

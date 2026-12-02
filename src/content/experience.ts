@@ -22,7 +22,7 @@ export const experienceData: ExperienceEntry[] = [
     id: 'eaton',
     role: 'Product Development Engineer Co-op',
     company: 'Eaton',
-    period: 'Jan 2027 — Apr 2027',
+    period: 'Jan 2027 — May 2027',
     section: 'experience',
     description:
       'Incoming product development engineering co-op at Eaton, a power management company, for the spring 2027 term.',
@@ -281,5 +281,30 @@ export const experienceData: ExperienceEntry[] = [
     ],
     techStack: ['Public Service', 'Strategic Planning', 'Leadership'],
     logo: '/experience/new-jersey.png',
+  },
+  {
+    id: 'hispa-role-model',
+    role: 'Role Model',
+    company: 'HISPA',
+    period: 'May 2025 — Present',
+    section: 'leadership',
+    description:
+      'Serve as a HISPA role model, sharing my education and career path with students. The role began with my CHPRD New Jersey Fellowship, where my team’s strategic plan was adopted by HISPA.',
+    images: [
+      {
+        src: '/experience/hispa-student-panel.webp',
+        alt: 'A student panel on stage with a speaker at the podium',
+      },
+      {
+        src: '/experience/hispa-workshop.webp',
+        alt: 'Students in lab coats and gloves working at long tables in a workshop',
+      },
+      {
+        src: '/experience/hispa-event-room.webp',
+        alt: 'A packed room of students seated at round tables decorated with balloons',
+      },
+    ],
+    techStack: ['Mentorship', 'Youth Outreach'],
+    logo: '/experience/hispa.png',
   },
 ];
