@@ -26,7 +26,7 @@ describe('ExperienceList', () => {
 
   it('renders both bands', () => {
     render(<ExperienceList />);
-    expect(screen.getByRole('heading', { name: 'Work' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Roles' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Leadership' })).toBeInTheDocument();
   });
 

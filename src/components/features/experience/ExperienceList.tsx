@@ -6,7 +6,7 @@ import { experienceData, type ExperienceEntry } from '@/content/experience';
 import Reveal from './Reveal';
 
 const BANDS: { section: ExperienceEntry['section']; label: string }[] = [
-  { section: 'experience', label: 'Work' },
+  { section: 'experience', label: 'Roles' },
   { section: 'leadership', label: 'Leadership' },
 ];
 

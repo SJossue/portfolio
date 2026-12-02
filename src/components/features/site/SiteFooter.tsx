@@ -62,7 +62,7 @@ export default function SiteFooter() {
         </section>
       </div>
       <FooterGallery />
-      <p className="mt-12 text-center text-sm text-ink">let&apos;s build</p>
+      <p className="mt-12 text-center text-sm text-ink">let&apos;s build something awesome</p>
     </footer>
   );
 }
