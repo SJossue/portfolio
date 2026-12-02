@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { getAllPosts } from '@/lib/blog';
 
 export const metadata: Metadata = {
-  title: 'Blog',
   description:
     'Notes from Jossue Sarango on building across hardware, software, and applied AI — process, teardowns, and lessons from the workshop.',
   alternates: { canonical: '/blog' },

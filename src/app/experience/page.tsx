@@ -8,7 +8,6 @@ const DESCRIPTION =
   'Engineering roles, program management, and leadership across industry, campus, and public service.';
 
 export const metadata: Metadata = {
-  title: 'Experience',
   description: DESCRIPTION,
   alternates: { canonical: '/experience' },
   openGraph: {

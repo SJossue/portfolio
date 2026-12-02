@@ -3,7 +3,6 @@ import type { Metadata } from 'next';
 import BookingFlow from '@/components/features/schedule/BookingFlow';
 
 export const metadata: Metadata = {
-  title: 'Book a call',
   description:
     'Schedule a call with Jossue Sarango — intro chats, project deep-dives, or mentoring. Pick a time that works for you and get an instant calendar invite.',
   alternates: { canonical: '/book' },

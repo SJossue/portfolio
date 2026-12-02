@@ -3,7 +3,6 @@ import type { Metadata } from 'next';
 import { ReschedulePanel } from '@/components/features/schedule/ReschedulePanel';
 
 export const metadata: Metadata = {
-  title: 'Reschedule booking',
   description: 'Move your booking with Jossue Sarango to a new time.',
   robots: { index: false, follow: false },
 };

@@ -21,7 +21,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!project) return {};
   const description = firstSentence(project.description);
   return {
-    title: project.title,
     description,
     alternates: { canonical: `/projects/${id}` },
     openGraph: {

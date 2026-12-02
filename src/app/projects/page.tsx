@@ -8,7 +8,6 @@ const description =
   'Mechanical systems, AI infrastructure, and product builds, each a different way to break a problem down and refine it until it feels correct.';
 
 export const metadata: Metadata = {
-  title: 'Projects',
   description,
   alternates: { canonical: '/projects' },
   openGraph: { title: 'Projects — Jossue Sarango', description, url: '/projects' },

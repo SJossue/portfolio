@@ -8,7 +8,6 @@ const description =
   'Research papers on electric aviation and urban mobility, plus mechanical engineering at NJIT, coursework, honors, and certifications.';
 
 export const metadata: Metadata = {
-  title: 'Research',
   description,
   alternates: { canonical: '/research' },
   openGraph: {

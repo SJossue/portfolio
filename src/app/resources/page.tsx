@@ -4,7 +4,6 @@ import ResourcesBrowser from '@/components/features/resources/ResourcesBrowser';
 import { resourceStages } from '@/content/resources';
 
 export const metadata: Metadata = {
-  title: 'Resources',
   description:
     'Career advice, programs, and opportunities for students — organized by stage, with personal notes on each.',
   alternates: { canonical: '/resources' },

@@ -3,7 +3,6 @@ import type { Metadata } from 'next';
 import { CancelPanel } from '@/components/features/schedule/CancelPanel';
 
 export const metadata: Metadata = {
-  title: 'Cancel booking',
   description: 'Cancel or manage your booking with Jossue Sarango.',
   robots: { index: false, follow: false },
 };
