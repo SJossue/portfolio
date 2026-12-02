@@ -31,12 +31,12 @@ export function monogram(company: string): string {
 function OrgLogo({ entry }: { entry: ExperienceEntry }) {
   if (entry.logo) {
     return (
-      <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-lg border border-line bg-white p-1.5">
+      <div className="relative h-14 w-20 shrink-0">
         <Image
           src={entry.logo}
           alt={`${entry.company} logo`}
           fill
-          sizes="44px"
+          sizes="80px"
           className="object-contain"
         />
       </div>
@@ -45,7 +45,7 @@ function OrgLogo({ entry }: { entry: ExperienceEntry }) {
   return (
     <div
       aria-hidden
-      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-line text-sm font-semibold text-accent"
+      className="flex h-14 w-20 shrink-0 items-center justify-center text-sm font-semibold text-accent"
     >
       {monogram(entry.company)}
     </div>
@@ -82,7 +82,7 @@ function Entry({ entry }: { entry: ExperienceEntry }) {
   const upcoming = UPCOMING_IDS.has(entry.id);
   return (
     <Reveal className="border-t border-line py-8">
-      <div className="flex gap-4">
+      <div className="flex items-center gap-4">
         <OrgLogo entry={entry} />
         <div className="min-w-0 flex-1">
           <h3 className="text-lg font-bold text-ink">{entry.role}</h3>

@@ -33,6 +33,7 @@ export const experienceData: ExperienceEntry[] = [
       },
     ],
     techStack: ['Product Development', 'Mechanical Design', 'Power Management'],
+    logo: '/experience/eaton.png',
   },
   {
     id: 'njit-career-services',
@@ -44,6 +45,7 @@ export const experienceData: ExperienceEntry[] = [
       "Lead NJIT Career Services' undergraduate engineering co-op pipeline: employer research and business development, posting-eligibility review, program data and assessment (reference lists, testimonials, trend analysis), student communications, and career-resource upkeep.",
     images: [{ src: '/social/shpe-eboard-meeting.jpg', alt: 'A group meeting around a table' }],
     techStack: ['Employer Research', 'Program Assessment', 'Student Communications'],
+    logo: '/experience/njit.png',
   },
   {
     id: 'pseg',
@@ -223,6 +225,7 @@ export const experienceData: ExperienceEntry[] = [
       { src: '/experience/reslife-stage.webp', alt: 'Standing behind a podium on stage at NJIT' },
     ],
     techStack: ['Community Building', 'Crisis Response', 'Documentation'],
+    logo: '/experience/njit.png',
   },
   {
     id: 'firstgenu',
