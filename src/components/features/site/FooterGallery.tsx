@@ -79,29 +79,6 @@ const PHOTOS: LightboxImage[] = [
     src: '/home/gallery-el-salvador-flag.webp',
     alt: 'Holding an El Salvador flag in front of a row of flags',
   },
-  {
-    src: '/social/jossue-accord-photo.jpg',
-    alt: 'Standing beside a lowered white Honda Accord on a city street',
-  },
-  {
-    src: '/social/accord-mechanic-work.jpg',
-    alt: 'Changing a wheel on a gray Honda Accord at the curb',
-  },
-  { src: '/home/gallery-white-accord.webp', alt: 'A lowered white Honda Accord in a parking lot' },
-  { src: '/experience/baja-team-car-52.webp', alt: 'Working on the number 52 Baja car' },
-  {
-    src: '/home/gallery-conference-hall.webp',
-    alt: 'A crowded conference hall with a speaker walking across the stage',
-  },
-  { src: '/experience/shpe-ivp-dinner.webp', alt: 'Posing with a large group at a chapter dinner' },
-  {
-    src: '/projects/data-cool/team-brainstorming.jpeg',
-    alt: 'The team brainstorming at the hackathon',
-  },
-  {
-    src: '/hackathons/aws-hackathon.jpeg',
-    alt: 'Four teammates in front of the AWS sign at a hackathon',
-  },
 ];
 
 /** A photo wall closing the overview; each frame opens the shared lightbox. */
