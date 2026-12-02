@@ -30,7 +30,7 @@ export default function ExperiencePage() {
       <div className="pb-24">
         <PageHeader
           title="Experience"
-          subtitle="A chronicle of the roles that have shaped how I work."
+          subtitle="A progression of roles, each one building on the last."
         />
         <div className="lg:hidden">
           <ResumeCard pdfUrl={RESUME_URL} imageSrc={RESUME_IMAGE} />
