@@ -19,6 +19,7 @@ export const metadata: Metadata = {
 };
 
 const RESUME_URL = '/resume/Sarango_Jossue_Resume.pdf';
+const RESUME_IMAGE = '/resume/resume.webp';
 
 export default function ExperiencePage() {
   return (
@@ -32,7 +33,7 @@ export default function ExperiencePage() {
           subtitle="engineering teams, program work, and student leadership"
         />
         <div className="lg:hidden">
-          <ResumeCard pdfUrl={RESUME_URL} />
+          <ResumeCard pdfUrl={RESUME_URL} imageSrc={RESUME_IMAGE} />
         </div>
         <div className="mx-auto max-w-3xl px-5 sm:px-8">
           <ExperienceList />
@@ -40,9 +41,9 @@ export default function ExperiencePage() {
       </div>
       <aside
         aria-label="Resume"
-        className="hidden border-l border-line bg-[#f6f5f2] lg:sticky lg:top-0 lg:block lg:h-dvh lg:self-start lg:px-8 lg:pb-8 lg:pt-24"
+        className="hidden border-l border-line bg-[#f6f5f2] lg:sticky lg:top-0 lg:block lg:h-dvh lg:self-start lg:px-10 lg:pb-10 lg:pt-24"
       >
-        <ResumeViewer pdfUrl={RESUME_URL} />
+        <ResumeViewer pdfUrl={RESUME_URL} imageSrc={RESUME_IMAGE} />
       </aside>
     </main>
   );

@@ -22,7 +22,8 @@
     "format:write": "prettier . --write",
     "lint-staged": "lint-staged",
     "prepare": "husky",
-    "validate": "npm run lint && npm run typecheck && npm run test && npm run build && npm run e2e"
+    "validate": "npm run lint && npm run typecheck && npm run test && npm run build && npm run e2e",
+    "resume:image": "python3 scripts/render-resume.py"
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx,cjs,mjs,json,css,md,mdx}": [
