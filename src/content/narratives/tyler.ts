@@ -2,7 +2,7 @@ import type { ProjectNarrative } from '../project-narratives';
 
 export const narrative: ProjectNarrative = {
   summary:
-    "I designed the chassis base and interchangeable end-effectors for Tyler, Human Friendly Robotics' autonomous floor-tiling robot, as a mechanical design intern.",
+    'Building the first production robot designed for autonomous tile placement in construction sites. Deployed to Plaza Las Américas, Puerto Rico.',
   sections: [
     {
       title: 'The Challenge',

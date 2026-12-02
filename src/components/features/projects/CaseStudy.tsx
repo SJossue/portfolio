@@ -245,7 +245,8 @@ export default function CaseStudy({
         {banner ? (
           <p className="mt-4 font-code text-xs text-muted">
             {banner.award ? <span className="text-accent">{banner.award} · </span> : null}
-            {banner.text} · {banner.place}
+            {banner.text}
+            {banner.place ? ` · ${banner.place}` : null}
           </p>
         ) : null}
         <ul

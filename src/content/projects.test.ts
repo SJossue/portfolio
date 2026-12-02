@@ -25,3 +25,26 @@ describe('projects data', () => {
     expect(projects.some((p) => p.id === 'companion-robot')).toBe(true);
   });
 });
+
+describe('project header details', () => {
+  const byId = (id: string) => projects.find((p) => p.id === id)!;
+
+  it('does not list Creo on projects that were built in other tools', () => {
+    for (const id of ['tyler', 'stress-analysis', 'prosthetic']) {
+      expect(byId(id).techStack, id).not.toContain('Creo');
+    }
+    expect(byId('stress-analysis').techStack).toContain('SolidWorks');
+    expect(byId('prosthetic').techStack).toContain('SolidWorks');
+  });
+
+  it('keeps the line under each title to the organisation only', () => {
+    expect(byId('tyler').banner?.name).toBe('Human Friendly Robotics');
+    expect(byId('tyler').banner?.location).toBeUndefined();
+    expect(byId('stress-analysis').banner?.location).toBeUndefined();
+    expect(byId('prosthetic').banner).toBeUndefined();
+  });
+
+  it('presents the companion robot as Mauro', () => {
+    expect(byId('companion-robot').title).toMatch(/^Mauro/);
+  });
+});

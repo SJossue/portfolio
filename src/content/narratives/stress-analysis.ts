@@ -2,7 +2,7 @@ import type { ProjectNarrative } from '../project-narratives';
 
 export const narrative: ProjectNarrative = {
   summary:
-    'I ran finite element analysis on the 4130 steel roll cage and frame for Baja SAE at NJIT, then helped fabricate the 2026 car.',
+    'Building New Jersey’s 2026 first place winning car, working across design, finite element analysis, and fabrication.',
   sections: [
     {
       title: 'The Challenge',

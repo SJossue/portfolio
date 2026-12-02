@@ -96,7 +96,7 @@ export const experienceData: ExperienceEntry[] = [
         alt: 'Close-up of the robot arm and its pneumatic tubing',
       },
     ],
-    techStack: ['Autodesk Fusion', 'Creo', 'GD&T', 'Tolerance Analysis', 'Servo Mechanisms'],
+    techStack: ['Autodesk Fusion', 'GD&T', 'Tolerance Analysis', 'Servo Mechanisms'],
     logo: '/experience/hfr.png',
   },
   {
@@ -115,7 +115,7 @@ export const experienceData: ExperienceEntry[] = [
         alt: 'Weld and shock-mount detail',
       },
     ],
-    techStack: ['Creo', 'FEA Simulation', 'TIG Welding', 'Laser Cutting'],
+    techStack: ['SolidWorks', 'FEA Simulation', 'TIG Welding', 'Laser Cutting'],
     logo: '/experience/baja.png',
   },
   {

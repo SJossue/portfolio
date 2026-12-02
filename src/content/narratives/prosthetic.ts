@@ -2,7 +2,7 @@ import type { ProjectNarrative } from '../project-narratives';
 
 export const narrative: ProjectNarrative = {
   summary:
-    'I designed and built a low-cost, 3D-printed hand prosthetic that a single linear actuator drives into a fist, as a design project at NJIT.',
+    'I designed and built a low-cost, 3D-printed hand prosthetic driven by a single linear actuator.',
   sections: [
     {
       title: 'The Challenge',

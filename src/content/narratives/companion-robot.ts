@@ -2,25 +2,50 @@ import type { ProjectNarrative } from '../project-narratives';
 
 export const narrative: ProjectNarrative = {
   summary:
-    'I designed a 7-DOF animatronic head and neck for a shoulder-worn companion robot, sizing every load with hand calculations.',
+    'I designed Mauro, a wearable companion robot that turns to greet people who tap an NFC badge, along with the firmware and on-device software that make him move and speak.',
   sections: [
     {
-      title: 'The Challenge',
+      title: 'The Idea',
       paragraphs: [
-        "This robot sits on the wearer's shoulder, so it has to be expressive enough to read as alive while staying light and gentle enough to carry against the body. That puts mass, torque, and bearing loads under tight limits. The project is at the prototype stage, and the design is the part that is done so far.",
+        'Mauro is a roughly 120 mm chibi robot character worn on a backpack shoulder strap. When someone taps an NFC badge, he turns to them, tracks them with his eyes, and speaks a greeting that combines their name with a live observation of how they look. It is a mechanical design project first, with a full embedded and machine learning stack behind it.',
       ],
     },
     {
-      title: 'The Design',
+      title: 'Compute and Perception',
       paragraphs: [
-        'I modeled a head and neck with seven degrees of freedom (seven independent motions) in CAD. The neck has two axes. Pan runs through a preloaded tapered-roller bearing, driven directly by an MG996R servo, and tilt runs through a four-bar linkage. On top of that sits a 2-axis camera-eye gimbal with synchronized eyelids.',
+        'Everything runs on a Jetson Orin Nano Super (8 GB) under ROS 2 Humble, with no cloud inference. Identity is deterministic: the NFC tag supplies a UID, and the name comes from a local people file or a phone registration. Vision is used only for the observation and never to identify anyone, so there is no face recognition of strangers.',
+        'Perception is tiered so he always has something to say. Tier 0 is an NFC template. Tier 1 uses CLIP (ViT-B-32), which measured 321 ms and 627 MB of GPU memory, so I locked it in. Tier 2 is a free-form vision-language model (VILA1.5-3b). It works, but it peaks at 98.4% of RAM and needs about 3 GB of swap, and the smaller supported models did not help. That decision is still open: ship Tier 1 only, or find a leaner path for Tier 2.',
+        'Speech uses Piper TTS. The output is safety-filtered with a curated fallback, so he is never silent or unsafe, and the mouth servo follows the speech amplitude. The decision logic lives in a pure-Python core with no ROS or hardware imports, so it can be tested anywhere.',
       ],
     },
     {
-      title: 'Sizing by Hand',
+      title: 'Actuation and Firmware',
       paragraphs: [
-        'Before anything gets printed, I wanted the numbers to say the neck would work. I set a 350 g budget for the head mass. The four-bar is 2:1, which holds the tilt torque to 20% of servo stall, under a design limit of 1/3. The pan bearing sees 1 N per roller. Keeping the servos well under their limits is what gives a body-worn mechanism room to spare.',
-        'The outcome so far is a prototype-stage mechanism with loads sized against the servos with margin. It is still a prototype, so I will not claim more than that.',
+        'All seven servos sit in the head: two MG996R servos for neck pan and tilt, and five MG90S servos for the eye gimbal, eyelids, and jaw. A XIAO RP2040 drives all of them with PIO PWM, and the Jetson talks to it over a framed UART protocol.',
+        'That link passed a soak test with no missed frames and a maximum round trip of 3.9 ms. Getting there took a custom device-tree overlay to work around a JetPack 6.2.2 receive DMA bug. The firmware handles easing and a sleep mode that detaches the servos, and it flashes from the Jetson with arduino-cli. Power comes from a 15 V USB-PD trigger feeding a 5 V regulator.',
+      ],
+    },
+    {
+      title: 'Mechanical Design',
+      paragraphs: [
+        'Every part is generated in code with CadQuery from a single parameter file and then checked by verification scripts, so a dimension change flows through the whole assembly instead of being re-modeled by hand.',
+        'The neck pans on a printed, preloaded tapered-roller bearing, direct-driven by an MG996R hung below the foot. Tilt is a four-bar linkage with a 5 mm steel hinge shaft in two MR85ZZ bearings, with a range of -35 to +25 degrees. The head has a 54 mm interocular distance, and the eye gimbal is a tie-bar and carrier mechanism that sweeps pitch -30 to +20 degrees and yaw ±30 degrees with zero collision volume.',
+        'The shell is a front and a rear face panel joined by a tongue-and-groove seam and screwed to the chassis from the outside, with a moving jaw (0 to 18 degrees) driven by an MG90S. The body is a skirt, a tray, and a sole, with the cable route running through the neck plate to the sole.',
+        'He mounts through a bolted bracket into a reinforced shoulder strap, with a separate paracord safety tether on its own load path. A geometry check showed he only pans freely if he sits far enough out from the neck. Load-bearing parts are nylon, PAHT-CF, or PETG with extra perimeters, and the cosmetic shell is PLA. Scripts check every part pair across the tilt range and audit the generated parts, and the audit reports no failures.',
+      ],
+    },
+    {
+      title: 'The Companion Link',
+      paragraphs: [
+        'The convention venue has no reliable wifi, so the phone connects over Bluetooth LE. On the Jetson that means a SQLite tap log, a registration overlay kept separate from the people file, command tags for flagging people, and a BLE peripheral bonded through a pairing window. The iOS side is a Swift package with a SwiftUI front end.',
+        'Four test suites cover the Python core, the BLE layer, the companion code, and the Swift package, 391 tests in all, and they pass. They run against fakes, though. Nothing has run on the real radio yet, and the iOS interface has not been compiled yet.',
+      ],
+    },
+    {
+      title: 'Status and Open Risks',
+      paragraphs: [
+        'Mauro is still a prototype. Two risks are open. The first is Tier 2 memory headroom, which gets worse once tracking and everything else run at the same time. The second is dynamic loading from walking, which is untested for the printed bearing and the strap mount. I found no published precedent, so the plan is to measure it with a phone accelerometer.',
+        'Still ahead are validating the BLE link on real hardware, the first Mac build of the iOS app, and printing the jaw and the XIAO holder.',
       ],
     },
   ],

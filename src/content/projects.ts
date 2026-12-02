@@ -20,7 +20,7 @@ export interface Project {
    *  Place") is emphasized as a badge over the photo. */
   hackathon?: { name: string; location: string; image: string; award?: string };
   /** A non-hackathon left-panel banner (org/event photo + label + location). */
-  banner?: { name: string; location: string; image: string };
+  banner?: { name: string; location?: string; image: string };
   liveUrl?: string;
   /** Google Play listing URL. */
   playUrl?: string;
@@ -61,7 +61,6 @@ export const projects: Project[] = [
       "Mechanical design for Tyler, Human Friendly Robotics' 50 lb autonomous floor-tiling robot: a custom suction end-effector and servo-actuated tilt mechanism that place tile, LVT, and VCT flooring to ±1mm precision. Deployed live at Plaza Las Américas, Puerto Rico.",
     techStack: [
       'Autodesk Fusion',
-      'Creo',
       'GD&T',
       'Tolerance Analysis',
       'Servo Mechanisms',
@@ -69,7 +68,6 @@ export const projects: Project[] = [
     ],
     banner: {
       name: 'Human Friendly Robotics',
-      location: 'Plaza Las Américas, Puerto Rico',
       image: '/projects/tyler/tyler-jobsite-wide.webp',
     },
     heroImage: '/projects/tyler/tyler-hero.webp',
@@ -96,10 +94,9 @@ export const projects: Project[] = [
     title: 'Baja Chassis FEA',
     description:
       'Finite element analysis of the Baja SAE roll cage and 4130 steel frame across front, side, and rear impact cases, iterated to cut weight without losing strength.',
-    techStack: ['Creo', 'FEA Simulation', 'TIG Welding', 'Laser Cutting'],
+    techStack: ['SolidWorks', 'FEA Simulation', 'TIG Welding', 'Laser Cutting'],
     banner: {
       name: 'Baja SAE at NJIT (Highlander Racing)',
-      location: 'New Jersey Institute of Technology',
       image: '/projects/stress-analysis/chassis.jpeg',
     },
     heroImage: '/projects/stress-analysis/baja-action-run.png',
@@ -129,12 +126,7 @@ export const projects: Project[] = [
     title: 'Linear Actuator Hand',
     description:
       'A low-cost (~$100), 3D-printed hand prosthetic driven by a single linear actuator — fishing-line tendons pull the fingers into a fist so the wearer can grip and carry everyday objects.',
-    techStack: ['Creo', '3D Printing', 'PLA', 'Linear Actuator'],
-    banner: {
-      name: 'Department of Mechanical & Industrial Engineering',
-      location: 'New Jersey Institute of Technology',
-      image: '/projects/prosthetic/angle-view.png',
-    },
+    techStack: ['SolidWorks', '3D Printing', 'PLA', 'Linear Actuator'],
     heroImage: '/projects/prosthetic/final-display.jpeg',
     report: {
       url: '/projects/prosthetic/linear-actuator-driven-hand-prosthetic.pdf',
@@ -163,17 +155,27 @@ export const projects: Project[] = [
   },
   {
     id: 'companion-robot',
-    title: 'Wearable Companion Robot',
-    navLabel: 'Companion Robot - Animatronics',
+    title: 'Mauro: Wearable Companion Robot',
+    navLabel: 'Mauro - Companion Robot',
     description:
-      'A 7-DOF animatronic head and neck for a shoulder-worn companion robot: a 2-axis neck and a 2-axis camera-eye gimbal with synchronized eyelids, sized with hand calculations for body-worn loading. Currently a prototype.',
-    techStack: ['Creo', 'MG996R Servos', 'Four-Bar Linkage', 'Hand Calculations'],
+      'Mauro is a ~120 mm wearable companion robot that turns to whoever taps an NFC badge, tracks them with his eyes, and greets them by name. A 7-servo head, custom firmware, and a Jetson Orin Nano running everything on-device. Currently a prototype.',
+    techStack: [
+      'CadQuery',
+      'Jetson Orin Nano',
+      'ROS 2',
+      'XIAO RP2040',
+      'Piper TTS',
+      'CLIP',
+      'Bluetooth LE',
+    ],
     scope:
-      'Design the animatronic head and neck for a robot worn on the shoulder — expressive enough to read as alive, yet light and gentle enough to be carried against the body, where mass, torque, and bearing loads all have to stay small.',
+      'Design a wearable robot character that notices and greets the people who tap an NFC badge: light and gentle enough to carry on a backpack strap, expressive enough to read as alive, and running its whole software stack on-device with no cloud inference.',
     approach:
-      'Modeled a 7-DOF head and neck in SolidWorks: a 2-axis neck with a preloaded tapered-roller pan bearing, a direct-drive MG996R servo, and a four-bar tilt linkage, plus a 2-axis camera-eye gimbal with synchronized eyelids. Sized it with hand calculations — a 350 g head-mass budget, a 2:1 four-bar that holds tilt torque to 20% of servo stall (under a 1/3 design limit), and 1 N per roller on the pan bearing.',
+      'Generated every part in code with CadQuery from one parameter file, with a preloaded tapered-roller pan bearing, a four-bar tilt linkage and a tie-bar eye gimbal. Seven servos in the head are driven by a XIAO RP2040 over a framed UART link from a Jetson Orin Nano running ROS 2, with tiered on-device perception (NFC, CLIP, and an optional vision-language model) and Piper speech.',
+    highlight:
+      'Mauro turns to whoever taps an NFC badge, tracks them with his eyes, and greets them by name, all running on a Jetson Orin Nano with no cloud inference.',
     outcome:
-      'A prototype-stage mechanism whose neck loads are sized with margin against the servos before anything is printed.',
+      'A prototype-stage robot with a seven-servo head, a UART link to the servo controller that passed a soak test with no missed frames, and a Jetson stack that runs entirely on-device.',
   },
   {
     id: 'shpe-app',
