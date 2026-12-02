@@ -67,3 +67,12 @@ describe('case study related links', () => {
     expect(screen.getByRole('link', { name: /App Store/i })).toHaveTextContent('↗');
   });
 });
+
+describe('Projects page header', () => {
+  it('opens with the process-focused title', () => {
+    render(<ProjectsPage />);
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'How I build things' }),
+    ).toBeInTheDocument();
+  });
+});

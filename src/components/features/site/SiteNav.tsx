@@ -57,7 +57,7 @@ export default function SiteNav() {
           href="/"
           className="transition-cinematic justify-self-start rounded text-sm font-medium tracking-tight hover:italic focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
         >
-          {siteConfig.name.toLowerCase()}
+          {siteConfig.name}
         </Link>
         <nav aria-label="Primary">
           <ul className="flex items-center gap-4 text-[13px] sm:gap-7 sm:text-sm">

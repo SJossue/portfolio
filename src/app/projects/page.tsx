@@ -18,8 +18,8 @@ export default function ProjectsPage() {
   return (
     <main id="main-content">
       <PageHeader
-        title="Things I’ve built"
-        subtitle={`${projects.length} builds across mechanical design, robotics, and software`}
+        title="How I build things"
+        subtitle={`${projects.length} projects, from mechanical design to robotics and software`}
       />
       <div className="mx-auto max-w-6xl px-5 pb-8 sm:px-8">
         <ProjectsIndex projects={projects} />
