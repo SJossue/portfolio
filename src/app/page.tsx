@@ -51,31 +51,20 @@ function linkify(text: string, anchors: Anchor[]): ReactNode {
 }
 
 const ORG_LINKS: Anchor[] = [
-  { phrase: 'NJIT Career Development Services', href: 'https://www.njit.edu/careerservices' },
-  { phrase: 'NJIT Residence Life', href: 'https://www.njit.edu/reslife' },
+  { phrase: 'Mechanical Engineering', href: '/research' },
+  { phrase: 'CDS', href: 'https://www.njit.edu/careerservices' },
   { phrase: 'SHPE NJIT', href: 'https://shpenjit.org' },
-  { phrase: 'MLT', href: 'https://mlt.org' },
+  { phrase: 'Resident Assistant', href: 'https://www.njit.edu/reslife' },
+  { phrase: '@xjossues', href: 'https://www.instagram.com/xjossues/' },
   { phrase: 'NJIT', href: 'https://www.njit.edu' },
 ];
 
 const CREATE_ITEMS = [
-  { before: 'Robots and mechanisms, like ', label: 'Tyler', href: '/projects/tyler' },
-  {
-    before: 'Apps people actually use, like the ',
-    label: 'SHPE NJIT app',
-    href: '/projects/shpe-app',
-  },
-  {
-    before: 'Systems that keep me organized, like my ',
-    label: 'command center',
-    href: '/blog/building-my-own-command-center',
-  },
-  {
-    before: 'Notes on what I am learning, like ',
-    label: 'Throughline Over Lane',
-    href: '/blog/throughline-over-lane',
-  },
-] as const;
+  'Conversations with researchers and founders who are pushing the frontier forward.',
+  'Series films on my Instagram @xjossues.',
+  'Strong relationships with mentors and coaches.',
+  'Attending investor summits and startup events in NYC.',
+];
 
 function NumberedList({
   labelledBy,
@@ -111,54 +100,16 @@ export default function Home() {
             className="mx-auto max-w-[110rem] scroll-mt-8 px-[5vw] pb-10 pt-16 sm:pt-20"
           >
             <div className="space-y-5 text-left text-base leading-relaxed text-ink">
-              <p>Hi! I&apos;m Jossue.</p>
+              <p>Hi! I&apos;m Jossue and I like velocity.</p>
+              <p>Fast compute. Fast vehicles. Fast machinery.</p>
               <p>
-                I study{' '}
-                <Link href="/research" className={LINK_CLASS}>
-                  mechanical engineering
-                </Link>{' '}
-                with a minor in electrical at{' '}
-                <a
-                  href="https://www.njit.edu"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={LINK_CLASS}
-                >
-                  NJIT
-                </a>
-                , and I like building things:{' '}
-                <Link href="/projects/tyler" className={LINK_CLASS}>
-                  robots
-                </Link>
-                ,{' '}
-                <Link href="/projects/shpe-app" className={LINK_CLASS}>
-                  apps
-                </Link>{' '}
-                and{' '}
-                <Link href="/experience" className={LINK_CLASS}>
-                  communities
-                </Link>
-                .
+                My passion lies within using my experiences to empower others to dream big and reach
+                for their goals.
               </p>
               <p>
-                This spring I&apos;m joining{' '}
-                <a
-                  href="https://www.eaton.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={LINK_CLASS}
-                >
-                  Eaton
-                </a>{' '}
-                as a product development engineering co-op.
+                I spend my free time driving my stanced car, trying new food, and reading
+                &ldquo;Think and Grow Rich&rdquo; by Lionel Sosa.
               </p>
-              <p>I&apos;m from Salvadoran and Ecuadorian roots.</p>
-            </div>
-
-            <div className="mt-10 max-w-[62rem] space-y-5 text-base leading-relaxed text-ink">
-              {aboutData.story.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
             </div>
 
             <div className="mt-16 grid gap-12 md:grid-cols-2 md:gap-[5vw]">
@@ -181,16 +132,9 @@ export default function Home() {
                 </h2>
                 <NumberedList
                   labelledBy="create-heading"
-                  items={CREATE_ITEMS.map(({ before, label, href }) => ({
-                    key: href,
-                    content: (
-                      <>
-                        {before}
-                        <Link href={href} className={LINK_CLASS}>
-                          {label}
-                        </Link>
-                      </>
-                    ),
+                  items={CREATE_ITEMS.map((item) => ({
+                    key: item,
+                    content: linkify(item, ORG_LINKS),
                   }))}
                 />
               </section>

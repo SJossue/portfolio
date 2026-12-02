@@ -78,10 +78,9 @@ export const aboutData: AboutData = {
     { label: 'Projects', value: '11' },
   ],
   currently: [
-    'Engineering Program Co-op Assistant @ NJIT Career Development Services',
-    'Internal VP @ SHPE NJIT',
-    'Resident Assistant @ NJIT Residence Life',
-    'MLT CareerPrep Fellow',
-    'BS Mechanical Engineering @ NJIT',
+    'Studying Mechanical Engineering, minor in Electrical Engineering at NJIT.',
+    'Identifying and presenting engagement strategies to scale student co-op involvement at CDS.',
+    'Internal Vice President of SHPE NJIT: The largest organization on campus with an active engagement of 400+ students.',
+    'Guardian of the galaxies as a Resident Assistant.',
   ],
 };
