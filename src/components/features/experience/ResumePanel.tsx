@@ -55,7 +55,7 @@ export function ResumeViewer({ pdfUrl, imageSrc }: ResumePanelProps) {
   return (
     <div className="flex h-full flex-col">
       <div className="flex items-center justify-between gap-4 pb-4 text-sm">
-        <h2 className="font-semibold text-ink">resume</h2>
+        <h2 className="font-semibold text-ink">Resume</h2>
         <Links pdfUrl={pdfUrl} />
       </div>
       <div className="flex min-h-0 flex-1 items-start justify-center">

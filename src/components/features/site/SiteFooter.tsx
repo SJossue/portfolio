@@ -27,7 +27,7 @@ export default function SiteFooter() {
       <div className="grid gap-10 text-sm md:grid-cols-2 md:gap-[5vw]">
         <nav aria-labelledby="footer-pages">
           <h2 id="footer-pages" className="text-base font-semibold">
-            pages
+            Pages
           </h2>
           <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2">
             {PAGES.map(({ href, label }) => (
@@ -41,7 +41,7 @@ export default function SiteFooter() {
         </nav>
         <section aria-labelledby="footer-elsewhere">
           <h2 id="footer-elsewhere" className="text-base font-semibold">
-            find me elsewhere
+            Find me elsewhere
           </h2>
           <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2">
             {ELSEWHERE.map(({ id, label, href }) => {
@@ -63,7 +63,7 @@ export default function SiteFooter() {
         </section>
       </div>
       <FooterGallery />
-      <p className="mt-12 text-center text-xs text-muted">built by jossue sarango, 2026</p>
+      <p className="mt-12 text-center text-xs text-muted">Built by Jossue Sarango, 2026</p>
     </footer>
   );
 }

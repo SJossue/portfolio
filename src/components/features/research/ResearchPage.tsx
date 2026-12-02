@@ -20,8 +20,8 @@ export default function ResearchPage({ education, research }: Props) {
   return (
     <main id="main-content" className="bg-paper pb-24 text-ink">
       <PageHeader
-        title="what i’ve researched"
-        subtitle="papers on electric aviation and urban mobility"
+        title="What I’ve researched"
+        subtitle="Papers on electric aviation and urban mobility"
       />
       <div className="mx-auto max-w-5xl space-y-20 px-4 sm:px-8">
         <section aria-label="Research papers" className="space-y-12">
@@ -43,7 +43,7 @@ export default function ResearchPage({ education, research }: Props) {
           className="space-y-12 border-t border-line pt-16"
         >
           <h2 id="education-heading" className={heading}>
-            education
+            Education
           </h2>
           <Reveal>
             <EducationSummary data={education} />
@@ -53,7 +53,7 @@ export default function ResearchPage({ education, research }: Props) {
             <Reveal>
               <section aria-labelledby="coursework-heading">
                 <h3 id="coursework-heading" className="text-lg font-semibold text-ink">
-                  coursework
+                  Coursework
                 </h3>
                 <ul className="mt-4 flex flex-wrap gap-2">
                   {education.coursework.map((c) => (
@@ -73,7 +73,7 @@ export default function ResearchPage({ education, research }: Props) {
             <Reveal>
               <section aria-labelledby="honors-heading">
                 <h3 id="honors-heading" className="text-lg font-semibold text-ink">
-                  honors &amp; certifications
+                  Honors &amp; certifications
                 </h3>
                 <ul className="mt-4 divide-y divide-line border-y border-line">
                   {education.honors.map((h) => (

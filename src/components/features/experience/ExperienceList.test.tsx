@@ -26,8 +26,8 @@ describe('ExperienceList', () => {
 
   it('renders both bands', () => {
     render(<ExperienceList />);
-    expect(screen.getByRole('heading', { name: 'work' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'leadership' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Work' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Leadership' })).toBeInTheDocument();
   });
 
   it('labels the Eaton co-op as upcoming', () => {

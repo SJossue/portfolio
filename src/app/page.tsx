@@ -59,20 +59,20 @@ const ORG_LINKS: Anchor[] = [
 ];
 
 const CREATE_ITEMS = [
-  { before: 'robots and mechanisms, like ', label: 'Tyler', href: '/projects/tyler' },
+  { before: 'Robots and mechanisms, like ', label: 'Tyler', href: '/projects/tyler' },
   {
-    before: 'apps people actually use, like the ',
+    before: 'Apps people actually use, like the ',
     label: 'SHPE NJIT app',
     href: '/projects/shpe-app',
   },
   {
-    before: 'systems that keep me organized, like my ',
+    before: 'Systems that keep me organized, like my ',
     label: 'command center',
     href: '/blog/building-my-own-command-center',
   },
   {
-    before: 'notes on what i am learning, like ',
-    label: 'throughline over lane',
+    before: 'Notes on what I am learning, like ',
+    label: 'Throughline Over Lane',
     href: '/blog/throughline-over-lane',
   },
 ] as const;
@@ -111,9 +111,9 @@ export default function Home() {
             className="mx-auto max-w-[110rem] scroll-mt-8 px-[5vw] pb-10 pt-16 sm:pt-20"
           >
             <div className="space-y-5 text-left text-base leading-relaxed text-ink">
-              <p>hi! i&apos;m jossue.</p>
+              <p>Hi! I&apos;m Jossue.</p>
               <p>
-                i study{' '}
+                I study{' '}
                 <Link href="/research" className={LINK_CLASS}>
                   mechanical engineering
                 </Link>{' '}
@@ -126,7 +126,7 @@ export default function Home() {
                 >
                   NJIT
                 </a>
-                , and i like building things:{' '}
+                , and I like building things:{' '}
                 <Link href="/projects/tyler" className={LINK_CLASS}>
                   robots
                 </Link>
@@ -141,7 +141,7 @@ export default function Home() {
                 .
               </p>
               <p>
-                this spring i&apos;m joining{' '}
+                This spring I&apos;m joining{' '}
                 <a
                   href="https://www.eaton.com"
                   target="_blank"
@@ -152,7 +152,7 @@ export default function Home() {
                 </a>{' '}
                 as a product development engineering co-op.
               </p>
-              <p>i&apos;m from Salvadoran and Ecuadorian roots.</p>
+              <p>I&apos;m from Salvadoran and Ecuadorian roots.</p>
             </div>
 
             <div className="mt-10 max-w-[62rem] space-y-5 text-base leading-relaxed text-ink">
@@ -164,7 +164,7 @@ export default function Home() {
             <div className="mt-16 grid gap-12 md:grid-cols-2 md:gap-[5vw]">
               <section aria-labelledby="up-to-heading">
                 <h2 id="up-to-heading" className="text-base font-semibold text-ink">
-                  what i&apos;m up to:
+                  What I&apos;m up to:
                 </h2>
                 <NumberedList
                   labelledBy="up-to-heading"
@@ -177,7 +177,7 @@ export default function Home() {
 
               <section aria-labelledby="create-heading">
                 <h2 id="create-heading" className="text-base font-semibold text-ink">
-                  what i like to create:
+                  What I like to create:
                 </h2>
                 <NumberedList
                   labelledBy="create-heading"

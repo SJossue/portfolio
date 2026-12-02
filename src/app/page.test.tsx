@@ -120,3 +120,14 @@ describe('Home page', () => {
     delete document.documentElement.dataset.intro;
   });
 });
+
+describe('Home page capitalization', () => {
+  it('uses sentence case for the running text and list headings', () => {
+    render(<Home />);
+    expect(screen.getByText("Hi! I'm Jossue.")).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: "What I'm up to:" })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'What I like to create:' }),
+    ).toBeInTheDocument();
+  });
+});

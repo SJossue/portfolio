@@ -15,7 +15,7 @@ interface ChatPanelProps {
 
 const MAX_INPUT_CHARS = 500;
 
-const SUGGESTIONS = ['what is Tyler?', 'tell me about SHPE', "what's your Eaton co-op?"];
+const SUGGESTIONS = ['What is Tyler?', 'Tell me about SHPE', "What's your Eaton co-op?"];
 
 interface UIPart {
   type: string;
@@ -138,9 +138,7 @@ export default function ChatPanel({ id, open, onClose }: ChatPanelProps) {
           className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-50 flex max-h-[min(34rem,calc(100dvh-1.5rem))] flex-col rounded-2xl border border-line bg-paper text-ink shadow-lg focus:outline-none sm:inset-x-auto sm:bottom-[max(4.5rem,calc(env(safe-area-inset-bottom)+3.5rem))] sm:right-[max(1rem,env(safe-area-inset-right))] sm:w-[380px]"
         >
           <div className="flex items-center justify-between border-b border-line px-4 py-2.5">
-            <span className="font-mono text-xs lowercase tracking-wide text-muted">
-              ask about jossue
-            </span>
+            <span className="font-mono text-xs tracking-wide text-muted">Ask about Jossue</span>
             <button
               type="button"
               onClick={onClose}

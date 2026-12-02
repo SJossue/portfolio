@@ -45,7 +45,10 @@ describe('Project case study', () => {
     const project = projects[0];
     render(await ProjectPage({ params: Promise.resolve({ id: project.id }) }));
     expect(screen.getByRole('heading', { level: 1, name: project.title })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /all projects/ })).toHaveAttribute('href', '/projects');
+    expect(screen.getByRole('link', { name: /all projects/i })).toHaveAttribute(
+      'href',
+      '/projects',
+    );
     expect(screen.getByRole('navigation', { name: 'More projects' })).toBeInTheDocument();
   });
 

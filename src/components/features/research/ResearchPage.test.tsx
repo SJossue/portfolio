@@ -22,7 +22,7 @@ describe('ResearchPage', () => {
   it('has a single research h1 and an education block with the school and degree', () => {
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
     expect(screen.getByRole('heading', { level: 1, name: /researched/i })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 2, name: 'education' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'Education' })).toBeInTheDocument();
     expect(
       screen.getByRole('heading', { level: 2, name: educationData.school }),
     ).toBeInTheDocument();

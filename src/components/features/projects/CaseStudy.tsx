@@ -232,7 +232,7 @@ export default function CaseStudy({
         href="/projects"
         className="inline-flex items-center gap-2 rounded font-code text-sm text-muted transition-colors hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
       >
-        <span aria-hidden>&larr;</span> all projects
+        <span aria-hidden>&larr;</span> All projects
       </Link>
 
       <header className="mt-10 text-center">
@@ -316,7 +316,7 @@ export default function CaseStudy({
       </div>
 
       <p className="mt-20 text-center font-code text-sm text-ink">
-        let&apos;s make something amazing.
+        Let&apos;s make something amazing.
       </p>
 
       <nav aria-label="More projects" className="mt-10 grid gap-4 sm:grid-cols-2">

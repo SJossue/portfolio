@@ -6,8 +6,8 @@ import { experienceData, type ExperienceEntry } from '@/content/experience';
 import Reveal from './Reveal';
 
 const BANDS: { section: ExperienceEntry['section']; label: string }[] = [
-  { section: 'experience', label: 'work' },
-  { section: 'leadership', label: 'leadership' },
+  { section: 'experience', label: 'Work' },
+  { section: 'leadership', label: 'Leadership' },
 ];
 
 /** Roles whose period starts after today's term are labelled as upcoming (Eaton). */
@@ -115,7 +115,7 @@ export default function ExperienceList() {
     <>
       {BANDS.map(({ section, label }) => (
         <section key={section} aria-labelledby={`band-${section}`} className="mt-12 first:mt-0">
-          <h2 id={`band-${section}`} className="mb-4 text-sm lowercase tracking-wide text-accent">
+          <h2 id={`band-${section}`} className="mb-4 text-sm tracking-wide text-accent">
             {label}
           </h2>
           <ol>
