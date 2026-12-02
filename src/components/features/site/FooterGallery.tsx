@@ -50,6 +50,58 @@ const PHOTOS: LightboxImage[] = [
   },
   { src: '/home/gallery-race-cars.webp', alt: 'Race cars in a banked-track museum display' },
   { src: '/home/gallery-skyline-sunset.webp', alt: 'The Manhattan skyline at sunset from above' },
+  {
+    src: '/experience/mlt-lobby-letters.webp',
+    alt: 'Sitting beside giant black letters in a lobby',
+  },
+  { src: '/experience/nj-gov-chamber.webp', alt: 'A legislative chamber seen from above' },
+  {
+    src: '/experience/mlt-conference-seating.webp',
+    alt: 'Seated with three others in a hotel conference room',
+  },
+  {
+    src: '/home/gallery-night-structure.webp',
+    alt: 'A glowing honeycomb-like staircase structure lit up at night',
+  },
+  {
+    src: '/home/gallery-conference-selfie.webp',
+    alt: 'A group selfie of conference attendees in suits and lanyards',
+  },
+  {
+    src: '/home/gallery-microsoft-store.webp',
+    alt: 'Posing with a group in front of a Microsoft storefront',
+  },
+  {
+    src: '/home/gallery-staircase-group.webp',
+    alt: 'A group of men in suits posing together on a staircase',
+  },
+  {
+    src: '/home/gallery-el-salvador-flag.webp',
+    alt: 'Holding an El Salvador flag in front of a row of flags',
+  },
+  {
+    src: '/social/jossue-accord-photo.jpg',
+    alt: 'Standing beside a lowered white Honda Accord on a city street',
+  },
+  {
+    src: '/social/accord-mechanic-work.jpg',
+    alt: 'Changing a wheel on a gray Honda Accord at the curb',
+  },
+  { src: '/home/gallery-white-accord.webp', alt: 'A lowered white Honda Accord in a parking lot' },
+  { src: '/experience/baja-team-car-52.webp', alt: 'Working on the number 52 Baja car' },
+  {
+    src: '/home/gallery-conference-hall.webp',
+    alt: 'A crowded conference hall with a speaker walking across the stage',
+  },
+  { src: '/experience/shpe-ivp-dinner.webp', alt: 'Posing with a large group at a chapter dinner' },
+  {
+    src: '/projects/data-cool/team-brainstorming.jpeg',
+    alt: 'The team brainstorming at the hackathon',
+  },
+  {
+    src: '/hackathons/aws-hackathon.jpeg',
+    alt: 'Four teammates in front of the AWS sign at a hackathon',
+  },
 ];
 
 /** A photo wall closing the overview; each frame opens the shared lightbox. */
