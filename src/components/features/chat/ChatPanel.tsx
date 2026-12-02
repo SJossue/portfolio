@@ -131,11 +131,11 @@ export default function ChatPanel({ id, open, onClose }: ChatPanelProps) {
               onClose();
             }
           }}
-          initial={reduce ? { opacity: 0 } : { opacity: 0, y: 12 }}
+          initial={reduce ? { opacity: 0 } : { opacity: 0, y: -12 }}
           animate={reduce ? { opacity: 1 } : { opacity: 1, y: 0 }}
-          exit={reduce ? { opacity: 0 } : { opacity: 0, y: 12 }}
+          exit={reduce ? { opacity: 0 } : { opacity: 0, y: -12 }}
           transition={{ duration: reduce ? 0.1 : 0.18, ease: 'easeOut' }}
-          className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-50 flex max-h-[min(34rem,calc(100dvh-1.5rem))] flex-col rounded-2xl border border-line bg-paper text-ink shadow-lg focus:outline-none sm:inset-x-auto sm:bottom-[max(4.5rem,calc(env(safe-area-inset-bottom)+3.5rem))] sm:right-[max(1rem,env(safe-area-inset-right))] sm:w-[380px]"
+          className="fixed inset-x-3 top-[5.5rem] z-50 flex max-h-[min(34rem,calc(100dvh-6.5rem))] flex-col rounded-2xl border border-line bg-paper text-ink shadow-lg focus:outline-none sm:inset-x-auto sm:right-[max(1rem,env(safe-area-inset-right))] sm:top-[4.5rem] sm:max-h-[min(34rem,calc(100dvh-5.5rem))] sm:w-[380px]"
         >
           <div className="flex items-center justify-between border-b border-line px-4 py-2.5">
             <span className="font-mono text-xs tracking-wide text-muted">Ask about Jossue</span>

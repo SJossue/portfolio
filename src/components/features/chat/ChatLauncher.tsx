@@ -56,10 +56,23 @@ export default function ChatLauncher() {
         aria-label="Ask Jossue's assistant"
         aria-expanded={open}
         aria-controls={PANEL_ID}
-        className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-[max(1rem,env(safe-area-inset-right))] z-40 inline-flex h-11 items-center gap-2 rounded-full border border-line bg-paper px-4 font-mono text-xs lowercase tracking-wide text-ink shadow-sm transition-colors hover:border-accent hover:text-accent"
+        title="Ask me anything"
+        className="inline-flex h-9 w-9 items-center justify-center rounded-full opacity-80 transition-opacity hover:opacity-100 focus-visible:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
       >
-        <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
-        ask
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.4-.7L3 21l1.9-5A8.4 8.4 0 0 1 3 11.5 8.5 8.5 0 0 1 12 3a8.5 8.5 0 0 1 9 8.5Z" />
+          <path d="M9 11.5h.01M12 11.5h.01M15 11.5h.01" />
+        </svg>
       </button>
       {mounted && <ChatPanel id={PANEL_ID} open={open} onClose={close} />}
     </>

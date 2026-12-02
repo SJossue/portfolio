@@ -5,9 +5,9 @@ import SiteFooter from './SiteFooter';
 vi.mock('next/navigation', () => ({ usePathname: () => '/projects' }));
 
 describe('SiteFooter', () => {
-  it('closes with "Let\'s build"', () => {
+  it('closes with "let\'s build"', () => {
     render(<SiteFooter />);
-    expect(screen.getByText("Let's build")).toBeInTheDocument();
+    expect(screen.getByText("let's build")).toBeInTheDocument();
     expect(screen.queryByText(/built by/i)).toBeNull();
   });
 });

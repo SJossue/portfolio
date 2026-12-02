@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
+import ChatLauncher from '@/components/features/chat/ChatLauncher';
 import { siteConfig } from '@/lib/site';
 
 export const NAV_ITEMS = [
@@ -91,7 +92,9 @@ export default function SiteNav() {
             })}
           </ul>
         </nav>
-        <span aria-hidden="true" className="hidden sm:block" />
+        <div className="absolute right-4 top-2 sm:static sm:-my-2 sm:justify-self-end">
+          <ChatLauncher />
+        </div>
       </div>
     </header>
   );

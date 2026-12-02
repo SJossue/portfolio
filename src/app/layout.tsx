@@ -12,7 +12,6 @@ import {
   Space_Grotesk,
 } from 'next/font/google';
 
-import ChatLauncher from '@/components/features/chat/ChatLauncher';
 import { JsonLd } from '@/components/features/JsonLd';
 import LogRocketInit from '@/components/features/LogRocketInit';
 import Lightbox from '@/components/features/shared/Lightbox';
@@ -137,7 +136,6 @@ export default function RootLayout({
         {children}
         <SiteFooter />
         <Lightbox />
-        <ChatLauncher />
         <Analytics />
         <SpeedInsights />
       </body>
