@@ -47,7 +47,7 @@ describe('ResearchPage', () => {
 });
 
 describe('ResearchPage subheading', () => {
-  it('describes the papers in one line', () => {
+  it('frames the papers as curiosity followed to an answer', () => {
     vi.stubGlobal(
       'IntersectionObserver',
       class {
@@ -58,7 +58,7 @@ describe('ResearchPage subheading', () => {
     );
     render(<ResearchPage education={educationData} research={researchData} />);
     expect(
-      screen.getByText('An anthology of papers on how we might fly and move through cities.'),
+      screen.getByText('Questions I couldn’t leave alone, and what I found digging for the why.'),
     ).toBeInTheDocument();
   });
 });

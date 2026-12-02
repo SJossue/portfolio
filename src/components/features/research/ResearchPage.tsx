@@ -21,7 +21,7 @@ export default function ResearchPage({ education, research }: Props) {
     <main id="main-content" className="bg-paper pb-24 text-ink">
       <PageHeader
         title="Academic Research"
-        subtitle="An anthology of papers on how we might fly and move through cities."
+        subtitle="Questions I couldn’t leave alone, and what I found digging for the why."
       />
       <div className="mx-auto max-w-5xl space-y-20 px-4 sm:px-8">
         <section aria-label="Research papers" className="space-y-12">
