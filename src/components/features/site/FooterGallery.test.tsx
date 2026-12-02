@@ -11,7 +11,7 @@ describe('FooterGallery', () => {
     pathname.value = '/';
     render(<FooterGallery />);
     expect(screen.getByRole('region', { name: 'Photo gallery' })).toBeInTheDocument();
-    expect(screen.getAllByRole('button', { name: /view .* larger/i })).toHaveLength(8);
+    expect(screen.getAllByRole('button', { name: /view .* larger/i })).toHaveLength(16);
   });
 
   it('renders nothing on other routes', () => {

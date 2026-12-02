@@ -8,22 +8,48 @@ import type { LightboxImage } from '@/lib/lightbox-store';
 
 const PHOTOS: LightboxImage[] = [
   {
-    src: '/projects/tyler/tyler-hero.webp',
-    alt: 'Tyler, the tile-setting robot, on a jobsite floor',
-  },
-  { src: '/jossue/jossue-panelist.jpg', alt: 'Jossue speaking on a panel stage' },
-  { src: '/work/PSEG-transformer.jpg', alt: 'A substation transformer from my PSEG internship' },
-  { src: '/social/accord-suspension.jpg', alt: 'Close-up of a Honda Accord air suspension build' },
-  { src: '/social/shpe-eboard-meeting.jpg', alt: 'SHPE NJIT e-board meeting around a table' },
-  { src: '/work/PSEG-intern2.jpg', alt: 'The PSEG intern group in front of a cooling tower' },
-  {
-    src: '/hackathons/claude-hackathon.jpeg',
-    alt: 'Teammates working on laptops at the Claude hackathon',
+    src: '/home/gallery-outdoor-kitchen.webp',
+    alt: 'A simple outdoor kitchen with a stove and a blue water barrel',
   },
   {
-    src: '/social/jossue-governor-selfie.jpg',
-    alt: 'Selfie with the governor at a fellowship event',
+    src: '/home/gallery-hillside-house.webp',
+    alt: 'A wooden house with a tiled roof on a hillside farm',
   },
+  {
+    src: '/home/gallery-cleared-path.webp',
+    alt: 'Standing on a cleared dirt path among bamboo and banana trees',
+  },
+  { src: '/home/gallery-sunset-leaves.webp', alt: 'A sunset sky above dark green leaves' },
+  {
+    src: '/home/gallery-lantern-street.webp',
+    alt: 'A quiet street lined with red lanterns and tall trees',
+  },
+  { src: '/home/gallery-pagoda.webp', alt: 'A seven-story pagoda above a garden' },
+  {
+    src: '/home/gallery-tide-pool.webp',
+    alt: 'A rocky coastline with a clear tide pool and green hills',
+  },
+  {
+    src: '/home/gallery-forest-stairs.webp',
+    alt: 'A wooden staircase climbing through a misty forest',
+  },
+  { src: '/home/gallery-river-bank.webp', alt: 'Looking out over a river from a rocky bank' },
+  {
+    src: '/home/gallery-mountain-yard.webp',
+    alt: 'Mountains behind a dirt yard with banana trees',
+  },
+  {
+    src: '/home/gallery-hillside-street.webp',
+    alt: 'A hillside street with a truck being loaded on a sunny day',
+  },
+  { src: '/home/gallery-mountain-lake.webp', alt: 'A boat on a hazy mountain lake' },
+  { src: '/home/gallery-cafe.webp', alt: 'A dim cafe with beams of light over the counter' },
+  {
+    src: '/home/gallery-lightning-mcqueen.webp',
+    alt: 'Posing beside a life-size red Lightning McQueen car',
+  },
+  { src: '/home/gallery-race-cars.webp', alt: 'Race cars in a banked-track museum display' },
+  { src: '/home/gallery-skyline-sunset.webp', alt: 'The Manhattan skyline at sunset from above' },
 ];
 
 /** A photo wall closing the overview; each frame opens the shared lightbox. */
