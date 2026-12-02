@@ -48,33 +48,6 @@ export const experienceData: ExperienceEntry[] = [
     logo: '/experience/njit.png',
   },
   {
-    id: 'pseg',
-    role: 'Project Management Intern',
-    company: 'PSEG (Public Service Enterprise Group)',
-    period: 'Jun 2026 — Aug 2026',
-    section: 'experience',
-    description:
-      'Authored the civil and layout design review (IFR pageturn) for a 138kV ring-bus substation expansion, validating structural steel alignment, H-frame foundation elevations, and disconnect-switch coordination against geotechnical and survey data. Audited legacy foundation drawings and ran field walkdowns across a $60M+, 5-project substation portfolio, matching CAD drawings to as-built conditions and introducing verification test pits after identifying legacy foundations 5 ft below grade.',
-    images: [
-      { src: '/work/PSEG-intern2.jpg', alt: 'The PSEG intern group in front of a cooling tower' },
-      {
-        src: '/experience/pseg-site-visit-group.webp',
-        alt: 'The intern group in hard hats and safety vests beside a utility road',
-      },
-      {
-        src: '/experience/pseg-energy-equipment.webp',
-        alt: 'Large energy equipment inside an industrial facility',
-      },
-    ],
-    techStack: [
-      'Electrical T&D',
-      'Substation Design Review',
-      'Field Walkdowns',
-      'Project Management',
-    ],
-    logo: '/experience/pseg.png',
-  },
-  {
     id: 'hfr',
     role: 'Mechanical Design Engineer Intern',
     company: 'Human Friendly Robotics',
@@ -117,6 +90,33 @@ export const experienceData: ExperienceEntry[] = [
     ],
     techStack: ['SolidWorks', 'FEA Simulation', 'TIG Welding', 'Laser Cutting'],
     logo: '/experience/baja.png',
+  },
+  {
+    id: 'pseg',
+    role: 'Project Management Intern',
+    company: 'PSEG (Public Service Enterprise Group)',
+    period: 'Jun 2026 — Aug 2026',
+    section: 'experience',
+    description:
+      'Authored the civil and layout design review (IFR pageturn) for a 138kV ring-bus substation expansion, validating structural steel alignment, H-frame foundation elevations, and disconnect-switch coordination against geotechnical and survey data. Audited legacy foundation drawings and ran field walkdowns across a $60M+, 5-project substation portfolio, matching CAD drawings to as-built conditions and introducing verification test pits after identifying legacy foundations 5 ft below grade.',
+    images: [
+      { src: '/work/PSEG-intern2.jpg', alt: 'The PSEG intern group in front of a cooling tower' },
+      {
+        src: '/experience/pseg-site-visit-group.webp',
+        alt: 'The intern group in hard hats and safety vests beside a utility road',
+      },
+      {
+        src: '/experience/pseg-energy-equipment.webp',
+        alt: 'Large energy equipment inside an industrial facility',
+      },
+    ],
+    techStack: [
+      'Electrical T&D',
+      'Substation Design Review',
+      'Field Walkdowns',
+      'Project Management',
+    ],
+    logo: '/experience/pseg.png',
   },
   {
     id: 'pseg-public-affairs',
@@ -190,25 +190,6 @@ export const experienceData: ExperienceEntry[] = [
     logo: '/experience/shpe.png',
   },
   {
-    id: 'shpe-webmaster',
-    role: 'Webmaster',
-    company: 'Society of Hispanic Professional Engineers (SHPE) at NJIT',
-    period: 'Sep 2025 — May 2026',
-    section: 'leadership',
-    description:
-      "Managed the chapter's digital infrastructure and led a 5-member engineering team — establishing version control, pull requests, and CI/CD workflows while mentoring members in modern software development. Shipped the chapter's mobile app in 27 days — SHPE's highest-rated app nationally, reaching 300 users in its first month and now live on the Apple App Store and Google Play.",
-    images: [
-      { src: '/projects/shpe-app/app-store-listing.png', alt: 'The SHPE NJIT App Store listing' },
-      {
-        src: '/projects/shpe-web/group.jpeg',
-        alt: 'The SHPE NJIT chapter gathered after a meeting',
-      },
-      { src: '/social/shpe-convention.png', alt: 'At the SHPE national convention' },
-    ],
-    techStack: ['React Native', 'Supabase', 'Next.js', 'Tailwind CSS'],
-    logo: '/experience/shpe.png',
-  },
-  {
     id: 'reslife-ra',
     role: 'Resident Assistant',
     company: 'NJIT Residence Life (Cypress Hall)',
@@ -226,61 +207,6 @@ export const experienceData: ExperienceEntry[] = [
     ],
     techStack: ['Community Building', 'Crisis Response', 'Documentation'],
     logo: '/experience/njit.png',
-  },
-  {
-    id: 'firstgenu',
-    role: 'FirstGenU Fellow w/ Morgan Stanley IFI',
-    company: 'America Needs You',
-    period: 'Sep 2025 — Nov 2025',
-    section: 'leadership',
-    description:
-      'Selected for a national program supporting first-generation college students. Completed structured training in professional communication, project management, emotional intelligence, and job search strategies.',
-    techStack: ['Project Management', 'Networking', 'Coaching'],
-    logo: '/experience/america-needs-you.png',
-  },
-  {
-    id: 'team',
-    role: 'Outreach Coordinator',
-    company: 'NJIT T.E.A.M.',
-    period: 'Jan 2025 — Present',
-    section: 'leadership',
-    description:
-      'Organize and facilitate workshops on study skills, time management, and professional development. Support underrepresented and high-need student populations, including Pell-eligible and first-generation college students.',
-    techStack: ['Public Outreach', 'Mentorship', 'Advertising'],
-    logo: '/experience/team.png',
-  },
-  {
-    id: 'senate',
-    role: 'Internal/External Affairs - Student at Large',
-    company: 'NJIT Student Senate',
-    period: 'Oct 2025 — Feb 2026',
-    section: 'leadership',
-    description:
-      'Collaborated with local community organizations to foster partnerships. Coordinated service opportunities and managed disciplinary issues within the Senate, overseeing impeachment hearings and upholding student governance.',
-    images: [
-      {
-        src: '/experience/senate-bus-selfie.webp',
-        alt: 'A bus full of people taking a group selfie',
-      },
-    ],
-    techStack: ['Public Relations', 'Policy Interpretation', 'Leadership'],
-    logo: '/experience/senate.png',
-  },
-  {
-    id: 'nj-gov',
-    role: 'New Jersey Governor’s Fellow',
-    company: 'State of New Jersey',
-    period: 'May 2025 — Aug 2025',
-    section: 'leadership',
-    description:
-      'Led a 6-member team in an 8-week CHPRD NJ Fellows Project to develop a strategic plan adopted by HISPA. Gained hands-on experience in public service collaborating with industry leaders and public officials.',
-    images: [
-      { src: '/work/CHPRD-fellowship.jpg', alt: 'At the CHPRD fellowship banner' },
-      { src: '/experience/nj-gov-essex-flag.webp', alt: 'Standing beside the Essex County flag' },
-      { src: '/experience/nj-gov-chamber.webp', alt: 'A legislative chamber seen from above' },
-    ],
-    techStack: ['Public Service', 'Strategic Planning', 'Leadership'],
-    logo: '/experience/new-jersey.png',
   },
   {
     id: 'hispa-role-model',
@@ -306,5 +232,79 @@ export const experienceData: ExperienceEntry[] = [
     ],
     techStack: ['Mentorship', 'Youth Outreach'],
     logo: '/experience/hispa.png',
+  },
+  {
+    id: 'senate',
+    role: 'Internal/External Affairs - Student at Large',
+    company: 'NJIT Student Senate',
+    period: 'Oct 2025 — Feb 2026',
+    section: 'leadership',
+    description:
+      'Collaborated with local community organizations to foster partnerships. Coordinated service opportunities and managed disciplinary issues within the Senate, overseeing impeachment hearings and upholding student governance.',
+    images: [
+      {
+        src: '/experience/senate-bus-selfie.webp',
+        alt: 'A bus full of people taking a group selfie',
+      },
+    ],
+    techStack: ['Public Relations', 'Policy Interpretation', 'Leadership'],
+    logo: '/experience/senate.png',
+  },
+  {
+    id: 'shpe-webmaster',
+    role: 'Webmaster',
+    company: 'Society of Hispanic Professional Engineers (SHPE) at NJIT',
+    period: 'Sep 2025 — May 2026',
+    section: 'leadership',
+    description:
+      "Managed the chapter's digital infrastructure and led a 5-member engineering team — establishing version control, pull requests, and CI/CD workflows while mentoring members in modern software development. Shipped the chapter's mobile app in 27 days — SHPE's highest-rated app nationally, reaching 300 users in its first month and now live on the Apple App Store and Google Play.",
+    images: [
+      { src: '/projects/shpe-app/app-store-listing.png', alt: 'The SHPE NJIT App Store listing' },
+      {
+        src: '/projects/shpe-web/group.jpeg',
+        alt: 'The SHPE NJIT chapter gathered after a meeting',
+      },
+      { src: '/social/shpe-convention.png', alt: 'At the SHPE national convention' },
+    ],
+    techStack: ['React Native', 'Supabase', 'Next.js', 'Tailwind CSS'],
+    logo: '/experience/shpe.png',
+  },
+  {
+    id: 'nj-gov',
+    role: 'New Jersey Governor’s Fellow',
+    company: 'State of New Jersey',
+    period: 'May 2025 — Aug 2025',
+    section: 'leadership',
+    description:
+      'Led a 6-member team in an 8-week CHPRD NJ Fellows Project to develop a strategic plan adopted by HISPA. Gained hands-on experience in public service collaborating with industry leaders and public officials.',
+    images: [
+      { src: '/work/CHPRD-fellowship.jpg', alt: 'At the CHPRD fellowship banner' },
+      { src: '/experience/nj-gov-essex-flag.webp', alt: 'Standing beside the Essex County flag' },
+      { src: '/experience/nj-gov-chamber.webp', alt: 'A legislative chamber seen from above' },
+    ],
+    techStack: ['Public Service', 'Strategic Planning', 'Leadership'],
+    logo: '/experience/new-jersey.png',
+  },
+  {
+    id: 'team',
+    role: 'Outreach Coordinator',
+    company: 'NJIT T.E.A.M.',
+    period: 'Jan 2025 — Present',
+    section: 'leadership',
+    description:
+      'Organize and facilitate workshops on study skills, time management, and professional development. Support underrepresented and high-need student populations, including Pell-eligible and first-generation college students.',
+    techStack: ['Public Outreach', 'Mentorship', 'Advertising'],
+    logo: '/experience/team.png',
+  },
+  {
+    id: 'firstgenu',
+    role: 'FirstGenU Fellow w/ Morgan Stanley IFI',
+    company: 'America Needs You',
+    period: 'Sep 2025 — Nov 2025',
+    section: 'leadership',
+    description:
+      'Selected for a national program supporting first-generation college students. Completed structured training in professional communication, project management, emotional intelligence, and job search strategies.',
+    techStack: ['Project Management', 'Networking', 'Coaching'],
+    logo: '/experience/america-needs-you.png',
   },
 ];
