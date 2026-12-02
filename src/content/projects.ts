@@ -176,6 +176,11 @@ export const projects: Project[] = [
       'Mauro turns to whoever taps an NFC badge, tracks them with his eyes, and greets them by name, all running on a Jetson Orin Nano with no cloud inference.',
     outcome:
       'A prototype-stage robot with a seven-servo head, a UART link to the servo controller that passed a soak test with no missed frames, and a Jetson stack that runs entirely on-device.',
+    lessons: [
+      'Keeping identity deterministic (an NFC UID plus a local lookup) takes vision out of identification entirely, which is simpler and safer than recognizing faces.',
+      'Measure before you trust a number: the geometry check showed he only pans freely if seated far enough out from the neck, and with no published precedent for walking loads on a printed bearing, the plan is to measure it with a phone accelerometer.',
+      'Small toolchain details cost real time: in the RP2040 core, attach(N) takes raw GPIO numbers, not the XIAO D labels, so the D-macros are the only safe way to name a pin.',
+    ],
   },
   {
     id: 'shpe-app',
