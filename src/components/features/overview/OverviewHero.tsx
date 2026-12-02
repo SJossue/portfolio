@@ -22,7 +22,7 @@ const COLUMNS: Column[] = [
     alt: 'A group of students working together around a round table',
     position: '51% 53%',
     grayscale: true,
-    className: 'hidden md:block md:w-1/3',
+    className: 'h-1/3 w-full md:h-full md:w-1/3',
     index: 0,
   },
   {
@@ -30,7 +30,7 @@ const COLUMNS: Column[] = [
     alt: 'Jossue walking down a sunlit stone arcade',
     position: '38% 50%',
     grayscale: false,
-    className: 'w-full md:w-1/3',
+    className: 'h-1/3 w-full md:h-full md:w-1/3',
     index: 1,
   },
   {
@@ -38,7 +38,7 @@ const COLUMNS: Column[] = [
     alt: 'A speaker at the podium and panelists on stage at the HISPA Youth Conference',
     position: '33% 34%',
     grayscale: true,
-    className: 'hidden md:block md:w-1/3',
+    className: 'h-1/3 w-full md:h-full md:w-1/3',
     index: 2,
   },
 ];
@@ -76,13 +76,13 @@ export default function OverviewHero({ name, role }: { name: string; role: strin
   return (
     <section className="relative h-dvh min-h-[28rem] w-full">
       <motion.div
-        className="absolute inset-x-0 top-0 flex h-full overflow-hidden bg-ink"
+        className="absolute inset-x-0 top-0 flex h-full flex-col overflow-hidden bg-ink md:flex-row"
         style={enabled ? { height: stage } : undefined}
       >
         {COLUMNS.map((col, i) => (
           <motion.div
             key={col.src}
-            className={`relative h-full overflow-hidden ${col.className}`}
+            className={`relative overflow-hidden ${col.className}`}
             initial={reduce ? false : hidden}
             animate={ready || reduce ? shown : hidden}
             transition={{ duration, delay: col.index * stagger, ease: EASE }}
@@ -97,7 +97,7 @@ export default function OverviewHero({ name, role }: { name: string; role: strin
                 src={col.src}
                 alt={col.alt}
                 fill
-                priority={i === 1}
+                priority
                 sizes={`(min-width: 768px) ${SIZES[i]}, 100vw`}
                 className={`object-cover ${col.grayscale ? 'grayscale' : ''}`}
                 style={{ objectPosition: col.position }}
