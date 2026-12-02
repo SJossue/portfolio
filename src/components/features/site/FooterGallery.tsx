@@ -88,7 +88,7 @@ export default function FooterGallery() {
 
   return (
     <section aria-label="Photo gallery" className="mt-16">
-      <ul className="grid grid-cols-2 gap-[2vw] md:grid-cols-4">
+      <ul className="grid grid-cols-2 gap-[2vw]">
         {PHOTOS.map((photo, i) => (
           <li key={photo.src}>
             <LightboxTrigger
@@ -100,7 +100,7 @@ export default function FooterGallery() {
                 src={photo.src}
                 alt={photo.alt}
                 fill
-                sizes="(min-width: 768px) 22vw, 46vw"
+                sizes="46vw"
                 className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
               />
             </LightboxTrigger>
