@@ -51,7 +51,7 @@ function linkify(text: string, anchors: Anchor[]): ReactNode {
 }
 
 const ORG_LINKS: Anchor[] = [
-  { phrase: 'NJIT Career Services', href: 'https://www.njit.edu/careerservices' },
+  { phrase: 'NJIT Career Development Services', href: 'https://www.njit.edu/careerservices' },
   { phrase: 'NJIT Residence Life', href: 'https://www.njit.edu/reslife' },
   { phrase: 'SHPE NJIT', href: 'https://shpenjit.org' },
   { phrase: 'MLT', href: 'https://mlt.org' },

@@ -92,10 +92,9 @@ describe('Home page', () => {
   it('links the organisations in the up-to list to their sites', () => {
     render(<Home />);
     const section = screen.getByRole('heading', { name: /what i'm up to:/i }).closest('section')!;
-    expect(within(section).getByRole('link', { name: 'NJIT Career Services' })).toHaveAttribute(
-      'href',
-      'https://www.njit.edu/careerservices',
-    );
+    expect(
+      within(section).getByRole('link', { name: 'NJIT Career Development Services' }),
+    ).toHaveAttribute('href', 'https://www.njit.edu/careerservices');
     expect(within(section).getByRole('link', { name: 'SHPE NJIT' })).toHaveAttribute(
       'href',
       'https://shpenjit.org',

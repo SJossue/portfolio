@@ -78,7 +78,7 @@ export const aboutData: AboutData = {
     { label: 'Projects', value: '11' },
   ],
   currently: [
-    'Program Lead @ NJIT Career Services',
+    'Engineering Program Co-op Assistant @ NJIT Career Development Services',
     'Internal VP @ SHPE NJIT',
     'Resident Assistant @ NJIT Residence Life',
     'MLT CareerPrep Fellow',

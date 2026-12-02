@@ -7,7 +7,7 @@ export const narrative: ProjectNarrative = {
     {
       title: 'The Challenge',
       paragraphs: [
-        'Baja SAE at NJIT (Highlander Racing) builds an off-road car every year and takes it to competition. I joined as a Vehicle Systems Engineer for the 2025-26 season. My focus was the chassis structure: the roll cage and the 4130 steel spaceframe around the driver.',
+        'Baja SAE at NJIT (Highlander Racing) builds an off-road car every year and takes it to competition. I joined on the mechanical design side, working on the chassis, for the 2025-26 season. My focus was the chassis structure: the roll cage and the 4130 steel spaceframe around the driver.',
         'The problem was weight. Earlier multi-axis impact models showed that the low-stress support tubing was over-engineered, which added curb weight the car did not need. The question was where material could actually come out without letting the structure fall below a 1.5× factor of safety (the ratio of what the structure can carry to what it is expected to see). I was responsible for the analysis. The frame already existed, so the work was to analyze and optimize it, not to design it from a blank page.',
       ],
     },

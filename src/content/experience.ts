@@ -37,12 +37,12 @@ export const experienceData: ExperienceEntry[] = [
   },
   {
     id: 'njit-career-services',
-    role: 'Program Lead',
-    company: 'NJIT Career Services',
+    role: 'Engineering Program Co-op Assistant',
+    company: 'NJIT Career Development Services',
     period: 'Sep 2026 — Present',
     section: 'experience',
     description:
-      "Lead NJIT Career Services' undergraduate engineering co-op pipeline: employer research and business development, posting-eligibility review, program data and assessment (reference lists, testimonials, trend analysis), student communications, and career-resource upkeep.",
+      "Support NJIT Career Development Services' undergraduate engineering co-op program: employer research and business development, posting-eligibility review, program data and assessment (reference lists, testimonials, trend analysis), student communications, and career-resource upkeep.",
     images: [{ src: '/social/shpe-eboard-meeting.jpg', alt: 'A group meeting around a table' }],
     techStack: ['Employer Research', 'Program Assessment', 'Student Communications'],
     logo: '/experience/njit.png',
@@ -101,7 +101,7 @@ export const experienceData: ExperienceEntry[] = [
   },
   {
     id: 'baja',
-    role: 'Vehicle Systems Engineer',
+    role: 'Mechanical Design - Chassis',
     company: 'Baja SAE at NJIT (Highlander Racing)',
     period: 'Sep 2025 — May 2026',
     section: 'experience',
@@ -120,7 +120,7 @@ export const experienceData: ExperienceEntry[] = [
   },
   {
     id: 'pseg-public-affairs',
-    role: 'Business Intern',
+    role: 'Business Intern - Public Affairs',
     company: 'PSEG (Public Service Enterprise Group)',
     period: 'May 2025 — Aug 2025',
     section: 'experience',
