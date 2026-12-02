@@ -28,10 +28,16 @@ export const narrative: ProjectNarrative = {
     {
       title: 'Mechanical Design',
       paragraphs: [
-        'Every part is generated in code with CadQuery from a single parameter file and then checked by verification scripts, so a dimension change flows through the whole assembly instead of being re-modeled by hand.',
-        'The neck pans on a printed, preloaded tapered-roller bearing, direct-driven by an MG996R hung below the foot. Tilt is a four-bar linkage with a 5 mm steel hinge shaft in two MR85ZZ bearings, with a range of -35 to +25 degrees. The head has a 54 mm interocular distance, and the eye gimbal is a tie-bar and carrier mechanism that sweeps pitch -30 to +20 degrees and yaw ±30 degrees with zero collision volume.',
+        'I modeled the head, neck, and body in Creo. The neck pans on a printed, preloaded tapered-roller bearing, direct-driven by an MG996R hung below the foot. Tilt is a four-bar linkage with a 5 mm steel hinge shaft in two MR85ZZ bearings, with a range of -35 to +25 degrees. The head has a 54 mm interocular distance, and the eye gimbal is a tie-bar and carrier mechanism that sweeps pitch -30 to +20 degrees and yaw ±30 degrees with zero collision volume.',
         'The shell is a front and a rear face panel joined by a tongue-and-groove seam and screwed to the chassis from the outside, with a moving jaw (0 to 18 degrees) driven by an MG90S. The body is a skirt, a tray, and a sole, with the cable route running through the neck plate to the sole.',
-        'He mounts through a bolted bracket into a reinforced shoulder strap, with a separate paracord safety tether on its own load path. A geometry check showed he only pans freely if he sits far enough out from the neck. Load-bearing parts are nylon, PAHT-CF, or PETG with extra perimeters, and the cosmetic shell is PLA. Scripts check every part pair across the tilt range and audit the generated parts, and the audit reports no failures.',
+        'He mounts through a bolted bracket into a reinforced shoulder strap, with a separate paracord safety tether on its own load path. A geometry check showed he only pans freely if he sits far enough out from the neck. Load-bearing parts are nylon, PAHT-CF, or PETG with extra perimeters, and the cosmetic shell is PLA.',
+      ],
+    },
+    {
+      title: 'Sizing and Print Parameters',
+      paragraphs: [
+        'I sized the neck by first-principles hand calculation. The 2:1 four-bar cut the neck-tilt servo load to 20% of stall torque, which leaves room for a mechanism worn on the body.',
+        'To set the neck print parameters, I ran a full three-factor, two-level factorial design of experiments on 24 ASTM D638 Type IV tensile coupons and computed the main effects in Python. Infill turned out to be the dominant factor, and isolating it raised the printed-part peak tensile load by 60%.',
       ],
     },
     {

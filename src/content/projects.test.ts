@@ -47,4 +47,16 @@ describe('project header details', () => {
   it('presents the companion robot as Mauro', () => {
     expect(byId('companion-robot').title).toMatch(/^Mauro/);
   });
+
+  it('says the companion robot was modeled in Creo and keeps the resume numbers', async () => {
+    const mauro = byId('companion-robot');
+    expect(mauro.techStack[0]).toBe('Creo');
+    const { getNarrative } = await import('./narratives');
+    const text = JSON.stringify(getNarrative('companion-robot')) + JSON.stringify(mauro);
+    expect(text).not.toMatch(/cadquery/i);
+    expect(text).not.toMatch(/ratio is about 1\.5|about 1\.5/i);
+    expect(text).toContain('2:1 four-bar');
+    expect(text).toContain('20% of stall torque');
+    expect(text).toContain('60%');
+  });
 });

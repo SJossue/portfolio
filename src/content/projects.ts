@@ -160,7 +160,7 @@ export const projects: Project[] = [
     description:
       'Mauro is a ~120 mm wearable companion robot that turns to whoever taps an NFC badge, tracks them with his eyes, and greets them by name. A 7-servo head, custom firmware, and a Jetson Orin Nano running everything on-device. Currently a prototype.',
     techStack: [
-      'CadQuery',
+      'Creo',
       'Jetson Orin Nano',
       'ROS 2',
       'XIAO RP2040',
@@ -171,7 +171,7 @@ export const projects: Project[] = [
     scope:
       'Design a wearable robot character that notices and greets the people who tap an NFC badge: light and gentle enough to carry on a backpack strap, expressive enough to read as alive, and running its whole software stack on-device with no cloud inference.',
     approach:
-      'Generated every part in code with CadQuery from one parameter file, with a preloaded tapered-roller pan bearing, a four-bar tilt linkage and a tie-bar eye gimbal. Seven servos in the head are driven by a XIAO RP2040 over a framed UART link from a Jetson Orin Nano running ROS 2, with tiered on-device perception (NFC, CLIP, and an optional vision-language model) and Piper speech.',
+      'Modeled the head and neck in Creo: a 2-axis neck with a preloaded tapered-roller pan bearing, a direct-drive MG996R servo, and a 2:1 four-bar tilt linkage, plus a 2-axis camera-eye gimbal with synchronized eyelids. Seven servos in the head are driven by a XIAO RP2040 over a framed UART link from a Jetson Orin Nano running ROS 2, with tiered on-device perception (NFC, CLIP, and an optional vision-language model) and Piper speech.',
     highlight:
       'Mauro turns to whoever taps an NFC badge, tracks them with his eyes, and greets them by name, all running on a Jetson Orin Nano with no cloud inference.',
     outcome:
