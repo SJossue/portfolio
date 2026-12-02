@@ -169,6 +169,14 @@ export const experienceData: ExperienceEntry[] = [
     section: 'leadership',
     description:
       'Support a residence-hall community as a live-in student staff member — building resident relationships, running overnight on-call duty with rounds, responding to and escalating incidents through established protocols, and documenting each one.',
+    images: [
+      { src: '/experience/reslife-move-in-day.webp', alt: 'Move-in day, fall 2026, at NJIT' },
+      {
+        src: '/experience/reslife-future-alumni.webp',
+        alt: 'Holding a Future NJIT Alumni sign on the giant inflatable Highlander armchair',
+      },
+      { src: '/experience/reslife-stage.webp', alt: 'Standing behind a podium on stage at NJIT' },
+    ],
     techStack: ['Community Building', 'Crisis Response', 'Documentation'],
   },
   {
