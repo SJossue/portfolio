@@ -29,7 +29,7 @@ export default function ExperiencePage() {
     >
       <div className="pb-24">
         <PageHeader
-          title="Professional Journey"
+          title="Applied Experience"
           subtitle="A progression of roles, each one building on the last."
         />
         <div className="lg:hidden">
