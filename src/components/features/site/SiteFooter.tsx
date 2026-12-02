@@ -63,7 +63,7 @@ export default function SiteFooter() {
         </section>
       </div>
       <FooterGallery />
-      <p className="mt-12 text-center text-xs text-muted">Built by Jossue Sarango, 2026</p>
+      <p className="mt-12 text-center text-sm text-ink">Let&apos;s build</p>
     </footer>
   );
 }
