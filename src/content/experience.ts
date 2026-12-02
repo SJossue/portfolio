@@ -97,7 +97,7 @@ export const experienceData: ExperienceEntry[] = [
     period: 'Sep 2025 — May 2026',
     section: 'experience',
     description:
-      'Performed finite element analysis (FEA) across 12+ design iterations evaluating roll-cage performance under 15g front, 10g side, and 8g rear impacts — achieving a 12% weight reduction at a 1.5× factor of safety. Separately ran static FEA on the 4130 steel frame and suspension tabs, cutting 3.6 lb (4.35%) and converging tab designs toward a 1.2 factor of safety, correlated with load-rig testing. Laser-cut tubing on a fiber laser and TIG-welded suspension and mounting tabs onto the 2026 car, which completed a 4-hour mock endurance race with no critical failures for the first time in 5 years.',
+      'Performed finite element analysis (FEA) across 12+ design iterations evaluating roll-cage performance under 15g front, 10g side, and 8g rear impacts. Ran static FEA on the 4130 steel frame and suspension tabs, cutting 3.6 lb (4.35%) and converging tab designs toward a 1.2 factor of safety, correlated with load-rig testing. Laser-cut tubing on a fiber laser and TIG-welded suspension and mounting tabs onto the 2026 car, which completed a 4-hour mock endurance race with no critical failures for the first time in 5 years.',
     images: [
       { src: '/experience/baja-team-car-52.webp', alt: 'Working on the number 52 Baja car' },
       { src: '/experience/baja-weld-test.webp', alt: 'A welded tab under load in a press test' },

@@ -105,9 +105,9 @@ export const projects: Project[] = [
     approach:
       'Processed CAD assemblies through 12+ iterative mechanical stress models mapping varied torsion, side-impact, and frontal-collision conditions, then mapped critical high-stress nodes against low-stress tubing lengths to target where material could actually come out.',
     highlight:
-      'Cut chassis weight 12% at a 1.5× factor of safety, and the 2026 car completed a 4-hour mock endurance race with no critical failures for the first time in 5 years.',
+      'Cut 3.6 lb (4.35%) of chassis weight and converged tab designs toward a 1.2 factor of safety, and the 2026 car completed a 4-hour mock endurance race with no critical failures for the first time in 5 years.',
     outcome:
-      'Cut chassis weight 12% at a 1.5× factor of safety across 15g front, 10g side, and 8g rear impact cases, with tubing profile changes traced directly to the mapped stress data. A follow-on static FEA of the 4130 frame and suspension tabs saved a further 3.6 lb (4.35%) and converged tab designs toward a 1.2 factor of safety, correlated with load-rig testing. The fabricated 2026 car completed a 4-hour mock endurance race with no critical failures for the first time in 5 years.',
+      'Static FEA of the 4130 frame and suspension tabs identified low-stress tubing for a 3.6 lb (4.35%) weight reduction and converged tab designs toward a 1.2 factor of safety, correlated with load-rig testing. Tubing profile changes trace directly to the mapped stress data. The fabricated 2026 car completed a 4-hour mock endurance race with no critical failures for the first time in 5 years.',
     beforeAfter: {
       before: '/projects/stress-analysis/chassis-frame-before.png',
       after: '/projects/stress-analysis/chassis-frame-after.png',

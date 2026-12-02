@@ -8,7 +8,7 @@ export const narrative: ProjectNarrative = {
       title: 'The Challenge',
       paragraphs: [
         'Baja SAE at NJIT (Highlander Racing) builds an off-road car every year and takes it to competition. I joined on the mechanical design side, working on the chassis, for the 2025-26 season. My focus was the chassis structure: the roll cage and the 4130 steel spaceframe around the driver.',
-        'The problem was weight. Earlier multi-axis impact models showed that the low-stress support tubing was over-engineered, which added curb weight the car did not need. The question was where material could actually come out without letting the structure fall below a 1.5× factor of safety (the ratio of what the structure can carry to what it is expected to see). I was responsible for the analysis. The frame already existed, so the work was to analyze and optimize it, not to design it from a blank page.',
+        'The problem was weight. Earlier multi-axis impact models showed that the low-stress support tubing was over-engineered, which added curb weight the car did not need. The question was where material could actually come out without letting the structure lose strength (the factor of safety is the ratio of what the structure can carry to what it is expected to see). I was responsible for the analysis. The frame already existed, so the work was to analyze and optimize it, not to design it from a blank page.',
       ],
     },
     {
@@ -21,13 +21,13 @@ export const narrative: ProjectNarrative = {
     {
       title: 'The Results of the Roll Cage Study',
       paragraphs: [
-        'The result was a 12% cut in chassis weight at a 1.5× factor of safety across the 15g front, 10g side, and 8g rear cases. Every tubing profile change traces back to the mapped stress data, so each one has a reason I can point to.',
+        'The roll cage study was checked against the 15g front, 10g side, and 8g rear cases. Every tubing profile change traces back to the mapped stress data, so each one has a reason I can point to.',
       ],
     },
     {
       title: 'The Follow-On Static Study',
       paragraphs: [
-        'Next, I ran a separate static FEA on the 4130 frame and the suspension tabs. It found a further 3.6 lb (4.35%) of low-stress tubing to remove. For the tabs, I refined the mesh so that the designs converged toward a 1.2 factor of safety. I then correlated the simulation against load-rig testing, which is the step that tells you whether the model describes the real part.',
+        'Next, I ran a separate static FEA on the 4130 frame and the suspension tabs. It identified 3.6 lb (4.35%) of low-stress tubing to remove. For the tabs, I refined the mesh so that the designs converged toward a 1.2 factor of safety. I then correlated the simulation against load-rig testing, which is the step that tells you whether the model describes the real part.',
       ],
     },
     {
