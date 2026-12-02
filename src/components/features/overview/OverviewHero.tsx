@@ -34,8 +34,8 @@ const COLUMNS: Column[] = [
     index: 1,
   },
   {
-    src: '/home/hero-panel-stage.webp',
-    alt: 'A panel discussion on stage beside a podium',
+    src: '/home/hero-hispa-conference.webp',
+    alt: 'A speaker at the podium and panelists on stage at the HISPA Youth Conference',
     position: '33% 34%',
     grayscale: true,
     className: 'hidden md:block md:w-1/3',
