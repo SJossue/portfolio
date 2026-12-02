@@ -36,6 +36,9 @@ export interface Project {
   approach?: string;
   /** The result — numbers where they exist, shipped/deployed state otherwise. */
   outcome?: string;
+  /** One complete sentence of result, shown large beside the card on the Projects index.
+   *  Falls back to the outcome's leading sentences. */
+  highlight?: string;
   lessons?: string[];
   images?: string[];
   /** A draggable before/after image comparison, rendered above the Gallery. */
@@ -74,6 +77,8 @@ export const projects: Project[] = [
       "Design the mechanical system that lets Tyler, a 50 lb mobile robot, pick up and place tile, LVT, and VCT flooring at ±1mm accuracy — commercial flooring installation is skilled, physically taxing labor that doesn't scale, and any robot attempting it needs sub-millimeter placement to pass a real inspection, not just a demo.",
     approach:
       "Designed the 912 × 728 × 145 mm chassis base in Autodesk Fusion, sized for standard doorways, center of mass, and wheel clearance. Engineered interchangeable end-effectors — a three-pad vacuum gripper on Hitec HLS12 linear servos for LVT and VCT (staggered pad touchdown to expel air) and a hook-and-loop pad for 305 × 305 mm carpet tile. The tool-change interface uses a rabbeted lip for self-location and latches placed by moment balance of the cantilevered end-effector to limit flex against the ±1mm placement spec, swapping 8 screws for 2 quick-release latches. The PETG side panel was split into two four-screw panels to fit the printer's build volume and speed service, joined by a gasketed rabbet seam to damp vibration.",
+    highlight:
+      'Tyler installed flooring at 100 sq ft/hr in a live deployment at Plaza Las Américas, Puerto Rico, holding tolerance across imperfect subfloors.',
     outcome:
       'Tyler shipped: the robot installed flooring at 100 sq ft/hr in a live deployment at Plaza Las Américas, Puerto Rico, holding tolerance across real, imperfect subfloor conditions — and the split-panel design let the team make an on-site wire repair during deployment.',
     lessons: [
@@ -90,7 +95,7 @@ export const projects: Project[] = [
     id: 'stress-analysis',
     title: 'Baja Chassis FEA',
     description:
-      'Conducted rigorous finite element analysis through iterative cycles on a Baja SAE roll cage for maximal structural efficiency.',
+      'Finite element analysis of the Baja SAE roll cage and 4130 steel frame across front, side, and rear impact cases, iterated to cut weight without losing strength.',
     techStack: ['Creo', 'FEA Simulation', 'TIG Welding', 'Laser Cutting'],
     banner: {
       name: 'Baja SAE at NJIT (Highlander Racing)',
@@ -102,6 +107,8 @@ export const projects: Project[] = [
       'Optimize the 4130 steel spaceframe of the Baja SAE roll cage across rigorous simulated load cases — prior multi-axis impact models showed over-engineering in low-stress support tubing, adding curb weight the car did not need.',
     approach:
       'Processed CAD assemblies through 12+ iterative mechanical stress models mapping varied torsion, side-impact, and frontal-collision conditions, then mapped critical high-stress nodes against low-stress tubing lengths to target where material could actually come out.',
+    highlight:
+      'Cut chassis weight 12% at a 1.5× factor of safety, and the 2026 car completed a 4-hour mock endurance race with no critical failures for the first time in 5 years.',
     outcome:
       'Cut chassis weight 12% at a 1.5× factor of safety across 15g front, 10g side, and 8g rear impact cases, with tubing profile changes traced directly to the mapped stress data. A follow-on static FEA of the 4130 frame and suspension tabs saved a further 3.6 lb (4.35%) and converged tab designs toward a 1.2 factor of safety, correlated with load-rig testing. The fabricated 2026 car completed a 4-hour mock endurance race with no critical failures for the first time in 5 years.',
     beforeAfter: {
@@ -139,6 +146,8 @@ export const projects: Project[] = [
       'Design and build a working hand prosthetic for under ~$120 that a single linear actuator can drive into a fist, replicating a natural grip — advanced prosthetics are expensive and often unreliable, putting a functional grip out of reach for people who just need to grab and carry everyday objects.',
     approach:
       "Modeled the palm, metacarpals, phalanges, and forearm/elbow cuff in SolidWorks and 3D-printed them in PLA at NJIT's Makerspace. Routed fishing-line tendons through the fingers to a forearm-mounted linear actuator (12V power bank + rocker switch) so one actuator stroke contracts every finger into a fist, with rubber bands acting as return springs. Fasteners were chosen per joint by load — custom PLA pins at the light finger joints, wooden dowels and metal hardware where the palm carries the actuator.",
+    highlight:
+      'A functioning tendon-driven prosthetic, about $100 in parts, that closes into a fist to grip and carry objects.',
     outcome:
       'A functioning tendon-driven prosthetic (~$100 in parts) that closes into a fist to grip and carry objects. Iterated straight from testing: rounded the finger slots to unlock full range of motion, and dropped the separate forearm — repurposing the elbow cuff — to cut weight. Built with Krishna, Lucas, and Erick.',
     lessons: [
@@ -187,6 +196,8 @@ export const projects: Project[] = [
       'Ship one app the chapter lives in — events and RSVP, QR attendance check-in, a moderated social feed, and a points system that makes involvement visible — for members, alumni, and guests alike. The chapter had been running on a patchwork of email blasts, a shared calendar, GroupMe, and Instagram, so events got missed and involvement was invisible.',
     approach:
       'Built a cross-platform Expo / React Native app (TypeScript, Expo Router) on a Supabase backend — PostgreSQL with row-level security and Deno edge functions for admin actions, QR check-in tokens, and account deletion. Layered in a moderated social feed (blocking + reporting), a seasonal points leaderboard, committee pages, role-based admin dashboards, push notifications, Sign in with Apple, and multi-step onboarding for students, alumni, and guests. A Cloudflare Worker serves branded event-share links off events.shpenjit.org.',
+    highlight:
+      'Live on the App Store (5.0★) and Google Play as SHPE’s highest-rated app nationally, built by a 3-person team in 27 days and used by 300 users in its first month.',
     outcome:
       "Live as SHPE NJIT on the App Store (5.0★, Education) and Google Play — SHPE's highest-rated app nationally, built by a 3-person team in 27 days and used by 300 users in its first month. The chapter's daily hub for events, check-in, and recognition, and the first student-built app in NJIT history.",
     images: [
@@ -276,6 +287,8 @@ export const projects: Project[] = [
       'Predict which data-center racks will overheat before they do, then automatically generate a workload-migration plan that respects thermal physics, migration cost, and capacity limits — data-center cooling today is mostly reactive, static thresholds and manual intervention, so thermal spikes surface as hardware failure or wasted, over-provisioned cooling.',
     approach:
       'Trained a Histogram Gradient Boosting classifier with SHAP interpretability for per-rack risk scoring, then paired it with a constraint-satisfaction optimizer and a thermal-coupling simulation that models heat between adjacent racks — sorting high-risk racks, finding cool receivers, and costing each transfer by CPU load × distance. Surfaced it all in a Streamlit dashboard with interactive 3D/2D heatmaps and before/after comparison.',
+    highlight:
+      'Hit 94% prediction accuracy and cut hotspots from 4 to 1 (75%) in simulation, winning 1st place at the Claude NJIT Hackathon 2025.',
     outcome:
       'Hit 94% prediction accuracy and cut hotspots 4 → 1 (75%), dropping peak rack temperature from 78.3°C to 71.2°C in simulation — 1st place at the Claude NJIT Hackathon 2025. Built in 4 hours with Yahil, Guru, and Sergio.',
     lessons: [
@@ -305,6 +318,8 @@ export const projects: Project[] = [
       'Collapse the entire embedded-development workflow onto a phone: let anyone describe device behavior in plain language and have working firmware land on real hardware, wirelessly — getting started with hardware is normally gated behind desktop IDEs, USB-tethered flashing, and knowing C/C++, pin maps, and datasheets.',
     approach:
       'Built a React Native (Expo) app that sends intent to Dedalus Labs AI agents, which generate hardware-aware Arduino code and validate it. A cloud service compiles the firmware with the PlatformIO CLI and pushes it to the ESP32 over the air via ArduinoOTA, then the app auto-generates a control GUI — sliders, toggles, and live indicators — from the components in the request.',
+    highlight:
+      'Demoed at TartanHacks 2026 (CMU): speak or type “add a servo on pin 9 that sweeps,” and about 15 seconds later the board is running it, with no IDE and no cable.',
     outcome:
       'A working mobile-first platform demoed at TartanHacks 2026 (CMU): speak or type "add a servo on pin 9 that sweeps," and ~15 seconds later the board is running it — no IDE, no cable. Built with Yahil and Eren.',
     lessons: [
@@ -336,6 +351,8 @@ export const projects: Project[] = [
       "Build an agent that stays inside iMessage, notices when a trip is forming, remembers each person's constraints, and proposes the next concrete coordination step — a single visible loop wiring five sponsor tools end to end. Friend groups plan trips in the group chat, but the planning state (who's in, what dates, dietary needs, budget) scatters across dozens of messages until momentum dies.",
     approach:
       "Wrote a TypeScript spine — message → on-device gate → extract → route → plan → next action → reply. A cheap local gate wakes only on travel intent so normal chatter never hits the cloud. RocketRide extracts destination, dates, constraints, and preferences; XTrace holds durable per-person and group memory with belief revision (a newer fact supersedes a stale one); Butterbase stores trips, participants, polls, and plan state; and a Neo4j culture graph maps each friend's heritage to food and destination picks. Photon / Spectrum carry it over iMessage. Every layer degrades to an in-memory stub, so the team could build different pieces in parallel and still run the whole loop on day one.",
+    highlight:
+      'Demoed at the Agentic AI Hackathon in San Francisco: drop “we should go to Mexico City in July” into the chat and Reunion posts back a dated itinerary built around each person’s constraints.',
     outcome:
       'A working end-to-end agent demoed at the Agentic AI Hackathon in San Francisco: drop "we should go to Mexico City in July" into the chat and Reunion extracts the trip, folds in each person\'s constraints (weekends-only, vegetarian), and posts back a dated itinerary — then revises its memory when someone changes their availability. Built with Pablo, Kevin, and Ethan.',
     lessons: [
@@ -373,6 +390,8 @@ export const projects: Project[] = [
       'Build an ambient device that remembers what happens in a room and answers questions about it in plain English — without ever recording or transmitting video. Rooms forget: where did I leave my keys, did I take my meds — the space saw all of it, but nobody can ask it, and an always-on camera could answer but no one wants their living room streamed to the cloud.',
     approach:
       "Housed a Raspberry Pi 4 and camera in a tiger that streams frames only over the LAN. A laptop runs YOLOv8 + ByteTrack to reduce the stream to structured events ('bottle placed on the desk in the Living Room') in SQLite. A FastAPI backend feeds recent events to K2 Think V2 (Claude Opus as failover) to answer questions, speaks answers via ElevenLabs, and drives two surfaces — a Next.js editorial dashboard and a phone-stand ambient display whose Three.js particle cloud morphs through idle → listening → thinking → answer. Video never leaves the tiger; only short text events cross any wire.",
+    highlight:
+      'Demoed at HackPrinceton 2026: ask “did I take my meds?” and it answers from what it actually saw, and drafts (never sends) a caregiver text when a scheduled med is missed.',
     outcome:
       "A working privacy-first memory companion demoed at HackPrinceton 2026 — ask 'did I take my meds?' and it answers from what it actually saw, with a proactive agent that drafts (never sends) a caregiver text when a scheduled med is missed. Built with Sunghoo, Ariji, and Jeeyan across the CV, hardware, and frontend.",
     lessons: [

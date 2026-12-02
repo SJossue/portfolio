@@ -45,7 +45,7 @@ export default function ProjectsIndex({ projects }: { projects: Project[] }) {
     <ul className="space-y-20 sm:space-y-28">
       {projects.map((project, i) => {
         const flip = i % 2 === 1;
-        const statement = project.outcome ?? project.description;
+        const statement = project.highlight ?? project.outcome ?? project.description;
         return (
           <li key={project.id}>
             <Reveal className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">

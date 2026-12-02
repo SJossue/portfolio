@@ -8,25 +8,34 @@ export interface ProjectLink {
   locked?: boolean;
 }
 
-/** First sentence of a paragraph (falls back to the whole text). */
-export function firstSentence(text: string): string {
-  const match = text.match(/^.+?[.!?](?=\s|$)/);
-  return (match ? match[0] : text).trim();
+/** Split text into sentences. A sentence ends at . ! or ? (plus any closing quote or
+ *  bracket) followed by whitespace and a capital, so decimals ("1.5×", "5.0★"), "e.g." and
+ *  similar never end one early. */
+export function splitSentences(text: string): string[] {
+  return text
+    .trim()
+    .split(/(?<=[.!?]["”’')\]]*)\s+(?=["“‘'(\[]*[A-Z])/)
+    .filter(Boolean);
 }
 
-/** Trims text to roughly `max` characters at a sentence boundary when possible,
- *  otherwise at a word boundary with an ellipsis. */
+/** First sentence of a paragraph (falls back to the whole text). */
+export function firstSentence(text: string): string {
+  return splitSentences(text)[0] ?? text.trim();
+}
+
+/** Whole sentences up to roughly `max` characters. Never cuts a sentence short: when even
+ *  the first one is longer than `max`, it is returned in full. */
 export function trimStatement(text: string, max = 220): string {
-  if (text.length <= max) return text;
-  const sentences = text.match(/[^.!?]+[.!?]+(?=\s|$)/g) ?? [];
+  const trimmed = text.trim();
+  if (trimmed.length <= max) return trimmed;
+  const sentences = splitSentences(trimmed);
   let out = '';
-  for (const s of sentences) {
-    if ((out + s).trim().length > max) break;
-    out += s;
+  for (const sentence of sentences) {
+    const next = out ? `${out} ${sentence}` : sentence;
+    if (next.length > max) break;
+    out = next;
   }
-  if (out.trim()) return out.trim();
-  const cut = text.slice(0, max).replace(/\s+\S*$/, '');
-  return `${cut}…`;
+  return out || (sentences[0] ?? trimmed);
 }
 
 /** Live/store links, extra links, and source repos (public or private-locked). */
