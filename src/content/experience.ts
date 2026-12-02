@@ -31,6 +31,14 @@ export const experienceData: ExperienceEntry[] = [
         src: '/experience/eaton-booth.webp',
         alt: 'At the Eaton booth, holding a #LifeAtEaton photo frame',
       },
+      {
+        src: '/experience/eaton-busway-datacenter.webp',
+        alt: 'A rendering of overhead busway feeding plug-in boxes above rows of data center server racks',
+      },
+      {
+        src: '/experience/eaton-plant-floor.webp',
+        alt: 'A transmission lifted by a hoist on a factory assembly line',
+      },
     ],
     techStack: ['Product Development', 'Mechanical Design', 'Power Management'],
     logo: '/experience/eaton.png',
@@ -43,7 +51,17 @@ export const experienceData: ExperienceEntry[] = [
     section: 'experience',
     description:
       "Support NJIT Career Development Services' undergraduate engineering co-op program: employer research and business development, posting-eligibility review, program data and assessment (reference lists, testimonials, trend analysis), student communications, and career-resource upkeep.",
-    images: [{ src: '/social/shpe-eboard-meeting.jpg', alt: 'A group meeting around a table' }],
+    images: [
+      { src: '/social/shpe-eboard-meeting.jpg', alt: 'A group meeting around a table' },
+      {
+        src: '/experience/cds-makerspace-group.webp',
+        alt: 'A large group of students and staff posing in a makerspace workshop',
+      },
+      {
+        src: '/experience/cds-robotics-competition.webp',
+        alt: 'Students leaning over a field to watch a competition robot at a robotics event',
+      },
+    ],
     techStack: ['Employer Research', 'Program Assessment', 'Student Communications'],
     logo: '/experience/njit.png',
   },
